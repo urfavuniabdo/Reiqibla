@@ -1,0 +1,552 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import type {
+  CmsAuthMode,
+  CmsCategory,
+  CmsMediaItem,
+  CmsProduct,
+  CmsSection,
+  CmsSectionPageKey,
+  CmsSession,
+  CmsSiteTexts,
+  CmsState,
+  CmsTheme,
+} from '../types/cms';
+import { createDefaultCmsState } from '../data/cmsDefaults';
+import {
+  fetchCmsFromApi,
+  isRemoteApiConfigured,
+  loginAdminApi,
+  readStoredCmsState,
+  readStoredSession,
+  saveCmsStateApi,
+  uploadMediaApi,
+  writeStoredCmsState,
+  writeStoredSession,
+} from '../services/cmsApi';
+
+interface CmsContextValue {
+  cms: CmsState;
+  authMode: CmsAuthMode;
+  session: CmsSession | null;
+  loading: boolean;
+  saving: boolean;
+  lastError: string | null;
+  clearError: () => void;
+
+  // Storefront queries (visible + sorted)
+  visibleCategories: CmsCategory[];
+  visibleProducts: CmsProduct[];
+  getCategoryBySlug: (slug: string) => CmsCategory | undefined;
+  getProductBySlug: (slug: string) => CmsProduct | undefined;
+  getProductById: (id: string) => CmsProduct | undefined;
+  getProductsForCategory: (category: CmsCategory) => CmsProduct[];
+  getSectionsForPage: (pageKey: CmsSectionPageKey, includeHidden?: boolean) => CmsSection[];
+
+  // Admin auth
+  loginAdmin: (email: string, password: string) => Promise<void>;
+  enterLocalPreviewAdmin: () => void;
+  logoutAdmin: () => void;
+
+  // Mutations (persist to .NET API when configured, or localStorage in preview)
+  saveAll: (nextState: CmsState) => Promise<CmsState>;
+  updateTheme: (theme: CmsTheme) => Promise<void>;
+  updateSiteTexts: (siteTexts: CmsSiteTexts) => Promise<void>;
+  upsertCategory: (category: CmsCategory) => Promise<void>;
+  deleteCategory: (id: string) => Promise<void>;
+  reorderCategories: (orderedIds: string[]) => Promise<void>;
+  upsertProduct: (product: CmsProduct) => Promise<void>;
+  deleteProduct: (id: string) => Promise<void>;
+  reorderProducts: (orderedIds: string[]) => Promise<void>;
+  upsertSection: (section: CmsSection) => Promise<void>;
+  deleteSection: (id: string) => Promise<void>;
+  reorderSections: (pageKey: CmsSectionPageKey, orderedIds: string[]) => Promise<void>;
+  addMediaItem: (item: CmsMediaItem) => Promise<void>;
+  uploadMediaFile: (
+    file: File,
+    title: string,
+    category: CmsMediaItem['category']
+  ) => Promise<CmsMediaItem>;
+  deleteMediaItem: (id: string) => Promise<void>;
+  resetToDefaults: () => Promise<void>;
+  importJsonState: (jsonString: string) => Promise<void>;
+  exportJsonState: () => string;
+}
+
+const CmsContext = createContext<CmsContextValue | null>(null);
+
+function applyThemeCssVariables(theme: CmsTheme) {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.style.setProperty('--color-obsidian', theme.obsidian);
+  root.style.setProperty('--color-obsidian-deep', theme.obsidianDeep);
+  root.style.setProperty('--color-obsidian-soft', theme.obsidianSoft);
+  root.style.setProperty('--color-gold', theme.gold);
+  root.style.setProperty('--color-gold-hover', theme.goldHover);
+  root.style.setProperty('--color-gold-ink', theme.goldInk);
+  root.style.setProperty('--color-gold-light', theme.goldLight);
+  root.style.setProperty('--color-alabaster', theme.alabaster);
+  root.style.setProperty('--color-canvas', theme.canvas);
+  root.style.setProperty('--color-sand', theme.sand);
+  root.style.setProperty('--color-sand-deep', theme.sandDeep);
+  root.style.setProperty('--color-ink', theme.obsidian);
+  root.style.setProperty('--color-ink-muted', theme.inkMuted);
+  root.style.setProperty('--color-ink-subtle', theme.inkSubtle);
+}
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+export function CmsProvider({ children }: { children: ReactNode }) {
+  const authMode: CmsAuthMode = isRemoteApiConfigured() ? 'api' : 'local-preview';
+
+  const [cms, setCms] = useState<CmsState>(() => {
+    if (typeof window === 'undefined') return createDefaultCmsState();
+    return readStoredCmsState() ?? createDefaultCmsState();
+  });
+
+  const [session, setSession] = useState<CmsSession | null>(() => {
+    if (typeof window === 'undefined') return null;
+    if (authMode === 'api') return readStoredSession();
+    return readStoredSession();
+  });
+
+  const [loading, setLoading] = useState<boolean>(authMode === 'api');
+  const [saving, setSaving] = useState(false);
+  const [lastError, setLastError] = useState<string | null>(null);
+
+  // Sync live theme colors to CSS variables
+  useEffect(() => {
+    applyThemeCssVariables(cms.theme);
+  }, [cms.theme]);
+
+  // Load initial state from remote .NET 10 API when configured
+  useEffect(() => {
+    if (authMode !== 'api') return;
+    let active = true;
+    setLoading(true);
+    fetchCmsFromApi()
+      .then((remote) => {
+        if (!active) return;
+        setCms(remote);
+        writeStoredCmsState(remote);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setLastError(err instanceof Error ? err.message : 'Unable to load storefront data.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [authMode]);
+
+  const clearError = useCallback(() => setLastError(null), []);
+
+  const persistState = useCallback(
+    async (next: CmsState): Promise<CmsState> => {
+      const stamped: CmsState = {
+        ...next,
+        updatedAtIso: new Date().toISOString(),
+      };
+      setSaving(true);
+      setLastError(null);
+      try {
+        if (authMode === 'api') {
+          if (!session?.token) {
+            throw new Error('Admin authentication required.');
+          }
+          const saved = await saveCmsStateApi(stamped, session.token);
+          setCms(saved);
+          writeStoredCmsState(saved);
+          return saved;
+        }
+        setCms(stamped);
+        writeStoredCmsState(stamped);
+        return stamped;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Failed to save changes.';
+        setLastError(message);
+        throw err;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [authMode, session]
+  );
+
+  const loginAdmin = useCallback(async (email: string, password: string) => {
+    setLastError(null);
+    const nextSession = await loginAdminApi(email, password);
+    setSession(nextSession);
+    writeStoredSession(nextSession);
+  }, []);
+
+  const enterLocalPreviewAdmin = useCallback(() => {
+    const previewSession: CmsSession = {
+      token: 'local-preview-session',
+      email: 'abdallah666mo@gmail.com',
+      displayName: 'iQibla Admin',
+      role: 'Admin',
+      expiresAtIso: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+    };
+    setSession(previewSession);
+    writeStoredSession(previewSession);
+  }, []);
+
+  const logoutAdmin = useCallback(() => {
+    setSession(null);
+    writeStoredSession(null);
+  }, []);
+
+  const updateTheme = useCallback(
+    async (theme: CmsTheme) => {
+      await persistState({ ...cms, theme });
+    },
+    [cms, persistState]
+  );
+
+  const updateSiteTexts = useCallback(
+    async (siteTexts: CmsSiteTexts) => {
+      await persistState({ ...cms, siteTexts });
+    },
+    [cms, persistState]
+  );
+
+  const upsertCategory = useCallback(
+    async (category: CmsCategory) => {
+      const exists = cms.categories.some((c) => c.id === category.id);
+      const nextCategories = exists
+        ? cms.categories.map((c) => (c.id === category.id ? category : c))
+        : [...cms.categories, { ...category, sortOrder: cms.categories.length }];
+      await persistState({ ...cms, categories: nextCategories });
+    },
+    [cms, persistState]
+  );
+
+  const deleteCategory = useCallback(
+    async (id: string) => {
+      const nextCategories = cms.categories
+        .filter((c) => c.id !== id)
+        .map((c, idx) => ({ ...c, sortOrder: idx }));
+      await persistState({ ...cms, categories: nextCategories });
+    },
+    [cms, persistState]
+  );
+
+  const reorderCategories = useCallback(
+    async (orderedIds: string[]) => {
+      const map = new Map<string, CmsCategory>(cms.categories.map((c) => [c.id, c]));
+      const next = orderedIds
+        .map((id, idx) => {
+          const item = map.get(id);
+          return item ? { ...item, sortOrder: idx } : null;
+        })
+        .filter((c): c is CmsCategory => Boolean(c));
+      await persistState({ ...cms, categories: next });
+    },
+    [cms, persistState]
+  );
+
+  const upsertProduct = useCallback(
+    async (product: CmsProduct) => {
+      const exists = cms.products.some((p) => p.id === product.id);
+      const nextProducts = exists
+        ? cms.products.map((p) => (p.id === product.id ? product : p))
+        : [...cms.products, { ...product, sortOrder: cms.products.length }];
+
+      // Keep matching category's productSlugs synced automatically when a product is created/updated
+      let targetCatSlug: 'watches' | 'tasbih-rings' | 'other-accessories' | null = null;
+      if (product.category === 'qwatch') targetCatSlug = 'watches';
+      if (product.category === 'zikr-ring') targetCatSlug = 'tasbih-rings';
+      if (product.category === 'accessory') targetCatSlug = 'other-accessories';
+
+      const nextCategories = cms.categories.map((cat) => {
+        if (targetCatSlug && cat.slug === targetCatSlug) {
+          if (!cat.productSlugs.includes(product.slug)) {
+            return { ...cat, productSlugs: [...cat.productSlugs, product.slug] };
+          }
+        }
+        return cat;
+      });
+
+      await persistState({ ...cms, products: nextProducts, categories: nextCategories });
+    },
+    [cms, persistState]
+  );
+
+  const deleteProduct = useCallback(
+    async (id: string) => {
+      const target = cms.products.find((p) => p.id === id);
+      const nextProducts = cms.products
+        .filter((p) => p.id !== id)
+        .map((p, idx) => ({ ...p, sortOrder: idx }));
+      const nextCategories = target
+        ? cms.categories.map((cat) => ({
+            ...cat,
+            productSlugs: cat.productSlugs.filter((s) => s !== target.slug),
+          }))
+        : cms.categories;
+      await persistState({ ...cms, products: nextProducts, categories: nextCategories });
+    },
+    [cms, persistState]
+  );
+
+  const reorderProducts = useCallback(
+    async (orderedIds: string[]) => {
+      const map = new Map(cms.products.map((p) => [p.id, p]));
+      const next = orderedIds
+        .map((id, idx) => {
+          const item = map.get(id);
+          return item ? { ...item, sortOrder: idx } : null;
+        })
+        .filter((p): p is CmsProduct => Boolean(p));
+      await persistState({ ...cms, products: next });
+    },
+    [cms, persistState]
+  );
+
+  const upsertSection = useCallback(
+    async (section: CmsSection) => {
+      const exists = cms.sections.some((s) => s.id === section.id);
+      const nextSections = exists
+        ? cms.sections.map((s) => (s.id === section.id ? section : s))
+        : [...cms.sections, section];
+      await persistState({ ...cms, sections: nextSections });
+    },
+    [cms, persistState]
+  );
+
+  const deleteSection = useCallback(
+    async (id: string) => {
+      const nextSections = cms.sections.filter((s) => s.id !== id);
+      await persistState({ ...cms, sections: nextSections });
+    },
+    [cms, persistState]
+  );
+
+  const reorderSections = useCallback(
+    async (pageKey: CmsSectionPageKey, orderedIds: string[]) => {
+      const orderMap = new Map(orderedIds.map((id, idx) => [id, idx]));
+      const nextSections = cms.sections.map((s) => {
+        if (s.pageKey !== pageKey) return s;
+        const nextOrder = orderMap.get(s.id);
+        return nextOrder !== undefined ? { ...s, sortOrder: nextOrder } : s;
+      });
+      await persistState({ ...cms, sections: nextSections });
+    },
+    [cms, persistState]
+  );
+
+  const addMediaItem = useCallback(
+    async (item: CmsMediaItem) => {
+      await persistState({ ...cms, media: [item, ...cms.media] });
+    },
+    [cms, persistState]
+  );
+
+  const uploadMediaFile = useCallback(
+    async (
+      file: File,
+      title: string,
+      category: CmsMediaItem['category']
+    ): Promise<CmsMediaItem> => {
+      const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+      if (!allowed.includes(file.type)) {
+        throw new Error('Only PNG, JPEG, WEBP, or GIF images are allowed.');
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error('Image size must be 5 MB or less.');
+      }
+      if (authMode === 'api' && session?.token) {
+        const uploaded = await uploadMediaApi(file, title, category, session.token);
+        const item: CmsMediaItem = {
+          id: uploaded.id,
+          title: uploaded.title,
+          url: uploaded.url,
+          category,
+          createdAtIso: uploaded.createdAtIso,
+        };
+        setCms((prev) => ({ ...prev, media: [item, ...prev.media] }));
+        return item;
+      }
+      const dataUrl = await readFileAsDataUrl(file);
+      const item: CmsMediaItem = {
+        id: `media-${Date.now()}`,
+        title: title.trim() || file.name,
+        url: dataUrl,
+        category,
+        createdAtIso: new Date().toISOString(),
+      };
+      await persistState({ ...cms, media: [item, ...cms.media] });
+      return item;
+    },
+    [authMode, cms, persistState, session]
+  );
+
+  const deleteMediaItem = useCallback(
+    async (id: string) => {
+      await persistState({ ...cms, media: cms.media.filter((m) => m.id !== id) });
+    },
+    [cms, persistState]
+  );
+
+  const resetToDefaults = useCallback(async () => {
+    const fresh = createDefaultCmsState();
+    await persistState(fresh);
+  }, [persistState]);
+
+  const importJsonState = useCallback(
+    async (jsonString: string) => {
+      const parsed = JSON.parse(jsonString) as CmsState;
+      if (!parsed || !parsed.theme || !Array.isArray(parsed.products) || !Array.isArray(parsed.sections)) {
+        throw new Error('Invalid CMS JSON structure.');
+      }
+      await persistState(parsed);
+    },
+    [persistState]
+  );
+
+  const exportJsonState = useCallback(() => JSON.stringify(cms, null, 2), [cms]);
+
+  const visibleCategories = useMemo(
+    () => [...cms.categories].filter((c) => c.visible).sort((a, b) => a.sortOrder - b.sortOrder),
+    [cms.categories]
+  );
+
+  const visibleProducts = useMemo(
+    () => [...cms.products].filter((p) => p.visible).sort((a, b) => a.sortOrder - b.sortOrder),
+    [cms.products]
+  );
+
+  const getCategoryBySlug = useCallback(
+    (slug: string) => cms.categories.find((c) => c.slug === slug),
+    [cms.categories]
+  );
+
+  const getProductBySlug = useCallback(
+    (slug: string) => cms.products.find((p) => p.slug === slug),
+    [cms.products]
+  );
+
+  const getProductById = useCallback(
+    (id: string) => cms.products.find((p) => p.id === id),
+    [cms.products]
+  );
+
+  const getProductsForCategory = useCallback(
+    (category: CmsCategory) =>
+      category.productSlugs
+        .map((slug) => cms.products.find((p) => p.slug === slug && p.visible))
+        .filter((p): p is CmsProduct => Boolean(p)),
+    [cms.products]
+  );
+
+  const getSectionsForPage = useCallback(
+    (pageKey: CmsSectionPageKey, includeHidden = false) =>
+      cms.sections
+        .filter((s) => s.pageKey === pageKey && (includeHidden || s.visible))
+        .sort((a, b) => a.sortOrder - b.sortOrder),
+    [cms.sections]
+  );
+
+  const value = useMemo<CmsContextValue>(
+    () => ({
+      cms,
+      authMode,
+      session,
+      loading,
+      saving,
+      lastError,
+      clearError,
+      visibleCategories,
+      visibleProducts,
+      getCategoryBySlug,
+      getProductBySlug,
+      getProductById,
+      getProductsForCategory,
+      getSectionsForPage,
+      loginAdmin,
+      enterLocalPreviewAdmin,
+      logoutAdmin,
+      saveAll: persistState,
+      updateTheme,
+      updateSiteTexts,
+      upsertCategory,
+      deleteCategory,
+      reorderCategories,
+      upsertProduct,
+      deleteProduct,
+      reorderProducts,
+      upsertSection,
+      deleteSection,
+      reorderSections,
+      addMediaItem,
+      uploadMediaFile,
+      deleteMediaItem,
+      resetToDefaults,
+      importJsonState,
+      exportJsonState,
+    }),
+    [
+      cms,
+      authMode,
+      session,
+      loading,
+      saving,
+      lastError,
+      clearError,
+      visibleCategories,
+      visibleProducts,
+      getCategoryBySlug,
+      getProductBySlug,
+      getProductById,
+      getProductsForCategory,
+      getSectionsForPage,
+      loginAdmin,
+      enterLocalPreviewAdmin,
+      logoutAdmin,
+      persistState,
+      updateTheme,
+      updateSiteTexts,
+      upsertCategory,
+      deleteCategory,
+      reorderCategories,
+      upsertProduct,
+      deleteProduct,
+      reorderProducts,
+      upsertSection,
+      deleteSection,
+      reorderSections,
+      addMediaItem,
+      uploadMediaFile,
+      deleteMediaItem,
+      resetToDefaults,
+      importJsonState,
+      exportJsonState,
+    ]
+  );
+
+  return <CmsContext.Provider value={value}>{children}</CmsContext.Provider>;
+}
+
+export function useCms(): CmsContextValue {
+  const ctx = useContext(CmsContext);
+  if (!ctx) throw new Error('useCms must be used inside CmsProvider');
+  return ctx;
+}

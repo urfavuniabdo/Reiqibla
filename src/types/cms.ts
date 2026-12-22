@@ -1,0 +1,131 @@
+import type { CategoryDefinition, LocalizedText, Product } from './store';
+
+export interface CmsTheme {
+  obsidian: string;
+  obsidianDeep: string;
+  obsidianSoft: string;
+  gold: string;
+  goldHover: string;
+  goldInk: string;
+  goldLight: string;
+  alabaster: string;
+  canvas: string;
+  sand: string;
+  sandDeep: string;
+  inkMuted: string;
+  inkSubtle: string;
+}
+
+export type CmsSectionPageKey =
+  | 'home'
+  | 'watches'
+  | 'tasbih-rings'
+  | 'other-accessories'
+  | 'ecosystem'
+  | 'about';
+
+export type CmsSectionLayout =
+  | 'hero-dark'
+  | 'split-showcase'
+  | 'ambient-band'
+  | 'promo-grid-item'
+  | 'editorial-text'
+  | 'cta-banner';
+
+export interface CmsSectionCta {
+  label: LocalizedText;
+  targetRoute: string;
+  style?: 'primary' | 'secondary' | 'link';
+}
+
+export interface CmsSection {
+  id: string;
+  pageKey: CmsSectionPageKey;
+  layout: CmsSectionLayout;
+  sortOrder: number;
+  visible: boolean;
+  tone: 'dark' | 'light' | 'sand' | 'custom';
+  bgColor?: string;
+  textColor?: string;
+  accentColor?: string;
+  span?: 'half' | 'full';
+  imagePosition?: 'start' | 'end' | 'background';
+  eyebrow: LocalizedText;
+  headline: LocalizedText;
+  body: LocalizedText;
+  image?: string;
+  imageAlt?: LocalizedText;
+  filmCaption?: LocalizedText;
+  primaryCta?: CmsSectionCta;
+  secondaryCta?: CmsSectionCta;
+}
+
+export interface CmsSiteTexts {
+  brandName: string;
+  brandTagline: LocalizedText;
+  brandSubTagline: LocalizedText;
+  announcementBar: {
+    enabled: boolean;
+    text: LocalizedText;
+    bgColor: string;
+    textColor: string;
+  };
+  contact: {
+    email: string;
+    phone: string;
+    whatsapp: string;
+    instagram: string;
+    tiktok: string;
+    facebook: string;
+  };
+  footer: {
+    newsletterTitle: LocalizedText;
+    newsletterSubtitle: LocalizedText;
+    copyright: LocalizedText;
+  };
+  uiOverrides: {
+    homeHeroLearnMore: LocalizedText;
+    homeHeroBuy: LocalizedText;
+    exploreFinish: LocalizedText;
+    codLine: LocalizedText;
+  };
+}
+
+export interface CmsMediaItem {
+  id: string;
+  title: string;
+  url: string;
+  category: 'hero' | 'watch' | 'ring' | 'accessory' | 'editorial' | 'uploaded';
+  createdAtIso: string;
+}
+
+export interface CmsCategory extends CategoryDefinition {
+  sortOrder: number;
+  visible: boolean;
+}
+
+export interface CmsProduct extends Product {
+  sortOrder: number;
+  visible: boolean;
+}
+
+export interface CmsState {
+  version: number;
+  updatedAtIso: string;
+  theme: CmsTheme;
+  siteTexts: CmsSiteTexts;
+  categories: CmsCategory[];
+  products: CmsProduct[];
+  sections: CmsSection[];
+  media: CmsMediaItem[];
+}
+
+export type CmsAuthMode = 'api' | 'local-preview';
+
+export interface CmsSession {
+  token: string;
+  email: string;
+  displayName: string;
+  role: 'Admin';
+  expiresAtIso: string;
+}
