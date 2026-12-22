@@ -48,11 +48,11 @@ export function SearchOverlay() {
       onClick={() => setSearchOpen(false)}
     >
       <div
-        className="w-full max-w-2xl bg-[#FAF9F6] rounded-[24px] p-6 md:p-8 shadow-[0_28px_80px_rgba(12,20,28,0.22)] animate-menu-drop"
+        className="w-full max-w-2xl bg-[#FFFFFF] rounded-[24px] p-6 md:p-8 shadow-[0_28px_80px_rgba(12,20,28,0.22)] animate-menu-drop"
         onClick={(e) => e.stopPropagation()}
       >
         <form onSubmit={handleSubmit} className="flex items-center gap-3 pb-4 border-b border-[#0C141C]/15">
-          <Search className="w-5 h-5 text-[#8C6A24] shrink-0" aria-hidden="true" />
+          <Search className="w-5 h-5 text-[#A9761C] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -60,13 +60,13 @@ export function SearchOverlay() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={ui.search.placeholder}
             aria-label={ui.search.placeholder}
-            className="w-full bg-transparent text-lg text-[#0C141C] placeholder:text-[#6E767E] focus:outline-none"
+            className="w-full bg-transparent text-lg text-[#0C141C] placeholder:text-[#6E6A66] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label={ui.nav.close}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#565F67] hover:bg-[#0C141C]/[0.06]"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6E6A66] hover:bg-[#0C141C]/[0.06]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -74,12 +74,12 @@ export function SearchOverlay() {
 
         <div className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-medium text-[#6E767E]">{ui.search.productsHeading}</span>
+            <span className="text-xs font-medium text-[#6E6A66]">{ui.search.productsHeading}</span>
             {query.trim() && (
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="text-xs font-medium text-[#8C6A24] inline-flex items-center gap-1 hover:underline"
+                className="text-xs font-medium text-[#A9761C] inline-flex items-center gap-1 hover:underline"
               >
                 <span>{ui.nav.megaViewAll}</span>
                 <DirArrow className="w-3.5 h-3.5" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function SearchOverlay() {
           </div>
 
           {matches.length === 0 ? (
-            <p className="py-6 text-sm text-[#565F67] text-center">{ui.search.noResults}</p>
+            <p className="py-6 text-sm text-[#6E6A66] text-center">{ui.search.noResults}</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {matches.map((product) => {
@@ -100,7 +100,7 @@ export function SearchOverlay() {
                     onClick={() =>
                       navigate(product.storyRoute ?? { name: 'product', slug: product.slug })
                     }
-                    className="flex items-center gap-3.5 p-2.5 rounded-2xl bg-white border border-[#0C141C]/[0.06] hover:border-[#C89E46]/50 text-start transition-colors"
+                    className="flex items-center gap-3.5 p-2.5 rounded-2xl bg-white border border-[#0C141C]/[0.06] hover:border-[#E0AC3E]/50 text-start transition-colors"
                   >
                     <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0">
                       <SmartImage
@@ -115,7 +115,7 @@ export function SearchOverlay() {
                       <p className="text-sm font-semibold text-[#0C141C] truncate">
                         {t(product.name, locale)}
                       </p>
-                      <p className="text-xs text-[#565F67] tabular-nums mt-0.5">
+                      <p className="text-xs text-[#6E6A66] tabular-nums mt-0.5">
                         {formatCurrency(firstVariant.priceEgp, locale)}
                       </p>
                     </div>

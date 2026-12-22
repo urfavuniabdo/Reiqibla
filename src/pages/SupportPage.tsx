@@ -38,16 +38,16 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
   return (
     <div className="max-w-[1040px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <p className="text-xs font-medium text-[#8C6A24] mb-2">{ui.support.kicker}</p>
+        <p className="text-xs font-medium text-[#A9761C] mb-2">{ui.support.kicker}</p>
         <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.3rem)] font-semibold text-[#0C141C] leading-tight">
           {ui.support.title}
         </h1>
-        <p className="mt-2.5 text-[15px] text-[#565F67]">{ui.support.subtitle}</p>
+        <p className="mt-2.5 text-[15px] text-[#6E6A66]">{ui.support.subtitle}</p>
       </div>
 
       {/* Tabs */}
       <div className="flex justify-center mb-10">
-        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F3EFE6]">
+        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F2F2F2]">
           {(['faq', 'contact', 'shipping'] as const).map((key) => (
             <button
               key={key}
@@ -56,7 +56,7 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
               className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                 tab === key
                   ? 'bg-white text-[#0C141C] shadow-[0_1px_4px_rgba(12,20,28,0.08)]'
-                  : 'text-[#565F67] hover:text-[#0C141C]'
+                  : 'text-[#6E6A66] hover:text-[#0C141C]'
               }`}
             >
               {ui.support.tabs[key]}
@@ -82,13 +82,13 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
                     {t(faq.question, locale)}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8C6A24] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[#A9761C] shrink-0 transition-transform duration-200 ${
                       open ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {open && (
-                  <p className="pb-5 text-sm text-[#565F67] leading-[1.7]">
+                  <p className="pb-5 text-sm text-[#6E6A66] leading-[1.7]">
                     {t(faq.answer, locale)}
                   </p>
                 )}
@@ -117,7 +117,7 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
                 setName(e.target.value);
                 if (formState !== 'idle') setFormState('idle');
               }}
-              className="w-full h-11 px-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#C89E46]"
+              className="w-full h-11 px-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#E0AC3E]"
             />
           </div>
           <div>
@@ -132,7 +132,7 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
                 setContact(e.target.value);
                 if (formState !== 'idle') setFormState('idle');
               }}
-              className="w-full h-11 px-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#C89E46]"
+              className="w-full h-11 px-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#E0AC3E]"
             />
           </div>
           <div>
@@ -147,14 +147,14 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
                 setMessage(e.target.value);
                 if (formState !== 'idle') setFormState('idle');
               }}
-              className="w-full p-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#C89E46]"
+              className="w-full p-4 rounded-xl border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#E0AC3E]"
             />
           </div>
           {formState === 'error' && (
             <p className="text-xs text-[#9E2A2B]">{ui.support.contactError}</p>
           )}
           {formState === 'success' && (
-            <p className="text-xs text-[#8C6A24]">{ui.support.contactSuccess}</p>
+            <p className="text-xs text-[#A9761C]">{ui.support.contactSuccess}</p>
           )}
           <button
             type="submit"
@@ -172,11 +172,11 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
             <h2 className="text-lg font-semibold text-[#0C141C]">
               {ui.support.shippingPreviewTitle}
             </h2>
-            <p className="text-xs text-[#6E767E] mt-1">{ui.support.shippingPreviewSubtitle}</p>
+            <p className="text-xs text-[#6E6A66] mt-1">{ui.support.shippingPreviewSubtitle}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[540px] text-sm">
-              <thead className="bg-[#FAF9F6] text-xs text-[#565F67]">
+              <thead className="bg-[#FFFFFF] text-xs text-[#6E6A66]">
                 <tr>
                   <th className="py-3 px-6 text-start font-medium">{ui.support.govCol}</th>
                   <th className="py-3 px-6 text-start font-medium">{ui.support.regionCol}</th>
@@ -188,11 +188,11 @@ export function SupportPage({ initialSection = 'faq' }: SupportPageProps) {
                 {EGYPT_GOVERNORATES.map((gov) => (
                   <tr key={gov.id}>
                     <td className="py-3 px-6 font-medium text-[#0C141C]">{t(gov.name, locale)}</td>
-                    <td className="py-3 px-6 text-[#565F67]">{t(gov.region, locale)}</td>
+                    <td className="py-3 px-6 text-[#6E6A66]">{t(gov.region, locale)}</td>
                     <td className="py-3 px-6 font-semibold text-[#0C141C] tabular-nums">
                       {formatCurrency(gov.shippingRateEgp, locale)}
                     </td>
-                    <td className="py-3 px-6 text-[#565F67]">{t(gov.estimatedDays, locale)}</td>
+                    <td className="py-3 px-6 text-[#6E6A66]">{t(gov.estimatedDays, locale)}</td>
                   </tr>
                 ))}
               </tbody>

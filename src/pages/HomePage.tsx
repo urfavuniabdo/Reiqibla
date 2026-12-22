@@ -27,6 +27,18 @@ export function HomePage() {
     navigate(parseHashToRoute(trimmed.startsWith('#') ? trimmed : `#${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`));
   };
 
+  // Only the two CTA labels keep a coloured border; every other home button border stays transparent.
+  const ctaBorder = (labelText: string) => {
+    const clean = labelText.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    if (clean === 'اكتشف المزيد') return '#0C141C';
+    if (clean === 'اشتر الآن') return '#E0AC3E';
+    return 'transparent';
+  };
+  const ctaBorderStyle = (labelText: string) => {
+    const borderColor = ctaBorder(labelText);
+    return { borderColor, borderWidth: borderColor === 'transparent' ? 0 : 1 };
+  };
+
   // Group contiguous promo-grid-item sections into balanced architectural grids
   const blocks: Array<{ type: 'single'; section: CmsSection } | { type: 'promo-grid'; items: CmsSection[] }> = [];
   for (const section of sections) {
@@ -43,7 +55,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="bg-[var(--color-alabaster,#FAF9F6)] text-[var(--color-obsidian,#0C141C)]">
+    <div className="bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]">
       {blocks.map((block, blockIdx) => {
         if (block.type === 'promo-grid') {
           return (
@@ -55,7 +67,7 @@ export function HomePage() {
                   const isFullSpan = item.span === 'full';
                   const cardBg = isCustom && item.bgColor ? item.bgColor : undefined;
                   const cardText = isCustom && item.textColor ? item.textColor : undefined;
-                  const accent = item.accentColor || (isDark ? 'var(--color-gold-light,#DFBD74)' : 'var(--color-gold-ink,#8C6A24)');
+                  const accent = item.accentColor || (isDark ? 'var(--color-gold-light,#E3B657)' : 'var(--color-gold-ink,#A9761C)');
 
                   return (
                     <article
@@ -69,7 +81,7 @@ export function HomePage() {
                         !cardBg
                           ? isDark
                             ? 'bg-[var(--color-obsidian-deep,#05090D)] text-white'
-                            : 'bg-[var(--color-sand,#F2EDE3)] text-[var(--color-obsidian,#0C141C)]'
+                            : 'bg-[var(--color-sand,#F2F2F2)] text-[var(--color-obsidian,#0C141C)]'
                           : ''
                       }`}
                     >
@@ -87,10 +99,10 @@ export function HomePage() {
                           isFullSpan
                             ? isDark
                               ? 'bg-gradient-to-t from-[#05090D]/90 via-[#05090D]/32 to-transparent'
-                              : 'bg-gradient-to-t from-[#FAF9F6]/94 via-[#FAF9F6]/52 to-transparent'
+                              : 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                             : isDark
                               ? 'bg-gradient-to-b from-[#05090D]/90 via-[#05090D]/28 to-[#05090D]/45'
-                              : 'bg-gradient-to-b from-[#FAF9F6]/94 via-[#FAF9F6]/52 to-transparent'
+                              : 'bg-gradient-to-b from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                         }`}
                       />
                       <div className="relative z-10 p-8 md:p-12 text-center max-w-md mx-auto">
@@ -112,7 +124,8 @@ export function HomePage() {
                               <button
                                 type="button"
                                 onClick={() => handleCtaClick(item.primaryCta!.targetRoute)}
-                                className={`apple-link ${isDark ? 'text-white' : 'text-[var(--color-obsidian,#0C141C)]'}`}
+                                style={{ backgroundColor: '#0C141C', ...ctaBorderStyle(t(item.primaryCta.label, locale)), color: '#FFFFFF' }}
+                                className="apple-link font-semibold"
                               >
                                 <span>{t(item.primaryCta.label, locale)}</span>
                                 <Chevron className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -122,8 +135,8 @@ export function HomePage() {
                               <button
                                 type="button"
                                 onClick={() => handleCtaClick(item.secondaryCta!.targetRoute)}
-                                style={{ color: accent }}
-                                className="apple-link"
+                                style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(item.secondaryCta.label, locale)), color: '#05090D' }}
+                                className="apple-link font-medium"
                               >
                                 <span>{t(item.secondaryCta.label, locale)}</span>
                                 <Chevron className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -145,7 +158,7 @@ export function HomePage() {
         const isCustom = section.tone === 'custom';
         const accent =
           section.accentColor ||
-          (isDark ? 'var(--color-gold-light,#DFBD74)' : 'var(--color-gold-ink,#8C6A24)');
+          (isDark ? 'var(--color-gold-light,#E3B657)' : 'var(--color-gold-ink,#A9761C)');
 
         if (section.layout === 'hero-dark') {
           return (
@@ -154,7 +167,6 @@ export function HomePage() {
               src={section.image || ''}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone="dark"
-              filmCaption={section.filmCaption ? t(section.filmCaption, locale) : undefined}
               className="min-h-[92vh] md:min-h-[96vh] flex items-center"
               overlayClassName="bg-gradient-to-b from-[#05090D]/62 via-[#05090D]/16 to-[#05090D]/86"
             >
@@ -181,8 +193,8 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                        style={{ backgroundColor: section.accentColor || 'var(--color-gold,#C89E46)' }}
-                        className="h-11 px-7 rounded-full text-[#05090D] text-sm font-semibold hover:brightness-110 transition-all"
+                        style={{ backgroundColor: '#0C141C', ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                        className="h-11 px-7 rounded-full border text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors"
                       >
                         {t(section.primaryCta.label, locale)}
                       </button>
@@ -191,7 +203,8 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
-                        className="h-11 px-7 rounded-full border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                        style={{ ...ctaBorderStyle(t(section.secondaryCta.label, locale)) }}
+                        className="h-11 px-7 rounded-full border bg-[#E0AC3E] text-[#05090D] text-sm font-medium hover:bg-[#E3B657] transition-colors"
                       >
                         {t(section.secondaryCta.label, locale)}
                       </button>
@@ -218,11 +231,67 @@ export function HomePage() {
                   : isDark
                     ? 'bg-[var(--color-obsidian,#0C141C)] text-white'
                     : section.tone === 'sand'
-                      ? 'bg-[var(--color-sand,#F2EDE3)] text-[var(--color-obsidian,#0C141C)]'
-                      : 'bg-[var(--color-alabaster,#FAF9F6)] text-[var(--color-obsidian,#0C141C)]'
+                      ? 'bg-[var(--color-sand,#F2F2F2)] text-[var(--color-obsidian,#0C141C)]'
+                      : 'bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]'
               }`}
             >
-              <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[600px]">
+              {/* Mobile: text sits over the image */}
+              <div className="relative lg:hidden min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden">
+                {section.image && (
+                  <img
+                    src={section.image}
+                    alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                )}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/48 to-[#05090D]/88"
+                />
+                <Reveal className="relative z-10 w-full px-6 py-16 flex flex-col items-start text-start text-white">
+                  <p
+                    dir="ltr"
+                    className="text-xs font-semibold tracking-[0.2em] uppercase mb-3 text-[#E3B657]"
+                  >
+                    {t(section.eyebrow, locale)}
+                  </p>
+                  <h2 className="font-editorial text-[clamp(2.1rem,8vw,3rem)] leading-[1.08] text-white text-balance">
+                    {t(section.headline, locale)}
+                  </h2>
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-white/80">
+                    {t(section.body, locale)}
+                  </p>
+                  {(section.primaryCta || section.secondaryCta) && (
+                    <div className="mt-8 flex flex-wrap items-center gap-5">
+                      {section.primaryCta && (
+                        <button
+                          type="button"
+                          onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
+                          style={{ ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                          className="h-11 px-7 rounded-full border bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors whitespace-nowrap"
+                        >
+                          {t(section.primaryCta.label, locale)}
+                        </button>
+                      )}
+                      {section.secondaryCta && (
+                        <button
+                          type="button"
+                          onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
+                          style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(section.secondaryCta.label, locale)), color: '#05090D' }}
+                          className="apple-link h-11 px-2 text-sm font-semibold whitespace-nowrap"
+                        >
+                          <span>{t(section.secondaryCta.label, locale)}</span>
+                          <Chevron className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </Reveal>
+              </div>
+
+              {/* Desktop: text beside the image */}
+              <div className="hidden lg:grid w-full grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[600px]">
                 <Reveal
                   className={`lg:col-span-5 px-6 sm:px-10 md:px-14 py-12 lg:py-16 flex flex-col justify-center items-start text-start ${
                     reverse ? 'lg:order-2' : ''
@@ -251,11 +320,8 @@ export function HomePage() {
                         <button
                           type="button"
                           onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                          className={`h-11 px-7 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
-                            isDark
-                              ? 'bg-[var(--color-gold,#C89E46)] text-[#05090D] hover:brightness-110'
-                              : 'bg-[var(--color-obsidian,#0C141C)] text-white hover:opacity-90'
-                          }`}
+                          style={{ ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                          className="h-11 px-7 rounded-full border bg-[#0C141C] text-white text-sm font-semibold transition-colors whitespace-nowrap hover:bg-[#1E2B38]"
                         >
                           {t(section.primaryCta.label, locale)}
                         </button>
@@ -264,9 +330,8 @@ export function HomePage() {
                         <button
                           type="button"
                           onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
-                          className={`apple-link h-11 px-2 text-sm font-semibold whitespace-nowrap ${
-                            isDark ? 'text-white' : 'text-[var(--color-obsidian,#0C141C)]'
-                          }`}
+                          style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(section.secondaryCta.label, locale)), color: '#05090D' }}
+                          className="apple-link h-11 px-2 text-sm font-semibold whitespace-nowrap"
                         >
                           <span>{t(section.secondaryCta.label, locale)}</span>
                           <Chevron className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -277,7 +342,7 @@ export function HomePage() {
                 </Reveal>
 
                 <div
-                  className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] lg:min-h-full overflow-hidden bg-[#EAE5DC] ${
+                  className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] lg:min-h-full overflow-hidden bg-[#E6E2DA] ${
                     reverse ? 'lg:order-1' : ''
                   }`}
                 >
@@ -303,12 +368,11 @@ export function HomePage() {
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone={isDark ? 'dark' : 'light'}
               loading="lazy"
-              filmCaption={section.filmCaption ? t(section.filmCaption, locale) : undefined}
               className="min-h-[76vh] md:min-h-[84vh] flex items-center border-t-4 border-white"
               overlayClassName={
                 isDark
                   ? 'bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/28 to-[#05090D]/82'
-                  : 'bg-gradient-to-b from-[#FAF9F6]/82 via-[#FAF9F6]/42 to-[#FAF9F6]/86'
+                  : 'bg-gradient-to-b from-[#FFFFFF]/82 via-[#FFFFFF]/42 to-[#FFFFFF]/86'
               }
             >
               <div className="max-w-[820px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[76vh] md:min-h-[84vh]">
@@ -328,7 +392,7 @@ export function HomePage() {
                 </h2>
                 <p
                   className={`mt-4 max-w-lg text-base md:text-lg leading-relaxed ${
-                    isDark ? 'text-white/76' : 'text-[#414B54]'
+                    isDark ? 'text-white/76' : 'text-[#6E6A66]'
                   }`}
                 >
                   {t(section.body, locale)}
@@ -339,11 +403,8 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                        className={`h-11 px-7 rounded-full text-sm font-semibold transition-colors ${
-                          isDark
-                            ? 'bg-white text-[#0C141C] hover:bg-[#F2EDE3]'
-                            : 'bg-[#0C141C] text-white hover:opacity-90'
-                        }`}
+                        style={{ ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                        className="h-11 px-7 rounded-full border bg-[#0C141C] text-white text-sm font-semibold transition-colors hover:bg-[#1E2B38]"
                       >
                         {t(section.primaryCta.label, locale)}
                       </button>
@@ -352,7 +413,7 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
-                        style={{ color: accent }}
+                        style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(section.secondaryCta.label, locale)), color: '#05090D' }}
                         className="apple-link h-11 px-2 text-sm font-medium"
                       >
                         <span>{t(section.secondaryCta.label, locale)}</span>
@@ -380,8 +441,8 @@ export function HomePage() {
                   : isDark
                     ? 'bg-[var(--color-obsidian,#0C141C)] text-white'
                     : section.tone === 'sand'
-                      ? 'bg-[var(--color-sand,#F2EDE3)] text-[var(--color-obsidian,#0C141C)]'
-                      : 'bg-[var(--color-alabaster,#FAF9F6)] text-[var(--color-obsidian,#0C141C)]'
+                      ? 'bg-[var(--color-sand,#F2F2F2)] text-[var(--color-obsidian,#0C141C)]'
+                      : 'bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]'
               }`}
             >
               <Reveal className="max-w-[820px] mx-auto px-6 text-center space-y-5">
@@ -405,18 +466,8 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                        style={
-                          section.accentColor
-                            ? { backgroundColor: section.accentColor, color: '#05090D' }
-                            : undefined
-                        }
-                        className={`h-11 px-7 rounded-full text-sm font-semibold transition-colors ${
-                          section.accentColor
-                            ? ''
-                            : isDark
-                              ? 'bg-[var(--color-gold,#C89E46)] text-[#05090D]'
-                              : 'bg-[var(--color-obsidian,#0C141C)] text-white'
-                        }`}
+                        style={{ backgroundColor: '#0C141C', color: '#FFFFFF', ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                        className="h-11 px-7 rounded-full border text-sm font-semibold transition-colors hover:brightness-110"
                       >
                         {t(section.primaryCta.label, locale)}
                       </button>
@@ -425,6 +476,7 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
+                        style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(section.secondaryCta.label, locale)), color: '#05090D' }}
                         className="apple-link h-11 px-2 text-sm font-medium"
                       >
                         <span>{t(section.secondaryCta.label, locale)}</span>
@@ -446,7 +498,6 @@ export function HomePage() {
             alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
             tone="dark"
             loading="lazy"
-            filmCaption={section.filmCaption ? t(section.filmCaption, locale) : undefined}
             className="min-h-[62vh] flex items-center"
             overlayClassName="bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/40 to-[#05090D]/86"
           >
@@ -469,8 +520,8 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                      style={{ backgroundColor: section.accentColor || 'var(--color-gold,#C89E46)' }}
-                      className="h-12 px-8 rounded-full text-[#05090D] text-sm font-semibold hover:brightness-110 transition-all"
+                      style={{ backgroundColor: '#0C141C', ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
+                      className="h-11 px-7 rounded-full border text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors"
                     >
                       {t(section.primaryCta.label, locale)}
                     </button>
@@ -479,7 +530,8 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
-                      className="h-12 px-7 rounded-full border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                      style={{ ...ctaBorderStyle(t(section.secondaryCta.label, locale)) }}
+                      className="h-11 px-7 rounded-full border bg-[#E0AC3E] text-[#05090D] text-sm font-medium hover:bg-[#E3B657] transition-colors"
                     >
                       {t(section.secondaryCta.label, locale)}
                     </button>

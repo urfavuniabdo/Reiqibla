@@ -5,19 +5,19 @@
   --color-obsidian: #0C141C;
   --color-obsidian-deep: #05090D;
   --color-obsidian-soft: #141F2B;
-  --color-gold: #C89E46;
-  --color-gold-hover: #B88F38;
-  --color-gold-ink: #8C6A24;
-  --color-gold-light: #DFBD74;
-  --color-gold-hairline: rgba(200, 158, 70, 0.28);
-  --color-gold-wash: #F7F2E6;
-  --color-alabaster: #FAF9F6;
+  --color-gold: #E0AC3E;
+  --color-gold-hover: #C7962F;
+  --color-gold-ink: #A9761C;
+  --color-gold-light: #E3B657;
+  --color-gold-hairline: rgba(224, 172, 62, 0.28);
+  --color-gold-wash: #F2F2F2;
+  --color-alabaster: #FFFFFF;
   --color-canvas: #FFFFFF;
-  --color-sand: #F2EDE3;
-  --color-sand-deep: #E6DFD0;
+  --color-sand: #F2F2F2;
+  --color-sand-deep: #E6E2DA;
   --color-ink: #0C141C;
-  --color-ink-muted: #565F67;
-  --color-ink-subtle: #6E767E;
+  --color-ink-muted: #6E6A66;
+  --color-ink-subtle: #6E6A66;
   --color-hairline: rgba(12, 20, 28, 0.09);
   --color-hairline-dark: rgba(255, 255, 255, 0.12);
 
@@ -136,9 +136,9 @@ html[dir="rtl"] .font-editorial {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(200, 158, 70, 0.08) 42%,
-    rgba(223, 189, 116, 0.14) 50%,
-    rgba(200, 158, 70, 0.06) 58%,
+    rgba(224, 172, 62, 0.08) 42%,
+    rgba(227, 182, 87, 0.14) 50%,
+    rgba(224, 172, 62, 0.06) 58%,
     transparent 100%
   );
   animation: ambientLightSweep 18s ease-in-out infinite;
@@ -210,32 +210,47 @@ html[dir="rtl"] .animate-drawer-in {
   animation: drawerSlideStartRtl 0.32s var(--ease-luxury) both;
 }
 
-/* Apple-style minimalist link underline */
+/* Every plain button and link keeps a border box, even when the border is transparent. */
+button:not([class*="border"]):not(.apple-link),
+a:not([class*="border"]):not(.apple-link) {
+  border: 1px solid transparent;
+}
+
+/* Unified outlined pill for secondary text button links */
 .apple-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.75rem;
+  padding-inline: 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 220ms var(--ease-luxury),
+    border-color 220ms var(--ease-luxury);
+}
+
+.apple-link:hover {
+  border-color: currentColor;
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
 }
 
 .apple-link::after {
   content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -2px;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 220ms var(--ease-luxury);
-}
-
-.apple-link:hover::after {
-  transform: scaleX(1);
+  display: none;
 }
 
 :focus-visible {
-  outline: 2px solid #C89E46;
+  outline: 2px solid #E0AC3E;
   outline-offset: 2px;
 }
 

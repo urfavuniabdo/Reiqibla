@@ -85,15 +85,15 @@ export function CategoryEditor({
   };
 
   const inputCls =
-    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46]';
+    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E]';
   const areaCls =
-    'w-full min-h-[76px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46] resize-y';
+    'w-full min-h-[76px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E] resize-y';
 
   return (
     <div className="fixed inset-0 z-[60] bg-[#05090D]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-3xl max-h-[92vh] bg-[#FAF9F6] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[92vh] bg-[#FFFFFF] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
       >
         <div className="px-6 py-4 bg-white border-b border-[#0C141C]/10 flex items-center justify-between">
           <h2 className="text-base font-semibold text-[#0C141C]">
@@ -165,7 +165,7 @@ export function CategoryEditor({
                     type="checkbox"
                     checked={productSlugs.includes(p.slug)}
                     onChange={() => toggleProductSlug(p.slug)}
-                    className="w-4 h-4 accent-[#C89E46]"
+                    className="w-4 h-4 accent-[#E0AC3E]"
                   />
                   <span>{isRtl ? p.name.ar : p.name.en}</span>
                 </label>
@@ -178,7 +178,7 @@ export function CategoryEditor({
           <button type="button" onClick={onCancel} className="h-10 px-5 rounded-full border border-[#0C141C]/15 text-sm font-medium">
             {isRtl ? 'إلغاء' : 'Cancel'}
           </button>
-          <button type="submit" disabled={submitting} className="h-10 px-7 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] disabled:opacity-50">
+          <button type="submit" disabled={submitting} className="h-10 px-7 rounded-full bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] disabled:opacity-50">
             {submitting ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : isRtl ? 'حفظ الفئة' : 'Save Category'}
           </button>
         </div>

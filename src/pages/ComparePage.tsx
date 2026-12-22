@@ -54,13 +54,13 @@ export function ComparePage() {
   return (
     <div className="max-w-[1100px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8C6A24] mb-2">
+        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#A9761C] mb-2">
           {ui.compare.kicker}
         </p>
         <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.4rem)] text-[#0C141C] leading-tight text-balance">
           {ui.compare.title}
         </h1>
-        <p className="mt-3 text-[15px] text-[#565F67]">{ui.compare.subtitle}</p>
+        <p className="mt-3 text-[15px] text-[#6E6A66]">{ui.compare.subtitle}</p>
       </div>
 
       {/* Scroll-safe comparison surface */}
@@ -69,7 +69,7 @@ export function ComparePage() {
           <table className="w-full min-w-[640px] border-collapse">
             <thead>
               <tr className="border-b border-[#0C141C]/[0.08]">
-                <th className="w-[28%] p-6 text-start align-bottom text-xs font-medium text-[#6E767E]">
+                <th className="w-[28%] p-6 text-start align-bottom text-xs font-medium text-[#6E6A66]">
                   {ui.compare.feature}
                 </th>
                 {comparable.map((product) => (
@@ -83,7 +83,7 @@ export function ComparePage() {
                         className="w-full h-full"
                       />
                     </div>
-                    <p dir="ltr" className="text-xs text-[#8C6A24] font-medium inline-block">{product.code}</p>
+                    <p dir="ltr" className="text-xs text-[#A9761C] font-medium inline-block">{product.code}</p>
                     <h2 className="text-xl font-semibold text-[#0C141C] mt-1">
                       {t(product.name, locale)}
                     </h2>
@@ -125,8 +125,8 @@ export function ComparePage() {
             </thead>
             <tbody className="divide-y divide-[#0C141C]/[0.06] text-sm">
               {rows.map((row) => (
-                <tr key={row.key} className="hover:bg-[#FAF9F6]/60 transition-colors">
-                  <td className="p-5 md:px-6 text-[#565F67] font-medium">{row.label}</td>
+                <tr key={row.key} className="hover:bg-[#FFFFFF]/60 transition-colors">
+                  <td className="p-5 md:px-6 text-[#6E6A66] font-medium">{row.label}</td>
                   {comparable.map((product) => (
                     <td key={product.id} className="p-5 md:px-6 text-[#0C141C] tabular-nums">
                       {row.render(product)}

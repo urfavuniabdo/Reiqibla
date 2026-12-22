@@ -24,6 +24,8 @@ import { formatCurrency, t } from '../utils/format';
 import { AmbientFilm } from '../components/AmbientFilm';
 import { ProductSubNav, type SubNavItem } from '../components/ProductSubNav';
 import { GroupedSpecsSection } from '../components/GroupedSpecsSection';
+import { ColorReelStage } from '../components/ColorReelStage';
+import { COLOR_REELS } from '../config/colorReels';
 import { Reveal } from '../components/Reveal';
 
 interface StoryChapter {
@@ -145,7 +147,7 @@ const PRODUCT_STORIES: Record<string, ProductStoryConfig> = {
     },
   },
   'qwatch-s6-lite': {
-    heroTone: 'light',
+    heroTone: 'dark',
     heroImage: CONCEPT_MEDIA.qwatchArchitectural,
     heroCaption: {
       ar: 'منشور زجاجي مدخن وحافة ذهبية مصقولة فوق حجر جيري مضاء بضوء النهار.',
@@ -466,7 +468,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
     if (story.chapters.length > 0) {
       items.push({ id: story.chapters[0].id, label: ui.productExp.design });
     }
-    if (product.variants.length > 1) {
+    if (product.variants.length > 1 && product.slug !== 'complete-faith-duo') {
       items.push({ id: 'finishes', label: ui.productExp.finish });
     }
     if (story.showInTheBoxStill) {
@@ -525,6 +527,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
   }
 
   const activeVariant = product.variants[selectedFinishIdx] ?? product.variants[0];
+  const colorReel = COLOR_REELS[product.slug];
   const canBuy = product.variants.some((v) => v.availability !== 'coming-soon');
   const isDarkHero = story.heroTone === 'dark';
 
@@ -550,7 +553,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
     <>
       <div
         className={`animate-page-enter ${
-          isDarkHero ? 'bg-[#05090D] text-white' : 'bg-[#FAF9F6] text-[#0C141C]'
+          isDarkHero ? 'bg-[#05090D] text-white' : 'bg-[#FFFFFF] text-[#0C141C]'
         }`}
       >
 
@@ -561,14 +564,13 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             src={story.heroImage}
             alt={t(product.name, locale)}
             tone="dark"
-            filmCaption={t(story.heroCaption, locale)}
             className="min-h-[82vh] md:min-h-[88vh] flex items-center"
             overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/42 to-[#05090D]/92"
           >
             <div className="max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[82vh] md:min-h-[88vh]">
               <p
                 dir="ltr"
-                className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#DFBD74] mb-4"
+                className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#E3B657] mb-4"
               >
                 {t(story.eyebrow, locale)}
               </p>
@@ -582,7 +584,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'buy', slug: product.slug })}
-                  className="h-12 px-8 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] transition-colors"
+                  className="h-11 px-7 rounded-full border border-transparent bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] transition-colors"
                 >
                   {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
                 </button>
@@ -598,34 +600,34 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             </div>
           </AmbientFilm>
         ) : (
-          <div className="bg-[#FAF9F6] text-[#0C141C]">
+          <div className="bg-[#FFFFFF] text-[#0C141C]">
             <div className="max-w-[900px] mx-auto px-6 pt-[96px] pb-8 md:pt-[116px] md:pb-10 text-center">
               <p
                 dir="ltr"
-                className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#8C6A24] mb-3"
+                className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#A9761C] mb-3"
               >
                 {t(story.eyebrow, locale)}
               </p>
               <h1 className="font-editorial text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.04] text-[#0C141C] text-balance">
                 {t(story.headline, locale)}
               </h1>
-              <p className="mt-3.5 max-w-xl mx-auto text-[15px] md:text-[17px] text-[#414B54] leading-relaxed">
+              <p className="mt-3.5 max-w-xl mx-auto text-[15px] md:text-[17px] text-[#6E6A66] leading-relaxed">
                 {t(story.subtitle, locale)}
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'buy', slug: product.slug })}
-                  className="h-11 px-7 rounded-full bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors"
+                  className="h-11 px-7 rounded-full border border-transparent bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors"
                 >
                   {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
                 </button>
-                <span className="text-sm font-medium text-[#565F67] tabular-nums">
+                <span className="text-sm font-medium text-[#6E6A66] tabular-nums">
                   {canBuy ? priceSummary : ui.shop.comingSoon}
                 </span>
               </div>
               {!canBuy && (
-                <p className="mt-3.5 max-w-md mx-auto text-xs text-[#6E767E] leading-relaxed">
+                <p className="mt-3.5 max-w-md mx-auto text-xs text-[#6E6A66] leading-relaxed">
                   {ui.productExp.comingSoonNote}
                 </p>
               )}
@@ -639,7 +641,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   tone="light"
                   objectPosition={story.heroObjectPosition ?? 'object-center'}
                   className="aspect-[16/9] md:aspect-[16/7.2] md:max-h-[54vh]"
-                  overlayClassName="bg-gradient-to-b from-[#FAF9F6]/16 via-transparent to-[#05090D]/26"
+                  overlayClassName="bg-gradient-to-b from-[#FFFFFF]/16 via-transparent to-[#05090D]/26"
                 />
               </div>
             </div>
@@ -672,18 +674,18 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   className={`rounded-[24px] p-7 md:p-8 flex flex-col justify-between min-h-[210px] ${
                     isDarkHero
                       ? 'bg-[#141F2B]/70 border border-white/[0.08]'
-                      : 'bg-[#FAF9F6] border border-[#0C141C]/[0.07]'
+                      : 'bg-[#FFFFFF] border border-[#0C141C]/[0.07]'
                   }`}
                 >
                   <Icon
-                    className={`w-6 h-6 ${isDarkHero ? 'text-[#DFBD74]' : 'text-[#8C6A24]'}`}
+                    className={`w-6 h-6 ${isDarkHero ? 'text-[#E3B657]' : 'text-[#A9761C]'}`}
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
                   <div className="mt-10">
                     <p
                       className={`text-xs font-medium mb-2 ${
-                        isDarkHero ? 'text-white/60' : 'text-[#6E767E]'
+                        isDarkHero ? 'text-white/60' : 'text-[#6E6A66]'
                       }`}
                     >
                       {t(item.label, locale)}
@@ -720,7 +722,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               />
               <div className="relative z-10 max-w-[1160px] mx-auto w-full px-6 md:px-8 pb-16 pt-28 md:pb-24">
                 <Reveal className="max-w-2xl">
-                  <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#DFBD74] mb-3">
+                  <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-3">
                     {t(chapter.kicker, locale)}
                   </p>
                   <h2 className="font-editorial text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.06] text-white text-balance">
@@ -744,7 +746,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             >
               <div className="max-w-[1120px] mx-auto px-6 md:px-8">
                 <Reveal className="max-w-2xl mx-auto text-center mb-12 md:mb-16">
-                  <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#DFBD74] mb-3">
+                  <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-3">
                     {t(chapter.kicker, locale)}
                   </p>
                   <h2 className="font-editorial text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.08] text-white text-balance">
@@ -776,18 +778,17 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 alt={t(chapter.alt, locale)}
                 tone={isAmbDark ? 'dark' : 'light'}
                 loading="lazy"
-                filmCaption={chapter.filmCaption ? t(chapter.filmCaption, locale) : undefined}
                 className="min-h-[68vh] md:min-h-[76vh] flex items-center"
                 overlayClassName={
                   isAmbDark
                     ? 'bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/38 to-[#05090D]/84'
-                    : 'bg-gradient-to-b from-[#FAF9F6]/90 via-[#FAF9F6]/58 to-[#FAF9F6]/88'
+                    : 'bg-gradient-to-b from-[#FFFFFF]/90 via-[#FFFFFF]/58 to-[#FFFFFF]/88'
                 }
               >
                 <div className="max-w-[820px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[68vh] md:min-h-[76vh]">
                   <p
                     className={`text-xs font-semibold tracking-[0.2em] uppercase mb-3 ${
-                      isAmbDark ? 'text-[#DFBD74]' : 'text-[#8C6A24]'
+                      isAmbDark ? 'text-[#E3B657]' : 'text-[#A9761C]'
                     }`}
                   >
                     {t(chapter.kicker, locale)}
@@ -801,7 +802,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   </h2>
                   <p
                     className={`mt-5 max-w-xl text-base md:text-lg leading-relaxed ${
-                      isAmbDark ? 'text-white/78' : 'text-[#414B54]'
+                      isAmbDark ? 'text-white/78' : 'text-[#6E6A66]'
                     }`}
                   >
                     {t(chapter.body, locale)}
@@ -829,7 +830,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               >
                 <p
                   className={`text-xs font-semibold tracking-[0.2em] uppercase ${
-                    isSplitDark ? 'text-[#DFBD74]' : 'text-[#8C6A24]'
+                    isSplitDark ? 'text-[#E3B657]' : 'text-[#A9761C]'
                   }`}
                 >
                   {t(chapter.kicker, locale)}
@@ -838,7 +839,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   <p
                     dir="ltr"
                     className={`text-sm font-semibold tabular-nums inline-block ${
-                      isSplitDark ? 'text-white/55' : 'text-[#6E767E]'
+                      isSplitDark ? 'text-white/55' : 'text-[#6E6A66]'
                     }`}
                   >
                     {t(chapter.metric, locale)}
@@ -853,7 +854,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 </h2>
                 <p
                   className={`text-base md:text-[17px] leading-relaxed ${
-                    isSplitDark ? 'text-white/74' : 'text-[#565F67]'
+                    isSplitDark ? 'text-white/74' : 'text-[#6E6A66]'
                   }`}
                 >
                   {t(chapter.body, locale)}
@@ -882,21 +883,31 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
       })}
 
       {/* ACT 4 — Interactive Finish & Color Explorer (Architectural Swatch Monolith — Zero Image Duplication!) */}
-      {product.variants.length > 1 && (
+      {product.variants.length > 1 && product.slug !== 'complete-faith-duo' && (
         <section
           id="finishes"
-          className="scroll-mt-subnav bg-[#F2EDE3] text-[#0C141C] py-24 md:py-32 border-t border-[#0C141C]/[0.07]"
+          className="scroll-mt-subnav bg-[#F2F2F2] text-[#0C141C] py-28 md:py-36 border-t border-[#0C141C]/[0.07]"
         >
-          <div className="max-w-[1060px] mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="max-w-[1200px] mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div className="lg:col-span-6">
-              {/* Sculptural radial finish monolith representing selected color */}
-              <div className="relative aspect-[4/3] w-full rounded-[32px] overflow-hidden bg-white border border-[#0C141C]/[0.06] shadow-[0_24px_60px_rgba(12,20,28,0.06)] flex items-center justify-center p-10">
-                <div
-                  aria-hidden="true"
-                  className="w-48 h-48 md:w-56 md:h-56 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[inset_-18px_-22px_40px_rgba(5,9,13,0.28),inset_12px_14px_28px_rgba(255,255,255,0.24),0_28px_60px_rgba(12,20,28,0.22)] ring-1 ring-black/10"
-                  style={{ backgroundColor: activeVariant.colorHex }}
-                />
-                <div className="absolute bottom-6 inset-x-6 flex items-center justify-between text-xs text-[#6E767E]">
+              {/* Product finish stage: the colour reel for the ring and watch pages, a swatch monolith for other devices */}
+              <div className="relative aspect-[4/3] w-full rounded-[36px] overflow-hidden bg-white border border-[#0C141C]/[0.06] shadow-[0_24px_60px_rgba(12,20,28,0.06)] flex items-center justify-center p-4">
+                {colorReel ? (
+                  <ColorReelStage
+                    key={product.slug}
+                    reel={colorReel}
+                    colorId={activeVariant.id}
+                    colorHex={activeVariant.colorHex}
+                    alt={`${t(product.name, locale)} — ${t(activeVariant.colorName, locale)}`}
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="w-56 h-56 md:w-64 md:h-64 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[inset_-18px_-22px_40px_rgba(5,9,13,0.28),inset_12px_14px_28px_rgba(255,255,255,0.24),0_28px_60px_rgba(12,20,28,0.22)] ring-1 ring-black/10"
+                    style={{ backgroundColor: activeVariant.colorHex }}
+                  />
+                )}
+                <div className="absolute bottom-6 inset-x-6 flex items-center justify-between text-xs text-[#6E6A66]">
                   <span className="font-medium text-[#0C141C]">
                     {t(activeVariant.colorName, locale)}
                   </span>
@@ -907,19 +918,19 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8C6A24]">
+            <div className="lg:col-span-6 space-y-7">
+              <p className="text-sm font-semibold tracking-[0.2em] uppercase text-[#A9761C]">
                 {ui.productExp.finish}
               </p>
-              <h2 className="font-editorial text-[clamp(2rem,4vw,3.2rem)] leading-[1.08] text-[#0C141C]">
+              <h2 className="font-editorial text-[clamp(2.4rem,4.5vw,3.7rem)] leading-[1.08] text-[#0C141C]">
                 {ui.productExp.exploreFinish}
               </h2>
-              <p className="text-sm text-[#565F67] leading-relaxed">
+              <p className="text-base text-[#6E6A66] leading-relaxed">
                 {ui.productExp.finishConceptualHint}
               </p>
 
               <div className="pt-2">
-                <p className="text-xs text-[#6E767E] mb-3">
+                <p className="text-sm text-[#6E6A66] mb-3">
                   {ui.productExp.selectedFinish}:{' '}
                   <span className="font-semibold text-[#0C141C]">
                     {t(activeVariant.colorName, locale)}
@@ -928,20 +939,25 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   {product.variants.map((variant, idx) => {
                     const selected = idx === selectedFinishIdx;
+                    // Finishes outside the colour reel (for example the grey watch) stay visible but do nothing.
+                    const inert = Boolean(colorReel && colorReel.stops[variant.id] === undefined);
                     return (
                       <button
                         key={variant.id}
                         type="button"
-                        onClick={() => setSelectedFinishIdx(idx)}
+                        onClick={() => {
+                          if (!inert) setSelectedFinishIdx(idx);
+                        }}
+                        aria-disabled={inert || undefined}
                         aria-pressed={selected}
-                        className={`h-11 px-4 rounded-full border inline-flex items-center gap-2.5 text-sm font-medium transition-all ${
+                        className={`h-12 px-5 rounded-full border inline-flex items-center gap-3 text-base font-medium transition-all ${
                           selected
                             ? 'bg-[#0C141C] text-white border-[#0C141C]'
                             : 'bg-white text-[#0C141C] border-[#0C141C]/[0.12] hover:border-[#0C141C]/40'
                         }`}
                       >
                         <span
-                          className="w-4 h-4 rounded-full ring-1 ring-white/40 shrink-0"
+                          className="w-5 h-5 rounded-full ring-1 ring-white/40 shrink-0"
                           style={{ backgroundColor: variant.colorHex }}
                         />
                         <span>{t(variant.colorName, locale)}</span>
@@ -952,8 +968,8 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               </div>
 
               {activeVariant.ringSizes && activeVariant.ringSizes.length > 0 && (
-                <div className="pt-2 text-sm text-[#565F67]">
-                  <span className="text-xs text-[#6E767E]">{ui.productExp.availableSizes}: </span>
+                <div className="pt-2 text-sm text-[#6E6A66]">
+                  <span className="text-xs text-[#6E6A66]">{ui.productExp.availableSizes}: </span>
                   <span dir="ltr" className="font-medium text-[#0C141C] tabular-nums">
                     {activeVariant.ringSizes.join(' · ')} mm
                   </span>
@@ -964,7 +980,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'buy', slug: product.slug })}
-                  className="h-11 px-7 rounded-full bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors inline-flex items-center gap-2"
+                  className="h-12 px-8 rounded-full bg-[#0C141C] text-white text-base font-semibold hover:bg-[#1E2B38] transition-colors inline-flex items-center gap-2"
                 >
                   <span>{canBuy ? ui.actions.buy : ui.pdp.viewDetails}</span>
                   <Chevron className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -983,18 +999,18 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
         >
           <div className="max-w-[1160px] mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-6">
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8C6A24]">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#A9761C]">
                 {ui.productExp.inTheBox}
               </p>
               <h2 className="font-editorial text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08]">
                 {ui.productExp.boxTitle}
               </h2>
-              <p className="text-sm text-[#565F67] leading-relaxed">{ui.productExp.boxSubtitle}</p>
+              <p className="text-sm text-[#6E6A66] leading-relaxed">{ui.productExp.boxSubtitle}</p>
               <ul className="space-y-3 pt-2 border-t border-[#0C141C]/[0.08]">
                 {product.inTheBox.map((item) => (
                   <li key={item.en} className="flex items-start gap-3 text-[15px] text-[#0C141C]">
                     <Check
-                      className="w-4 h-4 text-[#8C6A24] shrink-0 mt-1"
+                      className="w-4 h-4 text-[#A9761C] shrink-0 mt-1"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -1030,7 +1046,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
       {/* ACT 7 — Closing Purchase & Related Devices Band */}
       <section className="bg-[#0C141C] text-white pt-24 pb-32 md:pt-28 md:pb-36">
         <div className="max-w-[1060px] mx-auto px-6 md:px-8 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#DFBD74] mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-4">
             {t(product.name, locale)}
           </p>
           <h2 className="font-editorial text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.08] text-white text-balance">
@@ -1044,7 +1060,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             <button
               type="button"
               onClick={() => navigate({ name: 'buy', slug: product.slug })}
-              className="h-12 px-8 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] transition-colors"
+              className="h-11 px-7 rounded-full border border-transparent bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] transition-colors"
             >
               {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
             </button>
@@ -1052,11 +1068,11 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-white/60">
             <span className="inline-flex items-center gap-2">
-              <Truck className="w-4 h-4 text-[#DFBD74]" strokeWidth={1.5} aria-hidden="true" />
+              <Truck className="w-4 h-4 text-[#E3B657]" strokeWidth={1.5} aria-hidden="true" />
               <span>{ui.pdp.codNote}</span>
             </span>
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#DFBD74]" strokeWidth={1.5} aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-[#E3B657]" strokeWidth={1.5} aria-hidden="true" />
               <span>{ui.pdp.warrantyNote}</span>
             </span>
           </div>
@@ -1064,7 +1080,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
           {/* Related Dedicated Product Destinations */}
           {relatedProducts.length > 0 && (
             <div className="mt-20 pt-14 border-t border-white/[0.1] text-start">
-              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#DFBD74] mb-2">
+              <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E3B657] mb-2">
                 {ui.productExp.relatedEyebrow}
               </p>
               <h3 className="font-editorial text-2xl md:text-3xl text-white mb-8">
@@ -1078,7 +1094,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                     className="rounded-2xl bg-[#141F2B]/80 border border-white/[0.08] p-6 flex flex-col justify-between gap-6"
                   >
                     <div>
-                      <p dir="ltr" className="text-xs text-[#DFBD74] mb-1.5 inline-block">
+                      <p dir="ltr" className="text-xs text-[#E3B657] mb-1.5 inline-block">
                         {rel.code}
                       </p>
                       <h4 className="text-xl font-semibold text-white">
@@ -1106,7 +1122,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                         <button
                           type="button"
                           onClick={() => navigate({ name: 'buy', slug: rel.slug })}
-                          className="apple-link text-[#DFBD74]"
+                          className="apple-link text-[#E3B657]"
                         >
                           <span>{ui.actions.buy}</span>
                           <Chevron className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />

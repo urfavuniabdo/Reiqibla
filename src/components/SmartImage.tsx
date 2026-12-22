@@ -30,7 +30,7 @@ export function SmartImage({
   const [failed, setFailed] = useState(false);
 
   const isCutout = variant === 'png-cutout';
-  const bgClass = tone === 'dark' ? 'bg-[#0C141C]' : 'bg-[#F2EDE3]';
+  const bgClass = tone === 'dark' ? 'bg-[#0C141C]' : 'bg-[#F2F2F2]';
 
   if (failed) {
     return (
@@ -39,10 +39,10 @@ export function SmartImage({
         role="img"
         aria-label={alt}
       >
-        <div className="h-10 w-10 rounded-full border border-[#C89E46]/40 flex items-center justify-center mb-3">
-          <span className="text-[#C89E46] font-semibold text-sm">Q</span>
+        <div className="h-10 w-10 rounded-full border border-[#E0AC3E]/40 flex items-center justify-center mb-3">
+          <span className="text-[#E0AC3E] font-semibold text-sm">Q</span>
         </div>
-        <span className={`text-xs text-center px-6 ${tone === 'dark' ? 'text-white/70' : 'text-[#565F67]'}`}>
+        <span className={`text-xs text-center px-6 ${tone === 'dark' ? 'text-white/70' : 'text-[#6E6A66]'}`}>
           {alt}
         </span>
       </div>

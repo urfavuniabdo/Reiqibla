@@ -46,11 +46,11 @@ export function MediaPickerField({
     <div className="space-y-2">
       <label className="block text-xs font-semibold text-[#0C141C]">{label}</label>
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-        <div className="w-20 h-14 rounded-lg overflow-hidden bg-[#F2EDE3] border border-[#0C141C]/10 shrink-0 flex items-center justify-center">
+        <div className="w-20 h-14 rounded-lg overflow-hidden bg-[#F2F2F2] border border-[#0C141C]/10 shrink-0 flex items-center justify-center">
           {hasValidPreview ? (
             <img src={value} alt={label} className="w-full h-full object-cover" />
           ) : (
-            <ImageIcon className="w-5 h-5 text-[#6E767E]" strokeWidth={1.5} />
+            <ImageIcon className="w-5 h-5 text-[#6E6A66]" strokeWidth={1.5} />
           )}
         </div>
 
@@ -60,14 +60,14 @@ export function MediaPickerField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://... or /src/assets/images/..."
-          className="flex-1 h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-xs text-[#0C141C] focus:outline-none focus:border-[#C89E46]"
+          className="flex-1 h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-xs text-[#0C141C] focus:outline-none focus:border-[#E0AC3E]"
         />
 
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="h-10 px-3 rounded-lg border border-[#0C141C]/15 bg-white text-xs font-medium text-[#0C141C] hover:border-[#C89E46] transition-colors inline-flex items-center gap-1.5"
+            className="h-10 px-3 rounded-lg border border-[#0C141C]/15 bg-white text-xs font-medium text-[#0C141C] hover:border-[#E0AC3E] transition-colors inline-flex items-center gap-1.5"
           >
             <ImageIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>{isRtl ? 'المكتبة' : 'Library'}</span>
@@ -101,7 +101,7 @@ export function MediaPickerField({
           onClick={() => setPickerOpen(false)}
         >
           <div
-            className="w-full max-w-3xl max-h-[80vh] bg-[#FAF9F6] rounded-2xl border border-[#0C141C]/10 flex flex-col overflow-hidden"
+            className="w-full max-w-3xl max-h-[80vh] bg-[#FFFFFF] rounded-2xl border border-[#0C141C]/10 flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-4 bg-white border-b border-[#0C141C]/10 flex items-center justify-between">
@@ -129,11 +129,11 @@ export function MediaPickerField({
                   }}
                   className={`group rounded-xl overflow-hidden border text-start bg-white transition-all ${
                     value === item.url
-                      ? 'border-[#C89E46] ring-2 ring-[#C89E46]/30'
+                      ? 'border-[#E0AC3E] ring-2 ring-[#E0AC3E]/30'
                       : 'border-[#0C141C]/10 hover:border-[#0C141C]/40'
                   }`}
                 >
-                  <div className="aspect-[4/3] bg-[#F2EDE3] overflow-hidden">
+                  <div className="aspect-[4/3] bg-[#F2F2F2] overflow-hidden">
                     <img
                       src={item.url}
                       alt={item.title}

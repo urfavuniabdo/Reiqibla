@@ -41,17 +41,17 @@ export function BundlesPage() {
   return (
     <div className="max-w-[1160px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
       <div className="max-w-2xl mb-12">
-        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8C6A24] mb-2">
+        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#A9761C] mb-2">
           {ui.bundles.kicker}
         </p>
         <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.4rem)] text-[#0C141C] leading-tight text-balance">
           {ui.bundles.title}
         </h1>
-        <p className="mt-3 text-[15px] text-[#565F67] leading-relaxed">{ui.bundles.subtitle}</p>
+        <p className="mt-3 text-[15px] text-[#6E6A66] leading-relaxed">{ui.bundles.subtitle}</p>
       </div>
 
       {/* Honest placeholder transparency note */}
-      <div className="mb-10 rounded-2xl bg-[#F7F2E6] px-5 py-3.5 text-xs text-[#6E531A]">
+      <div className="mb-10 rounded-2xl bg-[#F2F2F2] px-5 py-3.5 text-xs text-[#805B14]">
         {ui.bundles.placeholderNote}
       </div>
 
@@ -67,7 +67,7 @@ export function BundlesPage() {
             />
           </div>
           {/* Live tinted paired conceptual previews */}
-          <div className="grid grid-cols-2 gap-4 p-5 bg-[#FAF9F6] border-t border-[#0C141C]/[0.06] flex-1">
+          <div className="grid grid-cols-2 gap-4 p-5 bg-[#FFFFFF] border-t border-[#0C141C]/[0.06] flex-1">
             <div className="flex flex-col items-center text-center">
               <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-2">
                 <SmartImage
@@ -100,17 +100,17 @@ export function BundlesPage() {
         </div>
 
         <div className="lg:col-span-6 p-7 md:p-10 lg:p-12 flex flex-col justify-center">
-          <p className="text-xs font-medium text-[#8C6A24] mb-2">{ui.bundles.bundlesSection}</p>
+          <p className="text-xs font-medium text-[#A9761C] mb-2">{ui.bundles.bundlesSection}</p>
           <h2 className="font-editorial text-3xl text-[#0C141C]">
             {t(bundleProduct.name, locale)}
           </h2>
-          <p className="mt-2.5 text-sm text-[#565F67] leading-relaxed">
+          <p className="mt-2.5 text-sm text-[#6E6A66] leading-relaxed">
             {t(bundleProduct.editorialIntro, locale)}
           </p>
 
           <div className="mt-6 space-y-5 pt-6 border-t border-[#0C141C]/[0.08]">
             <div>
-              <p className="text-xs text-[#565F67] mb-2.5">
+              <p className="text-xs text-[#6E6A66] mb-2.5">
                 {ui.pdp.bundleRingColor}:{' '}
                 <span className="font-semibold text-[#0C141C]">{t(selectedRing.colorName, locale)}</span>
               </p>
@@ -122,8 +122,8 @@ export function BundlesPage() {
                     onClick={() => setRingVarId(v.id)}
                     className={`h-9 px-3 rounded-full border inline-flex items-center gap-2 text-xs font-medium transition-colors ${
                       ringVarId === v.id
-                        ? 'border-[#C89E46] bg-[#F7F2E6] text-[#0C141C]'
-                        : 'border-[#0C141C]/12 bg-white text-[#565F67]'
+                        ? 'border-[#E0AC3E] bg-[#F2F2F2] text-[#0C141C]'
+                        : 'border-[#0C141C]/12 bg-white text-[#6E6A66]'
                     }`}
                   >
                     <span
@@ -137,7 +137,7 @@ export function BundlesPage() {
             </div>
 
             <div>
-              <p className="text-xs text-[#565F67] mb-2">{ui.pdp.sizeLabel}</p>
+              <p className="text-xs text-[#6E6A66] mb-2">{ui.pdp.sizeLabel}</p>
               <div className="flex items-center gap-2">
                 {[18, 20, 22].map((sz) => (
                   <button
@@ -145,7 +145,7 @@ export function BundlesPage() {
                     type="button"
                     onClick={() => setRingSize(sz)}
                     className={`min-w-[46px] h-9 rounded-full text-xs font-medium tabular-nums transition-colors ${
-                      ringSize === sz ? 'bg-[#0C141C] text-white' : 'bg-[#F2EDE3] text-[#0C141C]'
+                      ringSize === sz ? 'bg-[#0C141C] text-white' : 'bg-[#F2F2F2] text-[#0C141C]'
                     }`}
                   >
                     {sz}
@@ -155,7 +155,7 @@ export function BundlesPage() {
             </div>
 
             <div>
-              <p className="text-xs text-[#565F67] mb-2.5">
+              <p className="text-xs text-[#6E6A66] mb-2.5">
                 {ui.pdp.bundleWatchColor}:{' '}
                 <span className="font-semibold text-[#0C141C]">{t(selectedWatch.colorName, locale)}</span>
               </p>
@@ -167,8 +167,8 @@ export function BundlesPage() {
                     onClick={() => setWatchVarId(v.id)}
                     className={`h-9 px-3 rounded-full border inline-flex items-center gap-2 text-xs font-medium transition-colors ${
                       watchVarId === v.id
-                        ? 'border-[#C89E46] bg-[#F7F2E6] text-[#0C141C]'
-                        : 'border-[#0C141C]/12 bg-white text-[#565F67]'
+                        ? 'border-[#E0AC3E] bg-[#F2F2F2] text-[#0C141C]'
+                        : 'border-[#0C141C]/12 bg-white text-[#6E6A66]'
                     }`}
                   >
                     <span
@@ -183,13 +183,13 @@ export function BundlesPage() {
           </div>
 
           <div className="mt-7 pt-6 border-t border-[#0C141C]/[0.08] space-y-2 text-sm">
-            <div className="flex items-center justify-between text-[#565F67]">
+            <div className="flex items-center justify-between text-[#6E6A66]">
               <span>{ui.bundles.individual}</span>
               <span className="line-through tabular-nums">
                 {formatCurrency(combinedStandalone, locale)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-[#8C6A24] font-medium">
+            <div className="flex items-center justify-between text-[#A9761C] font-medium">
               <span>{ui.bundles.youSave}</span>
               <span className="tabular-nums">{formatCurrency(savingsEgp, locale)}</span>
             </div>
@@ -209,7 +209,7 @@ export function BundlesPage() {
           <button
             type="button"
             onClick={() => navigate({ name: 'product', slug: bundleProduct.slug })}
-            className="mt-3 w-full h-10 rounded-full text-sm font-medium text-[#8C6A24] hover:underline"
+            className="mt-3 w-full h-10 rounded-full text-sm font-medium text-[#A9761C] hover:underline"
           >
             {ui.buyPage.learnMoreLink}
           </button>

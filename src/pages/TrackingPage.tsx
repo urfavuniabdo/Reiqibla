@@ -40,11 +40,11 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
   return (
     <div className="max-w-[860px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <p className="text-xs font-medium text-[#8C6A24] mb-2">{ui.tracking.kicker}</p>
+        <p className="text-xs font-medium text-[#A9761C] mb-2">{ui.tracking.kicker}</p>
         <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.3rem)] font-semibold text-[#0C141C] leading-tight">
           {ui.tracking.title}
         </h1>
-        <p className="mt-2.5 text-[15px] text-[#565F67]">{ui.tracking.subtitle}</p>
+        <p className="mt-2.5 text-[15px] text-[#6E6A66]">{ui.tracking.subtitle}</p>
       </div>
 
       {/* Lookup Form */}
@@ -54,7 +54,7 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
       >
         <div className="relative flex-1">
           <Search
-            className="w-4 h-4 text-[#6E767E] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
+            className="w-4 h-4 text-[#6E6A66] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -64,12 +64,12 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
             onChange={(e) => setInput(e.target.value)}
             placeholder={ui.tracking.inputPlaceholder}
             aria-label={ui.tracking.inputLabel}
-            className="w-full h-12 ps-11 pe-4 rounded-full bg-[#FAF9F6] border border-[#0C141C]/[0.1] text-sm text-[#0C141C] text-start focus:outline-none focus:border-[#C89E46] tabular-nums"
+            className="w-full h-12 ps-11 pe-4 rounded-full bg-[#FFFFFF] border border-[#0C141C]/[0.1] text-sm text-[#0C141C] text-start focus:outline-none focus:border-[#E0AC3E] tabular-nums"
           />
         </div>
         <button
           type="submit"
-          className="h-12 px-7 rounded-full bg-[#0C141C] text-white text-sm font-medium hover:bg-[#16222E] transition-colors whitespace-nowrap"
+          className="h-11 px-7 rounded-full bg-[#0C141C] text-white text-sm font-medium hover:bg-[#16222E] transition-colors whitespace-nowrap"
         >
           {ui.tracking.searchBtn}
         </button>
@@ -80,7 +80,7 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
         <button
           type="button"
           onClick={() => performLookup(SAMPLE_TRACKING_ORDER.orderNumber)}
-          className="text-[#8C6A24] hover:underline font-medium"
+          className="text-[#A9761C] hover:underline font-medium"
         >
           {ui.tracking.trySample}
         </button>
@@ -89,7 +89,7 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
             key={o.orderNumber}
             type="button"
             onClick={() => performLookup(o.orderNumber)}
-            className="px-3 py-1 rounded-full bg-[#F3EFE6] text-[#0C141C] hover:bg-[#E8E1D3] tabular-nums"
+            className="px-3 py-1 rounded-full bg-[#F2F2F2] text-[#0C141C] hover:bg-[#E6E2DA] tabular-nums"
           >
             {o.orderNumber}
           </button>
@@ -100,7 +100,7 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
       {searchedQuery && !result && (
         <div className="rounded-[24px] bg-white border border-[#0C141C]/[0.08] p-10 text-center">
           <h2 className="text-lg font-semibold text-[#0C141C]">{ui.tracking.notFoundTitle}</h2>
-          <p className="text-sm text-[#565F67] mt-2 max-w-md mx-auto">{ui.tracking.notFoundBody}</p>
+          <p className="text-sm text-[#6E6A66] mt-2 max-w-md mx-auto">{ui.tracking.notFoundBody}</p>
         </div>
       )}
 
@@ -108,13 +108,13 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
         <div className="rounded-[24px] bg-white border border-[#0C141C]/[0.08] p-6 md:p-9 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0C141C]/[0.08]">
             <div>
-              <p className="text-xs text-[#8C6A24] font-medium mb-1">{ui.tracking.demoBadge}</p>
+              <p className="text-xs text-[#A9761C] font-medium mb-1">{ui.tracking.demoBadge}</p>
               <h2 dir="ltr" className="text-2xl font-semibold text-[#0C141C] text-start tabular-nums">
                 {result.orderNumber}
               </h2>
             </div>
             <div className="text-start sm:text-end">
-              <p className="text-xs text-[#6E767E]">{ui.tracking.orderDate}</p>
+              <p className="text-xs text-[#6E6A66]">{ui.tracking.orderDate}</p>
               <p className="text-sm font-semibold text-[#0C141C] mt-0.5">
                 {formatDate(result.createdAtIso, locale)}
               </p>
@@ -128,8 +128,8 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                     step.completed
-                      ? 'bg-[#C89E46] text-[#0C141C]'
-                      : 'bg-[#F3EFE6] text-[#6E767E] border border-[#0C141C]/10'
+                      ? 'bg-[#E0AC3E] text-[#0C141C]'
+                      : 'bg-[#F2F2F2] text-[#6E6A66] border border-[#0C141C]/10'
                   }`}
                 >
                   {step.completed ? <Check className="w-4 h-4" strokeWidth={2.5} /> : null}
@@ -138,19 +138,19 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p
                       className={`text-sm font-semibold ${
-                        step.completed ? 'text-[#0C141C]' : 'text-[#6E767E]'
+                        step.completed ? 'text-[#0C141C]' : 'text-[#6E6A66]'
                       }`}
                     >
                       {ui.tracking.statuses[step.status]}
                     </p>
                     {step.timestampIso && (
-                      <span className="text-xs text-[#6E767E] tabular-nums">
+                      <span className="text-xs text-[#6E6A66] tabular-nums">
                         {formatDate(step.timestampIso, locale)}
                       </span>
                     )}
                   </div>
                   {step.note && (
-                    <p className="text-xs text-[#565F67] mt-1">{t(step.note, locale)}</p>
+                    <p className="text-xs text-[#6E6A66] mt-1">{t(step.note, locale)}</p>
                   )}
                 </div>
               </li>
@@ -159,19 +159,19 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
 
           <div className="pt-6 border-t border-[#0C141C]/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="text-xs text-[#6E767E]">{ui.tracking.governorate}</p>
+              <p className="text-xs text-[#6E6A66]">{ui.tracking.governorate}</p>
               <p className="font-semibold text-[#0C141C] mt-0.5">
                 {t(result.governorateName, locale)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6E767E]">{ui.tracking.estimatedWindow}</p>
+              <p className="text-xs text-[#6E6A66]">{ui.tracking.estimatedWindow}</p>
               <p className="font-semibold text-[#0C141C] mt-0.5">
                 {t(result.estimatedDays, locale)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6E767E]">{ui.cart.total}</p>
+              <p className="text-xs text-[#6E6A66]">{ui.cart.total}</p>
               <p className="font-semibold text-[#0C141C] mt-0.5 tabular-nums">
                 {formatCurrency(result.totalEgp, locale)}
               </p>
@@ -180,7 +180,7 @@ export function TrackingPage({ initialOrderNumber }: TrackingPageProps) {
         </div>
       )}
 
-      <p className="mt-8 text-xs text-center text-[#6E767E] leading-relaxed">
+      <p className="mt-8 text-xs text-center text-[#6E6A66] leading-relaxed">
         {ui.tracking.backendNote}
       </p>
     </div>

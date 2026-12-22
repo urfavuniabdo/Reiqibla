@@ -11,7 +11,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: 'watches',
     slug: 'watches',
     code: '01 · Watches',
-    tone: 'light',
+    tone: 'dark',
     heroImage: CONCEPT_MEDIA.categoryWatchesGallery,
     heroObjectPosition: 'object-center',
     secondaryImage: CONCEPT_MEDIA.watchCompassBrass,

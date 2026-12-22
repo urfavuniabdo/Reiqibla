@@ -23,12 +23,12 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
 
   return (
     <div
-      className="hidden lg:block fixed inset-x-0 top-[52px] z-40 bg-[#FAF9F6]/97 backdrop-blur-xl border-b border-[#0C141C]/[0.08] shadow-[0_24px_60px_rgba(5,9,13,0.16)] animate-menu-drop"
+      className="hidden lg:block fixed inset-x-0 top-[52px] z-40 bg-[#FFFFFF]/97 backdrop-blur-xl border-b border-[#0C141C]/[0.08] shadow-[0_24px_60px_rgba(5,9,13,0.16)] animate-menu-drop"
       onMouseLeave={onClose}
     >
       <div className="max-w-[1160px] mx-auto px-8 py-10">
         <div className="flex items-center justify-between mb-6">
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8C6A24]">
+          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#A9761C]">
             {ui.nav.megaDevices}
           </p>
           <button
@@ -52,7 +52,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                 <button
                   type="button"
                   onClick={() => go({ name: 'category', slug: category.slug })}
-                  className="aspect-[16/9] w-full rounded-xl overflow-hidden mb-3.5 text-start border border-[#0C141C]/[0.06] bg-[#F2EDE3]"
+                  className="aspect-[16/9] w-full rounded-xl overflow-hidden mb-3.5 text-start border border-[#0C141C]/[0.06] bg-[#F2F2F2]"
                 >
                   <img
                     src={category.heroImage}
@@ -67,11 +67,11 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                   <button
                     type="button"
                     onClick={() => go({ name: 'category', slug: category.slug })}
-                    className="text-[15px] font-semibold text-[#0C141C] hover:text-[#8C6A24] transition-colors text-start"
+                    className="text-[15px] font-semibold text-[#0C141C] hover:text-[#A9761C] transition-colors text-start"
                   >
                     {t(category.name, locale)}
                   </button>
-                  <span className="text-[11px] text-[#6E767E] shrink-0">
+                  <span className="text-[11px] text-[#6E6A66] shrink-0">
                     {isEmpty
                       ? ui.categoriesUi.inPreparation
                       : catProducts.length === 1
@@ -90,7 +90,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                         onClick={() =>
                           go(product.storyRoute ?? { name: 'product', slug: product.slug })
                         }
-                        className="text-[#565F67] hover:text-[#0C141C] transition-colors"
+                        className="text-[#6E6A66] hover:text-[#0C141C] transition-colors"
                       >
                         {t(product.name, locale)}
                       </button>
@@ -99,7 +99,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                     <button
                       type="button"
                       onClick={() => go({ name: 'category', slug: category.slug })}
-                      className="text-[#6E767E] hover:text-[#0C141C] transition-colors"
+                      className="text-[#6E6A66] hover:text-[#0C141C] transition-colors"
                     >
                       {ui.categoriesUi.exploreCategory}
                     </button>
@@ -112,7 +112,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
 
         {/* Clean Secondary Navigation Strip */}
         <div className="mt-8 pt-6 border-t border-[#0C141C]/[0.07] flex items-center justify-between gap-6 text-xs">
-          <div className="flex items-center gap-6 text-[#565F67]">
+          <div className="flex items-center gap-6 text-[#6E6A66]">
             <button
               type="button"
               onClick={() => go({ name: 'ecosystem' })}
@@ -132,7 +132,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
           <button
             type="button"
             onClick={() => go({ name: 'tracking' })}
-            className="font-medium text-[#0C141C] hover:text-[#8C6A24] transition-colors"
+            className="font-medium text-[#0C141C] hover:text-[#A9761C] transition-colors"
           >
             {ui.nav.track}
           </button>

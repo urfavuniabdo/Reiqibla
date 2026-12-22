@@ -62,7 +62,7 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
             setQuickViewProductId(product.id);
           }}
           aria-label={`${ui.home.quickView}: ${t(product.name, locale)}`}
-          className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F6]/92 backdrop-blur-sm text-[#0C141C] px-3.5 py-2 text-xs font-medium shadow-[0_6px_20px_rgba(5,9,13,0.18)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-200 hover:bg-[#0C141C] hover:text-white whitespace-nowrap"
+          className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF]/92 backdrop-blur-sm text-[#0C141C] px-3.5 py-2 text-xs font-medium shadow-[0_6px_20px_rgba(5,9,13,0.18)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-200 hover:bg-[#0C141C] hover:text-white whitespace-nowrap"
         >
           <Eye className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
           <span>{ui.home.quickView}</span>
@@ -71,10 +71,10 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
 
       {/* Editorial metadata & dual actions */}
       <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-center gap-2 text-xs text-[#6E767E] mb-2">
+        <div className="flex items-center gap-2 text-xs text-[#6E6A66] mb-2">
           <span dir="ltr">{product.code}</span>
           <span aria-hidden="true">·</span>
-          <span className={activeVariant.availability === 'coming-soon' ? 'text-[#8C6A24]' : ''}>
+          <span className={activeVariant.availability === 'coming-soon' ? 'text-[#A9761C]' : ''}>
             {availabilityText}
           </span>
         </div>
@@ -84,12 +84,12 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
           onClick={handleLearnMore}
           className="text-start focus-visible:outline-none"
         >
-          <h3 className="text-[19px] font-semibold text-[#0C141C] leading-snug group-hover:text-[#8C6A24] transition-colors">
+          <h3 className="text-[19px] font-semibold text-[#0C141C] leading-snug group-hover:text-[#A9761C] transition-colors">
             {t(product.name, locale)}
           </h3>
         </button>
 
-        <p className="text-sm text-[#565F67] mt-1.5 line-clamp-2 leading-relaxed">
+        <p className="text-sm text-[#6E6A66] mt-1.5 line-clamp-2 leading-relaxed">
           {t(product.shortDescription, locale)}
         </p>
 
@@ -108,7 +108,7 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
                   title={t(variant.colorName, locale)}
                   className={`w-4 h-4 rounded-full transition-all duration-150 ${
                     selected
-                      ? 'ring-2 ring-[#C89E46] ring-offset-2 ring-offset-white'
+                      ? 'ring-2 ring-[#E0AC3E] ring-offset-2 ring-offset-white'
                       : 'ring-1 ring-[#0C141C]/20 hover:ring-[#0C141C]/45'
                   }`}
                   style={{ backgroundColor: variant.colorHex }}
@@ -119,7 +119,7 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
 
           <div className="text-end shrink-0">
             {activeVariant.compareAtEgp && (
-              <span className="text-xs text-[#6E767E] line-through me-2 tabular-nums">
+              <span className="text-xs text-[#6E6A66] line-through me-2 tabular-nums">
                 {formatCurrency(activeVariant.compareAtEgp, locale)}
               </span>
             )}

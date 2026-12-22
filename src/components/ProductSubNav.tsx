@@ -50,7 +50,7 @@ export function ProductSubNav({
         className={`pointer-events-auto max-w-full flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full backdrop-blur-xl shadow-[0_14px_40px_rgba(5,9,13,0.18)] border transition-colors ${
           isDark
             ? 'bg-[#0C141C]/86 border-white/[0.12] text-white'
-            : 'bg-[#FAF9F6]/92 border-[#0C141C]/[0.1] text-[#0C141C]'
+            : 'bg-[#FFFFFF]/92 border-[#0C141C]/[0.1] text-[#0C141C]'
         }`}
       >
         {/* Scrollable section links */}
@@ -68,11 +68,11 @@ export function ProductSubNav({
                 className={`px-3 sm:px-3.5 py-2 rounded-full text-[11.5px] sm:text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-all ${
                   isActive
                     ? isDark
-                      ? 'bg-white/14 text-[#DFBD74]'
+                      ? 'bg-white/14 text-[#E3B657]'
                       : 'bg-[#0C141C]/[0.08] text-[#0C141C] font-semibold'
                     : isDark
                       ? 'text-white/70 hover:text-white hover:bg-white/[0.06]'
-                      : 'text-[#565F67] hover:text-[#0C141C] hover:bg-[#0C141C]/[0.04]'
+                      : 'text-[#6E6A66] hover:text-[#0C141C] hover:bg-[#0C141C]/[0.04]'
                 }`}
               >
                 {item.label}
@@ -92,7 +92,7 @@ export function ProductSubNav({
         {priceLabel && (
           <span
             className={`hidden lg:inline px-2 text-xs font-medium tabular-nums whitespace-nowrap shrink-0 ${
-              isDark ? 'text-white/72' : 'text-[#565F67]'
+              isDark ? 'text-white/72' : 'text-[#6E6A66]'
             }`}
           >
             {priceLabel}
@@ -105,11 +105,11 @@ export function ProductSubNav({
           className={`h-9 px-4 sm:px-5 rounded-full text-[12px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
             canBuy
               ? isDark
-                ? 'bg-[#C89E46] text-[#05090D] hover:bg-[#DFBD74]'
+                ? 'bg-[#E0AC3E] text-[#05090D] hover:bg-[#E3B657]'
                 : 'bg-[#0C141C] text-white hover:bg-[#1E2B38]'
               : isDark
                 ? 'bg-white/15 text-white hover:bg-white/25'
-                : 'bg-[#E6DFD0] text-[#0C141C] hover:bg-[#D8CEBC]'
+                : 'bg-[#E6E2DA] text-[#0C141C] hover:bg-[#E6E2DA]'
           }`}
         >
           {canBuy ? ui.actions.buy : ui.pdp.viewDetails}

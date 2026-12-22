@@ -16,7 +16,7 @@ export function BrandMark({ tone = 'dark', className = '' }: BrandMarkProps) {
       style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
     >
       <span>i</span>
-      <span className="text-[#C89E46]">Q</span>
+      <span className="text-[#E0AC3E]">Q</span>
       <span>IBLA</span>
     </span>
   );
@@ -40,8 +40,8 @@ export function OrbitalArcs({
         aria-hidden="true"
         className={`pointer-events-none select-none ${className}`}
       >
-        <circle cx="400" cy="0" r="240" stroke="rgba(200,158,70,0.22)" strokeWidth="1" />
-        <circle cx="400" cy="0" r="340" stroke="rgba(200,158,70,0.12)" strokeWidth="1" />
+        <circle cx="400" cy="0" r="240" stroke="rgba(224,172,62,0.22)" strokeWidth="1" />
+        <circle cx="400" cy="0" r="340" stroke="rgba(224,172,62,0.12)" strokeWidth="1" />
       </svg>
     );
   }
@@ -55,8 +55,8 @@ export function OrbitalArcs({
         aria-hidden="true"
         className={`pointer-events-none select-none ${className}`}
       >
-        <circle cx="110" cy="410" r="340" stroke="rgba(200,158,70,0.22)" strokeWidth="1" />
-        <circle cx="1360" cy="420" r="290" stroke="rgba(200,158,70,0.18)" strokeWidth="1" />
+        <circle cx="110" cy="410" r="340" stroke="rgba(224,172,62,0.22)" strokeWidth="1" />
+        <circle cx="1360" cy="420" r="290" stroke="rgba(224,172,62,0.18)" strokeWidth="1" />
       </svg>
     );
   }
@@ -69,8 +69,8 @@ export function OrbitalArcs({
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
     >
-      <circle cx="600" cy="360" r="390" stroke="rgba(200,158,70,0.22)" strokeWidth="1" />
-      <circle cx="600" cy="360" r="520" stroke="rgba(200,158,70,0.11)" strokeWidth="1" />
+      <circle cx="600" cy="360" r="390" stroke="rgba(224,172,62,0.22)" strokeWidth="1" />
+      <circle cx="600" cy="360" r="520" stroke="rgba(224,172,62,0.11)" strokeWidth="1" />
     </svg>
   );
 }

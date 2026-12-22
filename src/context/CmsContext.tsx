@@ -19,7 +19,7 @@ import type {
   CmsState,
   CmsTheme,
 } from '../types/cms';
-import { createDefaultCmsState } from '../data/cmsDefaults';
+import { createDefaultCmsState, DEFAULT_CMS_THEME } from '../data/cmsDefaults';
 import {
   fetchCmsFromApi,
   isRemoteApiConfigured,
@@ -101,6 +101,62 @@ function applyThemeCssVariables(theme: CmsTheme) {
   root.style.setProperty('--color-ink-subtle', theme.inkSubtle);
 }
 
+// Colours stored by earlier previews, mapped to the current palette: gold from the old site, neutral blacks.
+const LEGACY_HEX_MAP: Record<string, string> = {
+  '#091227': '#0C141C',
+  '#060D1C': '#05090D',
+  '#12203B': '#141F2B',
+  '#C89E46': '#E0AC3E',
+  '#B88F38': '#C7962F',
+  '#8C6A24': '#A9761C',
+  '#DFBD74': '#E3B657',
+  '#FAF9F6': '#FFFFFF',
+  '#F2EDE3': '#F2F2F2',
+  '#E6DFD0': '#E6E2DA',
+  '#565F67': '#6E6A66',
+  '#6E767E': '#6E6A66',
+  '#A7906D': '#998A77',
+  '#1A1F24': '#191919',
+  '#3A462B': '#272D1C',
+  '#4E2A2B': '#431D1D',
+  '#2F3236': '#484848',
+  '#A7A49B': '#97948C',
+  '#CBB9AE': '#D6C7BB',
+};
+
+function upgradeHex(value: string): string {
+  return LEGACY_HEX_MAP[value.toUpperCase()] ?? value;
+}
+
+function migrateLegacyPalette(state: CmsState): CmsState {
+  const legacyTheme =
+    state.theme.gold.toUpperCase() === '#C89E46' || state.theme.obsidian.toUpperCase() === '#091227';
+
+  const base: CmsState = legacyTheme
+    ? {
+        ...state,
+        theme: { ...DEFAULT_CMS_THEME },
+        products: state.products.map((product) => ({
+          ...product,
+          variants: product.variants.map((variant) => ({
+            ...variant,
+            colorHex: upgradeHex(variant.colorHex),
+          })),
+        })),
+        siteTexts: {
+          ...state.siteTexts,
+          announcementBar: {
+            ...state.siteTexts.announcementBar,
+            bgColor: upgradeHex(state.siteTexts.announcementBar.bgColor),
+            textColor: upgradeHex(state.siteTexts.announcementBar.textColor),
+          },
+        },
+      }
+    : state;
+
+  return base;
+}
+
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -115,7 +171,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
 
   const [cms, setCms] = useState<CmsState>(() => {
     if (typeof window === 'undefined') return createDefaultCmsState();
-    return readStoredCmsState() ?? createDefaultCmsState();
+    const stored = readStoredCmsState();
+    if (!stored) return createDefaultCmsState();
+    return migrateLegacyPalette(stored);
   });
 
   const [session, setSession] = useState<CmsSession | null>(() => {

@@ -122,7 +122,7 @@ export function AdminPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#DFBD74] mb-2">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-2">
               {isRtl ? 'لوحة الإدارة · CMS' : 'Admin Studio · CMS'}
             </p>
             <h1 className="font-editorial text-3xl leading-tight">
@@ -154,7 +154,7 @@ export function AdminPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-11 px-4 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#C89E46]"
+                  className="w-full h-11 px-4 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#E0AC3E]"
                 />
               </div>
               <div>
@@ -165,13 +165,13 @@ export function AdminPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-11 px-4 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#C89E46]"
+                  className="w-full h-11 px-4 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#E0AC3E]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full h-11 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] disabled:opacity-50 transition-colors"
+                className="w-full h-11 rounded-full bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] disabled:opacity-50 transition-colors"
               >
                 {loginLoading ? '...' : isRtl ? 'تسجيل الدخول' : 'Sign in'}
               </button>
@@ -181,7 +181,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={enterLocalPreviewAdmin}
-                className="w-full h-11 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] transition-colors"
+                className="w-full h-11 rounded-full bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] transition-colors"
               >
                 {isRtl ? 'دخول إلى لوحة التحكم (/Admin)' : 'Open Admin Studio'}
               </button>
@@ -251,10 +251,10 @@ export function AdminPage() {
   ];
 
   const inputCls =
-    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46]';
+    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E]';
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE] text-[#0C141C] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F2F2F2] text-[#0C141C] flex flex-col lg:flex-row">
       {/* Sidebar */}
       <aside className="lg:w-64 bg-[#0C141C] text-white flex flex-col justify-between shrink-0">
         <div>
@@ -262,7 +262,7 @@ export function AdminPage() {
             <button type="button" onClick={() => navigate({ name: 'home' })} className="text-start">
               <BrandMark className="text-[17px]" tone="light" />
             </button>
-            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#DFBD74]">
+            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#E3B657]">
               ADMIN
             </span>
           </div>
@@ -284,7 +284,7 @@ export function AdminPage() {
                   }}
                   className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'bg-[#C89E46] text-[#05090D]'
+                      ? 'bg-[#E0AC3E] text-[#05090D]'
                       : 'text-white/72 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
@@ -326,7 +326,7 @@ export function AdminPage() {
                 ? navItems.find((n) => n.id === tab)?.labelAr
                 : navItems.find((n) => n.id === tab)?.labelEn}
             </h1>
-            <p className="text-[11px] text-[#6E767E] truncate">
+            <p className="text-[11px] text-[#6E6A66] truncate">
               {saving
                 ? isRtl ? 'جاري حفظ التعديلات...' : 'Saving changes...'
                 : `${isRtl ? 'آخر تحديث' : 'Last updated'}: ${new Date(cms.updatedAtIso).toLocaleTimeString(isRtl ? 'ar-EG' : 'en-US')}`}
@@ -373,9 +373,9 @@ export function AdminPage() {
                     key={stat.target}
                     type="button"
                     onClick={() => setTab(stat.target)}
-                    className="p-6 rounded-2xl bg-white border border-[#0C141C]/[0.08] text-start hover:border-[#C89E46] transition-colors"
+                    className="p-6 rounded-2xl bg-white border border-[#0C141C]/[0.08] text-start hover:border-[#E0AC3E] transition-colors"
                   >
-                    <p className="text-xs font-medium text-[#6E767E]">
+                    <p className="text-xs font-medium text-[#6E6A66]">
                       {isRtl ? stat.labelAr : stat.labelEn}
                     </p>
                     <p className="mt-2 text-3xl font-semibold text-[#0C141C] tabular-nums">
@@ -408,7 +408,7 @@ export function AdminPage() {
                         setTab('sections');
                         setEditingSection('new');
                       }}
-                      className="h-10 px-5 rounded-full bg-[#C89E46] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="h-10 px-5 rounded-full bg-[#E0AC3E] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
                     >
                       <Plus className="w-4 h-4" />
                       <span>{isRtl ? 'إضافة سيكشن' : 'Add Section'}</span>
@@ -428,7 +428,7 @@ export function AdminPage() {
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#0C141C] text-white space-y-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#DFBD74]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E3B657]">
                     {isRtl ? 'الربط مع سيرفرك (.NET 10 + SQL Server)' : 'Backend (.NET 10 + SQL Server)'}
                   </p>
                   <p className="text-sm text-white/78 leading-relaxed">
@@ -463,7 +463,7 @@ export function AdminPage() {
                       className={`h-9 px-4 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                         sectionPageFilter === key
                           ? 'bg-[#0C141C] text-white'
-                          : 'bg-white border border-[#0C141C]/12 text-[#565F67] hover:text-[#0C141C]'
+                          : 'bg-white border border-[#0C141C]/12 text-[#6E6A66] hover:text-[#0C141C]'
                       }`}
                     >
                       {isRtl ? arLabel : enLabel}
@@ -474,7 +474,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setEditingSection('new')}
-                  className="h-10 px-5 rounded-full bg-[#C89E46] text-[#05090D] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0"
+                  className="h-10 px-5 rounded-full bg-[#E0AC3E] text-[#05090D] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isRtl ? 'إضافة سيكشن جديد' : 'Add Section'}</span>
@@ -484,7 +484,7 @@ export function AdminPage() {
               <div className="space-y-3">
                 {pageSections.length === 0 ? (
                   <div className="p-10 rounded-2xl bg-white border border-[#0C141C]/[0.08] text-center space-y-3">
-                    <p className="text-sm text-[#565F67]">
+                    <p className="text-sm text-[#6E6A66]">
                       {isRtl ? 'لا توجد أقسام مضافة لهذه الصفحة حالياً.' : 'No custom sections for this page yet.'}
                     </p>
                     <button
@@ -501,11 +501,11 @@ export function AdminPage() {
                       key={sec.id}
                       className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col sm:flex-row sm:items-center gap-4"
                     >
-                      <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden bg-[#F2EDE3] shrink-0">
+                      <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden bg-[#F2F2F2] shrink-0">
                         {sec.image ? (
                           <img src={sec.image} alt={t(sec.headline, locale)} className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-xs text-[#6E767E]">
+                          <div className="w-full h-full flex items-center justify-center text-xs text-[#6E6A66]">
                             {sec.layout}
                           </div>
                         )}
@@ -513,10 +513,10 @@ export function AdminPage() {
 
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8C6A24]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A9761C]">
                             {sec.layout}
                           </span>
-                          <span className="text-[11px] text-[#6E767E]">· {sec.tone}</span>
+                          <span className="text-[11px] text-[#6E6A66]">· {sec.tone}</span>
                           {!sec.visible && (
                             <span className="text-[11px] text-[#9E2A2B] font-medium">
                               {isRtl ? '(مخفي)' : '(Hidden)'}
@@ -526,7 +526,7 @@ export function AdminPage() {
                         <h3 className="text-sm font-semibold text-[#0C141C] truncate">
                           {t(sec.headline, locale)}
                         </h3>
-                        <p className="text-xs text-[#565F67] line-clamp-1">{t(sec.body, locale)}</p>
+                        <p className="text-xs text-[#6E6A66] line-clamp-1">{t(sec.body, locale)}</p>
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -535,7 +535,7 @@ export function AdminPage() {
                           disabled={idx === 0}
                           onClick={() => moveSection(idx, -1)}
                           aria-label={isRtl ? 'تحريك لأعلى' : 'Move up'}
-                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center disabled:opacity-30 hover:bg-[#FAF9F6]"
+                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center disabled:opacity-30 hover:bg-[#FFFFFF]"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
@@ -544,7 +544,7 @@ export function AdminPage() {
                           disabled={idx === pageSections.length - 1}
                           onClick={() => moveSection(idx, 1)}
                           aria-label={isRtl ? 'تحريك لأسفل' : 'Move down'}
-                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center disabled:opacity-30 hover:bg-[#FAF9F6]"
+                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center disabled:opacity-30 hover:bg-[#FFFFFF]"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -552,7 +552,7 @@ export function AdminPage() {
                           type="button"
                           onClick={() => upsertSection({ ...sec, visible: !sec.visible })}
                           aria-label={sec.visible ? (isRtl ? 'إخفاء' : 'Hide') : isRtl ? 'إظهار' : 'Show'}
-                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center hover:bg-[#FAF9F6]"
+                          className="w-8 h-8 rounded-lg border border-[#0C141C]/12 inline-flex items-center justify-center hover:bg-[#FFFFFF]"
                         >
                           {sec.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                         </button>
@@ -585,7 +585,7 @@ export function AdminPage() {
           {tab === 'products' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm text-[#565F67]">
+                <p className="text-sm text-[#6E6A66]">
                   {isRtl
                     ? `${sortedProducts.length} منتج مسجّل في المنصة`
                     : `${sortedProducts.length} products configured`}
@@ -593,7 +593,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setEditingProduct('new')}
-                  className="h-10 px-5 rounded-full bg-[#C89E46] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="h-10 px-5 rounded-full bg-[#E0AC3E] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isRtl ? 'إضافة منتج جديد' : 'Add Product'}</span>
@@ -608,13 +608,13 @@ export function AdminPage() {
                       key={product.id}
                       className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex gap-4 items-start"
                     >
-                      <div className="w-24 h-24 rounded-xl overflow-hidden bg-[#F2EDE3] shrink-0">
+                      <div className="w-24 h-24 rounded-xl overflow-hidden bg-[#F2F2F2] shrink-0">
                         {firstVar?.image && (
                           <img src={firstVar.image} alt={t(product.name, locale)} className="w-full h-full object-cover" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0 space-y-1.5">
-                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#8C6A24]">
+                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A9761C]">
                           <span>{product.category}</span>
                           {!product.visible && <span className="text-[#9E2A2B]">· {isRtl ? 'مخفي' : 'Hidden'}</span>}
                         </div>
@@ -672,13 +672,13 @@ export function AdminPage() {
           {tab === 'categories' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm text-[#565F67]">
+                <p className="text-sm text-[#6E6A66]">
                   {isRtl ? `${sortedCategories.length} فئات رئيسية` : `${sortedCategories.length} storefront categories`}
                 </p>
                 <button
                   type="button"
                   onClick={() => setEditingCategory('new')}
-                  className="h-10 px-5 rounded-full bg-[#C89E46] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="h-10 px-5 rounded-full bg-[#E0AC3E] text-[#05090D] text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{isRtl ? 'إضافة فئة' : 'Add Category'}</span>
@@ -688,15 +688,15 @@ export function AdminPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {sortedCategories.map((cat) => (
                   <div key={cat.id} className="rounded-2xl overflow-hidden bg-white border border-[#0C141C]/[0.08] flex flex-col">
-                    <div className="aspect-[16/9] bg-[#F2EDE3] overflow-hidden">
+                    <div className="aspect-[16/9] bg-[#F2F2F2] overflow-hidden">
                       <img src={cat.heroImage} alt={t(cat.name, locale)} className="w-full h-full object-cover" />
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C6A24]">{cat.code}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A9761C]">{cat.code}</p>
                         <h3 className="text-base font-semibold text-[#0C141C] mt-0.5">{t(cat.name, locale)}</h3>
-                        <p className="text-xs text-[#565F67] mt-1 line-clamp-2">{t(cat.description, locale)}</p>
-                        <p className="text-[11px] text-[#6E767E] mt-2">
+                        <p className="text-xs text-[#6E6A66] mt-1 line-clamp-2">{t(cat.description, locale)}</p>
+                        <p className="text-[11px] text-[#6E6A66] mt-2">
                           {isRtl ? `${cat.productSlugs.length} منتج مرتبط` : `${cat.productSlugs.length} assigned products`}
                         </p>
                       </div>
@@ -734,7 +734,7 @@ export function AdminPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {THEME_FIELDS.map((field) => (
                     <div key={field.key} className="space-y-1.5">
-                      <label className="block text-xs font-medium text-[#565F67]">
+                      <label className="block text-xs font-medium text-[#6E6A66]">
                         {isRtl ? field.labelAr : field.labelEn}
                       </label>
                       <div className="flex items-center gap-2">
@@ -760,7 +760,7 @@ export function AdminPage() {
                     await updateTheme(themeDraft);
                     showToast(isRtl ? 'تم حفظ الألوان وتطبيقها فوراً' : 'Theme colors updated');
                   }}
-                  className="h-10 px-6 rounded-full bg-[#C89E46] text-[#05090D] text-xs font-semibold hover:bg-[#DFBD74]"
+                  className="h-10 px-6 rounded-full bg-[#E0AC3E] text-[#05090D] text-xs font-semibold hover:bg-[#E3B657]"
                 >
                   {isRtl ? 'حفظ الألوان' : 'Save Colors'}
                 </button>
@@ -780,7 +780,7 @@ export function AdminPage() {
                         announcementBar: { ...p.announcementBar, enabled: e.target.checked },
                       }))
                     }
-                    className="w-4 h-4 accent-[#C89E46]"
+                    className="w-4 h-4 accent-[#E0AC3E]"
                   />
                   <span>{isRtl ? 'تفعيل شريط الإعلان أعلى الموقع' : 'Enable Top Announcement Bar'}</span>
                 </label>
@@ -951,7 +951,7 @@ export function AdminPage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 {cms.media.map((item) => (
                   <div key={item.id} className="rounded-2xl overflow-hidden bg-white border border-[#0C141C]/[0.08] flex flex-col">
-                    <div className="aspect-[4/3] bg-[#F2EDE3] overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#F2F2F2] overflow-hidden">
                       <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="p-3 flex items-center justify-between gap-2">
@@ -978,7 +978,7 @@ export function AdminPage() {
                 <h2 className="text-sm font-semibold text-[#0C141C]">
                   {isRtl ? 'تصدير / استيراد نسخة كاملة (JSON)' : 'Export / Import Full CMS Snapshot'}
                 </h2>
-                <p className="text-xs text-[#565F67] leading-relaxed">
+                <p className="text-xs text-[#6E6A66] leading-relaxed">
                   {isRtl
                     ? 'يمكنك تصدير كل المنتجات والسيكشنات والألوان والنصوص كملف JSON واستيراده مباشرة إلى لوحة التحكم بعد تشغيل سيرفر SQL Server.'
                     : 'Export all products, sections, colors, categories, and copy as JSON to migrate seamlessly into your SQL Server deployment.'}
@@ -1008,7 +1008,7 @@ export function AdminPage() {
                 <h2 className="text-sm font-semibold text-[#0C141C]">
                   {isRtl ? 'استعادة الإعدادات الافتراضية' : 'Reset to Default Content'}
                 </h2>
-                <p className="text-xs text-[#565F67] leading-relaxed">
+                <p className="text-xs text-[#6E6A66] leading-relaxed">
                   {isRtl
                     ? 'يعيد هذا الخيار كافة الألوان والنصوص والمنتجات والسيكشنات إلى النسخة الأصلية المعتمدة.'
                     : 'Restores the approved baseline iQibla storefront content, categories, products, and theme palette.'}

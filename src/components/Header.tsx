@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
@@ -24,6 +24,8 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHomeHero, setPastHomeHero] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const [navPill, setNavPill] = useState<{ left: number; width: number } | null>(null);
 
   // Dark cinema pages keep cohesive obsidian glass; Home transitions smoothly once past its opening hero
   const isDarkProductSlug =
@@ -60,15 +62,35 @@ export function Header() {
   const smoothEase = 'duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]';
 
   const navLinkClass = (active: boolean) =>
-    `relative text-[12.5px] font-medium whitespace-nowrap shrink-0 py-1 transition-colors ${smoothEase} ${
-      useDarkChrome
-        ? active
-          ? 'text-white'
-          : 'text-white/75 hover:text-white'
-        : active
-          ? 'text-[#0C141C]'
-          : 'text-[#565F67] hover:text-[#0C141C]'
+    `relative z-10 h-8 px-3 xl:px-3.5 inline-flex items-center rounded-full text-[12.5px] whitespace-nowrap shrink-0 transition-colors ${smoothEase} ${
+      active
+        ? 'text-[#05090D] font-semibold'
+        : useDarkChrome
+          ? 'text-white/75 hover:text-white font-medium'
+          : 'text-[#6E6A66] hover:text-[#0C141C] font-medium'
     }`;
+
+  // Slide the active pill to the current page button whenever the route or layout changes.
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const active = nav.querySelector<HTMLElement>('[data-nav-active="true"]');
+      if (!active || active.offsetWidth === 0) return;
+      setNavPill({ left: active.offsetLeft, width: active.offsetWidth });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    window.addEventListener('resize', measure);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [route, locale, ui.nav.home, ui.nav.shop, ui.nav.watches, ui.nav.rings, ui.nav.accessories, ui.nav.ecosystem, ui.nav.support]);
 
   const iconBtnClass = `transition-colors ${smoothEase} ${
     useDarkChrome
@@ -93,8 +115,8 @@ export function Header() {
               ? 'bg-[#05090D]/90 border-white/[0.1] shadow-[0_6px_24px_rgba(0,0,0,0.28)]'
               : 'bg-[#05090D]/62 border-white/[0.06]'
             : scrolled
-              ? 'bg-[#FAF9F6]/94 border-[#0C141C]/[0.09] shadow-[0_4px_20px_rgba(12,20,28,0.05)]'
-              : 'bg-[#FAF9F6]/82 border-[#0C141C]/[0.06]'
+              ? 'bg-[#FFFFFF]/94 border-[#0C141C]/[0.09] shadow-[0_4px_20px_rgba(12,20,28,0.05)]'
+              : 'bg-[#FFFFFF]/82 border-[#0C141C]/[0.06]'
         }`}
       >
         <div className="max-w-[1160px] mx-auto h-full px-5 md:px-8 flex items-center justify-between gap-4">
@@ -111,10 +133,27 @@ export function Header() {
             />
           </button>
 
-          {/* Apple-inspired single-line global navigation with Home + 3 official categories */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-6">
+          {/* Apple-inspired single-line global navigation with a sliding active pill */}
+          <nav
+            ref={navRef}
+            aria-label="Primary"
+            className="relative hidden lg:flex items-center gap-1.5 xl:gap-2.5"
+          >
+            {navPill && (
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-0 top-0 h-8 rounded-full bg-[#E6E2DA] border border-[#E6E2DA] shadow-[0_4px_16px_rgba(12,20,28,0.18)] transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${smoothEase}`}
+                style={{
+                  width: `${navPill.width}px`,
+                  transform: `translate3d(${navPill.left}px, 0, 0)`,
+                }}
+              />
+            )}
+
             <button
               type="button"
+              data-nav-active={route.name === 'home'}
+              aria-current={route.name === 'home' ? 'page' : undefined}
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'home' })}
               className={navLinkClass(route.name === 'home')}
@@ -124,6 +163,12 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={route.name === 'shop' || route.name === 'buy' || route.name === 'product'}
+              aria-current={
+                route.name === 'shop' || route.name === 'buy' || route.name === 'product'
+                  ? 'page'
+                  : undefined
+              }
               onMouseEnter={() => setMegaOpen(true)}
               onClick={() => {
                 setMegaOpen(false);
@@ -136,6 +181,14 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={
+                (route.name === 'category' && route.slug === 'watches') || route.name === 'qwatch'
+              }
+              aria-current={
+                (route.name === 'category' && route.slug === 'watches') || route.name === 'qwatch'
+                  ? 'page'
+                  : undefined
+              }
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'category', slug: 'watches' })}
               className={navLinkClass(
@@ -147,6 +200,16 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={
+                (route.name === 'category' && route.slug === 'tasbih-rings') ||
+                route.name === 'zikr-ring'
+              }
+              aria-current={
+                (route.name === 'category' && route.slug === 'tasbih-rings') ||
+                route.name === 'zikr-ring'
+                  ? 'page'
+                  : undefined
+              }
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'category', slug: 'tasbih-rings' })}
               className={navLinkClass(
@@ -159,6 +222,10 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={route.name === 'category' && route.slug === 'other-accessories'}
+              aria-current={
+                route.name === 'category' && route.slug === 'other-accessories' ? 'page' : undefined
+              }
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'category', slug: 'other-accessories' })}
               className={navLinkClass(
@@ -170,6 +237,8 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={route.name === 'ecosystem'}
+              aria-current={route.name === 'ecosystem' ? 'page' : undefined}
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'ecosystem' })}
               className={navLinkClass(route.name === 'ecosystem')}
@@ -179,6 +248,8 @@ export function Header() {
 
             <button
               type="button"
+              data-nav-active={route.name === 'support' || route.name === 'tracking'}
+              aria-current={route.name === 'support' || route.name === 'tracking' ? 'page' : undefined}
               onMouseEnter={() => setMegaOpen(false)}
               onClick={() => navigate({ name: 'support', section: 'faq' })}
               className={navLinkClass(route.name === 'support' || route.name === 'tracking')}
@@ -246,7 +317,7 @@ export function Header() {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 top-[52px] z-40 bg-[#FAF9F6] overflow-y-auto animate-page-enter"
+          className="lg:hidden fixed inset-0 top-[52px] z-40 bg-[#FFFFFF] overflow-y-auto animate-page-enter"
           role="dialog"
           aria-modal="true"
           aria-label={ui.nav.menu}
@@ -268,7 +339,7 @@ export function Header() {
                   key={item.label}
                   type="button"
                   onClick={() => navigate(item.route)}
-                  className="py-4 text-start text-[22px] font-medium text-[#0C141C] hover:text-[#8C6A24] transition-colors"
+                  className="py-4 text-start text-[22px] font-medium text-[#0C141C] hover:text-[#A9761C] transition-colors"
                 >
                   {item.label}
                 </button>
@@ -286,7 +357,7 @@ export function Header() {
               >
                 {ui.nav.megaViewAll}
               </button>
-              <p className="text-xs text-center text-[#6E767E]">{ui.home.finalCtaKicker}</p>
+              <p className="text-xs text-center text-[#6E6A66]">{ui.home.finalCtaKicker}</p>
             </div>
           </div>
         </div>

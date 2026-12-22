@@ -85,7 +85,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-alabaster,#FAF9F6)] text-[var(--color-obsidian,#0C141C)]">
+    <div className="min-h-screen flex flex-col bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]">
       <Header />
       <main className="flex-1">{renderPage()}</main>
       <Footer />

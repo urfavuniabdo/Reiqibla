@@ -17,7 +17,7 @@ const DEFAULT_VARIANT = (): ProductVariant => ({
   id: `var-${Date.now()}-${Math.floor(Math.random() * 100)}`,
   sku: 'IQB-NEW-01',
   colorName: { ar: 'أسود', en: 'Obsidian' },
-  colorHex: '#1A1F24',
+  colorHex: '#191919',
   priceEgp: 1500,
   image: '/src/assets/images/concept_hero_monolith_1797930258001.jpg',
   imageStyle: 'editorial',
@@ -128,15 +128,15 @@ export function ProductEditor({
   };
 
   const inputCls =
-    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46]';
+    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E]';
   const areaCls =
-    'w-full min-h-[82px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46] resize-y';
+    'w-full min-h-[82px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E] resize-y';
 
   return (
     <div className="fixed inset-0 z-[60] bg-[#05090D]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-4xl max-h-[92vh] bg-[#FAF9F6] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-[92vh] bg-[#FFFFFF] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
       >
         <div className="px-6 py-4 bg-white border-b border-[#0C141C]/10 flex items-center justify-between">
           <div>
@@ -145,7 +145,7 @@ export function ProductEditor({
                 ? isRtl ? `تعديل المنتج: ${initial.name.ar}` : `Edit Product: ${initial.name.en}`
                 : isRtl ? 'إضافة منتج جديد' : 'Add New Product'}
             </h2>
-            <p className="text-xs text-[#6E767E] mt-0.5">
+            <p className="text-xs text-[#6E6A66] mt-0.5">
               {isRtl
                 ? 'أدخل كل تفاصيل المنتج بالعربية والإنجليزية والألوان والصور والمواصفات.'
                 : 'Configure bilingual details, colors, pricing, images, stories, specs, and FAQs.'}
@@ -170,7 +170,7 @@ export function ProductEditor({
 
           {/* Core Identity */}
           <section className="space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
               {isRtl ? '01 · المعلومات الأساسية' : '01 · Core Details'}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -205,7 +205,7 @@ export function ProductEditor({
                   <span>{isRtl ? 'ظاهر في المتجر' : 'Visible'}</span>
                 </label>
                 <label className="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
-                  <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="w-4 h-4 accent-[#C89E46]" />
+                  <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="w-4 h-4 accent-[#E0AC3E]" />
                   <span>{isRtl ? 'منتج مميز' : 'Featured'}</span>
                 </label>
               </div>
@@ -250,7 +250,7 @@ export function ProductEditor({
           {/* Variants / Colors / Prices */}
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '02 · الألوان والأسعار والمخزون' : '02 · Color Variants & Pricing'}
               </h3>
               <button
@@ -282,7 +282,7 @@ export function ProductEditor({
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">SKU</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">SKU</label>
                       <input
                         dir="ltr"
                         value={variant.sku}
@@ -293,7 +293,7 @@ export function ProductEditor({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'اسم اللون (عربي)' : 'Color (AR)'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'اسم اللون (عربي)' : 'Color (AR)'}</label>
                       <input
                         value={variant.colorName.ar}
                         onChange={(e) =>
@@ -307,7 +307,7 @@ export function ProductEditor({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'اسم اللون (إنجليزي)' : 'Color (EN)'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'اسم اللون (إنجليزي)' : 'Color (EN)'}</label>
                       <input
                         dir="ltr"
                         value={variant.colorName.en}
@@ -322,7 +322,7 @@ export function ProductEditor({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'كود اللون' : 'Hex Color'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'كود اللون' : 'Hex Color'}</label>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
@@ -343,7 +343,7 @@ export function ProductEditor({
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'السعر (ج.م)' : 'Price (EGP)'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'السعر (ج.م)' : 'Price (EGP)'}</label>
                       <input
                         type="number"
                         min={0}
@@ -355,7 +355,7 @@ export function ProductEditor({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'سعر قبل الخصم' : 'Compare At'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'سعر قبل الخصم' : 'Compare At'}</label>
                       <input
                         type="number"
                         min={0}
@@ -373,7 +373,7 @@ export function ProductEditor({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'التوفر' : 'Availability'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'التوفر' : 'Availability'}</label>
                       <select
                         value={variant.availability}
                         onChange={(e) =>
@@ -389,7 +389,7 @@ export function ProductEditor({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#6E767E] mb-1">{isRtl ? 'مقاسات (للخواتم)' : 'Ring Sizes (CSV)'}</label>
+                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'مقاسات (للخواتم)' : 'Ring Sizes (CSV)'}</label>
                       <input
                         dir="ltr"
                         placeholder="18, 20, 22"
@@ -424,7 +424,7 @@ export function ProductEditor({
           {/* Gallery */}
           <section className="space-y-3 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '03 · معرض صور المنتج' : '03 · Product Gallery'}
               </h3>
               <button
@@ -462,7 +462,7 @@ export function ProductEditor({
           {/* Highlights & Specs */}
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '04 · أبرز المزايا' : '04 · Highlights'}
               </h3>
               <button
@@ -492,7 +492,7 @@ export function ProductEditor({
           {/* Feature Stories */}
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '05 · فصول القصة داخل صفحة المنتج' : '05 · Product Story Chapters'}
               </h3>
               <button
@@ -546,7 +546,7 @@ export function ProductEditor({
           {/* Specs, Box, FAQs */}
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '06 · المواصفات التقنية' : '06 · Technical Specs'}
               </h3>
               <button
@@ -575,7 +575,7 @@ export function ProductEditor({
 
           <section className="space-y-3 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '07 · محتويات العلبة' : '07 · In the Box'}
               </h3>
               <button
@@ -600,7 +600,7 @@ export function ProductEditor({
 
           <section className="space-y-3 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8C6A24]">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
                 {isRtl ? '08 · الأسئلة الشائعة للمنتج' : '08 · Product FAQs'}
               </h3>
               <button
@@ -639,7 +639,7 @@ export function ProductEditor({
           <button
             type="submit"
             disabled={submitting}
-            className="h-10 px-7 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] disabled:opacity-50 transition-colors"
+            className="h-10 px-7 rounded-full bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] disabled:opacity-50 transition-colors"
           >
             {submitting ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : isRtl ? 'حفظ المنتج' : 'Save Product'}
           </button>

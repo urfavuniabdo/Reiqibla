@@ -65,11 +65,11 @@ export function QuickViewModal() {
         </div>
 
         <div className="p-6 md:p-8 flex flex-col">
-          <p className="text-xs text-[#8C6A24] font-medium mb-2">{product.code}</p>
+          <p className="text-xs text-[#A9761C] font-medium mb-2">{product.code}</p>
           <h2 className="text-2xl font-semibold text-[#0C141C] leading-tight">
             {t(product.name, locale)}
           </h2>
-          <p className="text-sm text-[#565F67] mt-2 leading-relaxed">
+          <p className="text-sm text-[#6E6A66] mt-2 leading-relaxed">
             {t(product.shortDescription, locale)}
           </p>
 
@@ -78,14 +78,14 @@ export function QuickViewModal() {
               {formatCurrency(variant.priceEgp, locale)}
             </span>
             {variant.compareAtEgp && (
-              <span className="text-sm text-[#6E767E] line-through tabular-nums">
+              <span className="text-sm text-[#6E6A66] line-through tabular-nums">
                 {formatCurrency(variant.compareAtEgp, locale)}
               </span>
             )}
           </div>
 
           <div className="mt-5 pt-5 border-t border-[#0C141C]/[0.08]">
-            <p className="text-xs text-[#565F67] mb-2.5">
+            <p className="text-xs text-[#6E6A66] mb-2.5">
               {ui.pdp.colorLabel}:{' '}
               <span className="font-semibold text-[#0C141C]">{t(variant.colorName, locale)}</span>
             </p>
@@ -99,7 +99,7 @@ export function QuickViewModal() {
                   aria-pressed={idx === variantIdx}
                   className={`w-7 h-7 rounded-full transition-all ${
                     idx === variantIdx
-                      ? 'ring-2 ring-[#C89E46] ring-offset-2'
+                      ? 'ring-2 ring-[#E0AC3E] ring-offset-2'
                       : 'ring-1 ring-[#0C141C]/20'
                   }`}
                   style={{ backgroundColor: v.colorHex }}
@@ -110,7 +110,7 @@ export function QuickViewModal() {
 
           {variant.ringSizes && variant.ringSizes.length > 0 && (
             <div className="mt-5">
-              <p className="text-xs text-[#565F67] mb-2">{ui.pdp.sizeLabel}</p>
+              <p className="text-xs text-[#6E6A66] mb-2">{ui.pdp.sizeLabel}</p>
               <div className="flex items-center gap-2">
                 {variant.ringSizes.map((size) => (
                   <button
@@ -120,7 +120,7 @@ export function QuickViewModal() {
                     className={`min-w-[44px] h-9 rounded-full text-xs font-medium tabular-nums transition-colors ${
                       ringSize === size
                         ? 'bg-[#0C141C] text-white'
-                        : 'bg-[#F3EFE6] text-[#0C141C] hover:bg-[#E8E1D3]'
+                        : 'bg-[#F2F2F2] text-[#0C141C] hover:bg-[#E6E2DA]'
                     }`}
                   >
                     {size}
@@ -149,7 +149,7 @@ export function QuickViewModal() {
               className={`w-full h-11 rounded-full text-sm font-medium transition-colors ${
                 canAdd
                   ? 'bg-[#0C141C] text-white hover:bg-[#16222E]'
-                  : 'bg-[#F3EFE6] text-[#6E767E] cursor-not-allowed'
+                  : 'bg-[#F2F2F2] text-[#6E6A66] cursor-not-allowed'
               }`}
             >
               {canAdd ? ui.pdp.addToBag : ui.pdp.notifyUnavailable}
@@ -158,7 +158,7 @@ export function QuickViewModal() {
             <button
               type="button"
               onClick={() => navigate(product.storyRoute ?? { name: 'product', slug: product.slug })}
-              className="w-full h-10 rounded-full text-sm font-medium text-[#0C141C] hover:text-[#8C6A24] inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full h-10 rounded-full text-sm font-medium text-[#0C141C] hover:text-[#A9761C] inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>{ui.pdp.viewDetails}</span>
               <DirArrow className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

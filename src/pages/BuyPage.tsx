@@ -80,7 +80,7 @@ export function BuyPage({ slug }: BuyPageProps) {
   };
 
   return (
-    <div className="bg-[#FAF9F6] text-[#0C141C] min-h-screen pt-[52px] animate-page-enter">
+    <div className="bg-[#FFFFFF] text-[#0C141C] min-h-screen pt-[52px] animate-page-enter">
       {/* Compact Storefront Sub-Header */}
       <div className="border-b border-[#0C141C]/[0.07] bg-white/75 backdrop-blur-md">
         <div className="max-w-[1160px] mx-auto px-5 md:px-8 h-12 flex items-center justify-between gap-4 text-xs">
@@ -93,7 +93,7 @@ export function BuyPage({ slug }: BuyPageProps) {
             <button
               type="button"
               onClick={() => navigate(product.storyRoute!)}
-              className="apple-link font-medium text-[#8C6A24] shrink-0 whitespace-nowrap"
+              className="apple-link font-medium text-[#A9761C] shrink-0 whitespace-nowrap"
             >
               <span>{ui.buyPage.learnMoreLink}</span>
               <Chevron className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -116,7 +116,7 @@ export function BuyPage({ slug }: BuyPageProps) {
               className="w-full h-full"
             />
           </div>
-          <p className="mt-3 text-[11.5px] text-[#6E767E] leading-relaxed">
+          <p className="mt-3 text-[11.5px] text-[#6E6A66] leading-relaxed">
             {ui.buyPage.conceptualNote}
           </p>
         </div>
@@ -124,13 +124,13 @@ export function BuyPage({ slug }: BuyPageProps) {
         {/* Step-by-Step Configuration Column */}
         <div className="lg:col-span-5 space-y-10">
           <div>
-            <p dir="ltr" className="text-xs font-medium text-[#8C6A24] mb-2">
+            <p dir="ltr" className="text-xs font-medium text-[#A9761C] mb-2">
               {product.code}
             </p>
             <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.1rem)] leading-[1.08] text-[#0C141C]">
               {ui.buyPage.titlePrefix} {t(product.name, locale)}
             </h1>
-            <p className="mt-3 text-sm text-[#565F67] leading-relaxed">
+            <p className="mt-3 text-sm text-[#6E6A66] leading-relaxed">
               {t(product.editorialIntro, locale)}
             </p>
             <div className="mt-5 flex items-baseline gap-3">
@@ -138,13 +138,13 @@ export function BuyPage({ slug }: BuyPageProps) {
                 {formatCurrency(activeVariant.priceEgp, locale)}
               </span>
               {activeVariant.compareAtEgp && (
-                <span className="text-sm text-[#6E767E] line-through tabular-nums">
+                <span className="text-sm text-[#6E6A66] line-through tabular-nums">
                   {formatCurrency(activeVariant.compareAtEgp, locale)}
                 </span>
               )}
             </div>
             {product.isDemoPricing && (
-              <p className="mt-2 text-xs text-[#8C6A24]">{ui.pdp.demoPriceNotice}</p>
+              <p className="mt-2 text-xs text-[#A9761C]">{ui.pdp.demoPriceNotice}</p>
             )}
           </div>
 
@@ -163,7 +163,7 @@ export function BuyPage({ slug }: BuyPageProps) {
                       aria-pressed={selected}
                       className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all ${
                         selected
-                          ? 'bg-white border-[#C89E46] shadow-[0_6px_18px_rgba(200,158,70,0.12)]'
+                          ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
                           : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
                       }`}
                     >
@@ -197,7 +197,7 @@ export function BuyPage({ slug }: BuyPageProps) {
                           aria-pressed={selected}
                           className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all ${
                             selected
-                              ? 'bg-white border-[#C89E46] shadow-[0_6px_18px_rgba(200,158,70,0.12)]'
+                              ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
                               : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
                           }`}
                         >
@@ -231,7 +231,7 @@ export function BuyPage({ slug }: BuyPageProps) {
                           aria-pressed={selected}
                           className={`p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all ${
                             selected
-                              ? 'bg-white border-[#C89E46] shadow-[0_6px_18px_rgba(200,158,70,0.12)]'
+                              ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
                               : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
                           }`}
                         >
@@ -284,7 +284,7 @@ export function BuyPage({ slug }: BuyPageProps) {
           <div className="pt-8 border-t border-[#0C141C]/[0.08] space-y-5">
             <div>
               <h2 className="text-sm font-semibold text-[#0C141C] mb-2">{ui.buyPage.stepSummary}</h2>
-              <p className="text-sm text-[#565F67]">
+              <p className="text-sm text-[#6E6A66]">
                 {t(product.name, locale)} — {t(activeVariant.colorName, locale)}
                 {hasSizes ? ` · ${ui.cart.size} ${selectedSize}` : ''}
               </p>
@@ -298,7 +298,7 @@ export function BuyPage({ slug }: BuyPageProps) {
                 className={`w-full h-12 rounded-full text-sm font-semibold transition-colors ${
                   canPurchase
                     ? 'bg-[#0C141C] text-white hover:bg-[#1E2B38]'
-                    : 'bg-[#E6DFD0] text-[#6E767E] cursor-not-allowed'
+                    : 'bg-[#E6E2DA] text-[#6E6A66] cursor-not-allowed'
                 }`}
               >
                 {canPurchase ? ui.pdp.addToBag : ui.pdp.notifyUnavailable}
@@ -315,13 +315,13 @@ export function BuyPage({ slug }: BuyPageProps) {
               )}
             </div>
 
-            <div className="pt-2 space-y-2.5 text-xs text-[#565F67]">
+            <div className="pt-2 space-y-2.5 text-xs text-[#6E6A66]">
               <div className="flex items-center gap-2.5">
-                <Truck className="w-4 h-4 text-[#8C6A24] shrink-0" strokeWidth={1.5} />
+                <Truck className="w-4 h-4 text-[#A9761C] shrink-0" strokeWidth={1.5} />
                 <span>{ui.pdp.codNote}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#8C6A24] shrink-0" strokeWidth={1.5} />
+                <ShieldCheck className="w-4 h-4 text-[#A9761C] shrink-0" strokeWidth={1.5} />
                 <span>{ui.pdp.warrantyNote}</span>
               </div>
             </div>
@@ -331,13 +331,13 @@ export function BuyPage({ slug }: BuyPageProps) {
           {product.inTheBox.length > 0 && (
             <div className="pt-8 border-t border-[#0C141C]/[0.08]">
               <h2 className="text-sm font-semibold text-[#0C141C] mb-4 flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#8C6A24]" strokeWidth={1.5} />
+                <Package className="w-4 h-4 text-[#A9761C]" strokeWidth={1.5} />
                 <span>{ui.pdp.boxTitle}</span>
               </h2>
-              <ul className="space-y-2 text-sm text-[#565F67]">
+              <ul className="space-y-2 text-sm text-[#6E6A66]">
                 {product.inTheBox.map((item) => (
                   <li key={item.en} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#8C6A24] shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <Check className="w-4 h-4 text-[#A9761C] shrink-0 mt-0.5" strokeWidth={1.5} />
                     <span>{t(item, locale)}</span>
                   </li>
                 ))}

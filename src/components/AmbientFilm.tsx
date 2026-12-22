@@ -6,7 +6,6 @@ interface AmbientFilmProps {
   src: string;
   alt: string;
   tone?: 'dark' | 'light';
-  filmCaption?: string;
   className?: string;
   children?: React.ReactNode;
   overlayClassName?: string;
@@ -18,13 +17,12 @@ interface AmbientFilmProps {
 /**
  * Cinematic ambient motion frame replacing heavy/fragile external videos.
  * Uses GPU-composited slow-motion Ken Burns drift and an understated golden light sweep,
- * with an accessible Play/Pause toggle and honest launch-film concept caption.
+ * with an accessible Play/Pause toggle.
  */
 export function AmbientFilm({
   src,
   alt,
   tone = 'dark',
-  filmCaption,
   className = '',
   children,
   overlayClassName,
@@ -38,12 +36,12 @@ export function AmbientFilm({
   const defaultOverlay =
     tone === 'dark'
       ? 'bg-gradient-to-b from-[#05090D]/55 via-[#05090D]/20 to-[#05090D]/75'
-      : 'bg-gradient-to-b from-[#FAF9F6]/65 via-transparent to-[#FAF9F6]/55';
+      : 'bg-gradient-to-b from-[#FFFFFF]/65 via-transparent to-[#FFFFFF]/55';
 
   return (
     <div
       className={`relative w-full overflow-hidden ${
-        tone === 'dark' ? 'bg-[#05090D] text-white' : 'bg-[#FAF9F6] text-[#0C141C]'
+        tone === 'dark' ? 'bg-[#05090D] text-white' : 'bg-[#FFFFFF] text-[#0C141C]'
       } ${className}`}
     >
       <img
@@ -70,24 +68,9 @@ export function AmbientFilm({
       {/* Slot for real HTML typography & CTAs */}
       <div className="relative z-10 w-full h-full">{children}</div>
 
-      {/* Discreet ambient film control & concept description */}
+      {/* Discreet ambient film control */}
       {showControl && (
-        <div className="absolute bottom-5 inset-x-5 md:bottom-7 md:inset-x-8 z-20 flex items-end justify-between gap-4 pointer-events-none">
-          {filmCaption ? (
-            <p
-              className={`hidden sm:block max-w-md text-[11px] leading-relaxed ${
-                tone === 'dark' ? 'text-white/65' : 'text-[#565F67]'
-              }`}
-            >
-              <span className={tone === 'dark' ? 'text-[#DFBD74]' : 'text-[#8C6A24]'}>
-                {ui.ambientFilm.labelPrefix}:
-              </span>{' '}
-              {filmCaption}
-            </p>
-          ) : (
-            <span />
-          )}
-
+        <div className="absolute bottom-5 end-5 md:bottom-7 md:end-8 z-20">
           <button
             type="button"
             onClick={() => setPaused((prev) => !prev)}

@@ -20,17 +20,17 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
 
   return (
-    <div className="bg-[#FAF9F6] text-[#0C141C] min-h-screen pt-[52px] animate-page-enter">
+    <div className="bg-[#FFFFFF] text-[#0C141C] min-h-screen pt-[52px] animate-page-enter">
       {/* Editorial Shop Header */}
       <section className="max-w-[1160px] mx-auto px-6 md:px-8 pt-10 pb-8 md:pt-12 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#0C141C]/[0.08]">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8C6A24] mb-2.5">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#A9761C] mb-2.5">
             {ui.categoriesUi.shopEyebrow}
           </p>
           <h1 className="font-editorial text-[clamp(2.25rem,4.4vw,3.6rem)] leading-[1.06] text-[#0C141C] text-balance">
             {ui.categoriesUi.shopTitle}
           </h1>
-          <p className="mt-3 text-base text-[#565F67] leading-relaxed text-pretty">
+          <p className="mt-3 text-base text-[#6E6A66] leading-relaxed text-pretty">
             {ui.categoriesUi.shopSubtitle}
           </p>
         </div>
@@ -51,7 +51,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                 isDark
                   ? 'bg-[#0C141C] text-white border border-white/[0.08]'
                   : category.tone === 'sand'
-                    ? 'bg-[#F2EDE3] text-[#0C141C] border border-[#0C141C]/[0.06]'
+                    ? 'bg-[#F2F2F2] text-[#0C141C] border border-[#0C141C]/[0.06]'
                     : 'bg-white text-[#0C141C] border border-[#0C141C]/[0.07]'
               }`}
             >
@@ -88,14 +88,14 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                     <span
                       dir="ltr"
                       className={`text-xs font-semibold tracking-[0.18em] uppercase ${
-                        isDark ? 'text-[#DFBD74]' : 'text-[#8C6A24]'
+                        isDark ? 'text-[#E3B657]' : 'text-[#A9761C]'
                       }`}
                     >
                       {category.code}
                     </span>
                     <span
                       className={`text-xs tabular-nums ${
-                        isDark ? 'text-white/55' : 'text-[#6E767E]'
+                        isDark ? 'text-white/55' : 'text-[#6E6A66]'
                       }`}
                     >
                       {isEmpty
@@ -112,7 +112,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
 
                   <p
                     className={`text-[15.5px] leading-relaxed ${
-                      isDark ? 'text-white/75' : 'text-[#565F67]'
+                      isDark ? 'text-white/75' : 'text-[#6E6A66]'
                     }`}
                   >
                     {t(category.description, locale)}
@@ -136,8 +136,8 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                           }
                           className={`w-full flex items-center justify-between gap-4 text-sm transition-colors ${
                             isDark
-                              ? 'text-white/85 hover:text-[#DFBD74]'
-                              : 'text-[#0C141C] hover:text-[#8C6A24]'
+                              ? 'text-white/85 hover:text-[#E3B657]'
+                              : 'text-[#0C141C] hover:text-[#A9761C]'
                           }`}
                         >
                           <span className="font-medium truncate">{t(p.name, locale)}</span>
@@ -148,7 +148,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#6E767E] leading-relaxed">
+                    <p className="text-xs text-[#6E6A66] leading-relaxed">
                       {category.emptyState ? t(category.emptyState.body, locale) : ''}
                     </p>
                   )}
@@ -158,7 +158,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                     onClick={() => navigate({ name: 'category', slug: category.slug })}
                     className={`h-11 px-7 rounded-full text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
                       isDark
-                        ? 'bg-[#C89E46] text-[#05090D] hover:bg-[#DFBD74]'
+                        ? 'bg-[#E0AC3E] text-[#05090D] hover:bg-[#E3B657]'
                         : 'bg-[#0C141C] text-white hover:bg-[#1E2B38]'
                     }`}
                   >

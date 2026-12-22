@@ -44,14 +44,14 @@ export function CartDrawer() {
       onClick={() => setCartDrawerOpen(false)}
     >
       <div
-        className="w-full max-w-md h-full bg-[#FAF9F6] shadow-[0_24px_64px_rgba(12,20,28,0.22)] flex flex-col animate-drawer-in"
+        className="w-full max-w-md h-full bg-[#FFFFFF] shadow-[0_24px_64px_rgba(12,20,28,0.22)] flex flex-col animate-drawer-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#0C141C]/[0.08] flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-[#0C141C]">{ui.cart.title}</h2>
-            <p className="text-xs text-[#6E767E] tabular-nums">
+            <p className="text-xs text-[#6E6A66] tabular-nums">
               {cartCount === 1 ? ui.cart.itemCountSingle : `${cartCount} ${ui.cart.itemCountPlural}`}
             </p>
           </div>
@@ -67,8 +67,8 @@ export function CartDrawer() {
 
         {/* Free shipping threshold progress */}
         {cart.length > 0 && (
-          <div className="px-6 py-3 bg-[#F3EFE6]/70 border-b border-[#0C141C]/[0.06]">
-            <p className="text-xs text-[#565F67]">
+          <div className="px-6 py-3 bg-[#F2F2F2]/70 border-b border-[#0C141C]/[0.06]">
+            <p className="text-xs text-[#6E6A66]">
               {remainingForFree === 0
                 ? ui.cart.freeShippingUnlocked
                 : ui.cart.freeShippingProgress.replace(
@@ -78,7 +78,7 @@ export function CartDrawer() {
             </p>
             <div className="mt-2 h-1 w-full rounded-full bg-[#0C141C]/[0.08] overflow-hidden">
               <div
-                className="h-full bg-[#C89E46] transition-all duration-300"
+                className="h-full bg-[#E0AC3E] transition-all duration-300"
                 style={{
                   width: `${Math.min(100, (cartSubtotalEgp / SHIPPING_CONFIG.freeShippingThresholdEgp) * 100)}%`,
                 }}
@@ -91,15 +91,15 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-4">
-              <div className="w-14 h-14 rounded-full bg-[#F3EFE6] flex items-center justify-center text-[#8C6A24] mb-4">
+              <div className="w-14 h-14 rounded-full bg-[#F2F2F2] flex items-center justify-center text-[#A9761C] mb-4">
                 <ShoppingBag className="w-6 h-6" strokeWidth={1.6} />
               </div>
               <p className="text-lg font-semibold text-[#0C141C]">{ui.cart.emptyTitle}</p>
-              <p className="text-sm text-[#565F67] mt-1.5 max-w-xs">{ui.cart.emptyBody}</p>
+              <p className="text-sm text-[#6E6A66] mt-1.5 max-w-xs">{ui.cart.emptyBody}</p>
               <button
                 type="button"
                 onClick={() => navigate({ name: 'shop', category: 'all' })}
-                className="mt-6 h-11 px-6 rounded-full bg-[#0C141C] text-white text-sm font-medium hover:bg-[#16222E] transition-colors"
+                className="mt-6 h-11 px-7 rounded-full bg-[#0C141C] text-white text-sm font-medium hover:bg-[#16222E] transition-colors"
               >
                 {ui.cart.browseShop}
               </button>
@@ -130,12 +130,12 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => removeItem(item.key)}
                           aria-label={`${ui.cart.remove} ${t(product.name, locale)}`}
-                          className="text-[#6E767E] hover:text-[#0C141C] p-1"
+                          className="text-[#6E6A66] hover:text-[#0C141C] p-1"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
-                      <p className="text-xs text-[#565F67] mt-0.5">
+                      <p className="text-xs text-[#6E6A66] mt-0.5">
                         {t(variant.colorName, locale)}
                         {item.ringSize ? ` · ${ui.cart.size} ${item.ringSize}` : ''}
                       </p>
@@ -146,7 +146,7 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => setItemQuantity(item.key, item.quantity - 1)}
                             aria-label={`Decrease quantity for ${t(product.name, locale)}`}
-                            className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#0C141C] hover:bg-[#F3EFE6]"
+                            className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#0C141C] hover:bg-[#F2F2F2]"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -157,7 +157,7 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => setItemQuantity(item.key, item.quantity + 1)}
                             aria-label={`Increase quantity for ${t(product.name, locale)}`}
-                            className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#0C141C] hover:bg-[#F3EFE6]"
+                            className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#0C141C] hover:bg-[#F2F2F2]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -180,14 +180,14 @@ export function CartDrawer() {
           <div className="px-6 py-5 bg-white border-t border-[#0C141C]/[0.08] space-y-4">
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[#565F67]">{ui.cart.subtotal}</span>
+                <span className="text-[#6E6A66]">{ui.cart.subtotal}</span>
                 <span className="font-semibold text-[#0C141C] tabular-nums">
                   {formatCurrency(cartSubtotalEgp, locale)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#565F67]">{ui.cart.shipping}</span>
-                <span className="text-xs text-[#6E767E]">{ui.cart.shippingCalc}</span>
+                <span className="text-[#6E6A66]">{ui.cart.shipping}</span>
+                <span className="text-xs text-[#6E6A66]">{ui.cart.shippingCalc}</span>
               </div>
             </div>
 
@@ -202,12 +202,12 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => navigate({ name: 'cart' })}
-                className="w-full h-10 rounded-full text-sm font-medium text-[#0C141C] hover:bg-[#F3EFE6] transition-colors"
+                className="w-full h-10 rounded-full text-sm font-medium text-[#0C141C] hover:bg-[#F2F2F2] transition-colors"
               >
                 {ui.cart.viewBag}
               </button>
             </div>
-            <p className="text-[11px] text-center text-[#6E767E]">{ui.cart.codHint}</p>
+            <p className="text-[11px] text-center text-[#6E6A66]">{ui.cart.codHint}</p>
           </div>
         )}
       </div>

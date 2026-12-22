@@ -39,9 +39,9 @@ export function SectionEditor({
   const [pageKey, setPageKey] = useState<CmsSectionPageKey>(initial?.pageKey ?? defaultPageKey);
   const [layout, setLayout] = useState<CmsSectionLayout>(initial?.layout ?? 'split-showcase');
   const [tone, setTone] = useState<CmsSection['tone']>(initial?.tone ?? 'light');
-  const [bgColor, setBgColor] = useState(initial?.bgColor ?? '#FAF9F6');
+  const [bgColor, setBgColor] = useState(initial?.bgColor ?? '#FFFFFF');
   const [textColor, setTextColor] = useState(initial?.textColor ?? '#0C141C');
-  const [accentColor, setAccentColor] = useState(initial?.accentColor ?? '#C89E46');
+  const [accentColor, setAccentColor] = useState(initial?.accentColor ?? '#E0AC3E');
   const [span, setSpan] = useState<'half' | 'full'>(initial?.span ?? 'half');
   const [imagePosition, setImagePosition] = useState<'start' | 'end' | 'background'>(
     initial?.imagePosition ?? 'end'
@@ -121,15 +121,15 @@ export function SectionEditor({
   };
 
   const inputCls =
-    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46]';
+    'w-full h-10 px-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E]';
   const areaCls =
-    'w-full min-h-[80px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#C89E46] resize-y';
+    'w-full min-h-[80px] p-3 rounded-lg bg-white border border-[#0C141C]/15 text-sm text-[#0C141C] focus:outline-none focus:border-[#E0AC3E] resize-y';
 
   return (
     <div className="fixed inset-0 z-[60] bg-[#05090D]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-3xl max-h-[92vh] bg-[#FAF9F6] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-3xl max-h-[92vh] bg-[#FFFFFF] rounded-2xl border border-[#0C141C]/10 shadow-2xl flex flex-col overflow-hidden"
       >
         <div className="px-6 py-4 bg-white border-b border-[#0C141C]/10 flex items-center justify-between">
           <div>
@@ -138,7 +138,7 @@ export function SectionEditor({
                 ? isRtl ? `تعديل السيكشن: ${initial.headline.ar}` : `Edit Section: ${initial.headline.en}`
                 : isRtl ? 'إضافة سيكشن جديد' : 'Add New Section'}
             </h2>
-            <p className="text-xs text-[#6E767E] mt-0.5">
+            <p className="text-xs text-[#6E6A66] mt-0.5">
               {isRtl
                 ? 'اختر التصميم والألوان والنصوص والصورة والأزرار لهذا القسم.'
                 : 'Choose layout style, theme colors, bilingual copy, media, and CTAs.'}
@@ -226,7 +226,7 @@ export function SectionEditor({
           {/* Color Pickers */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-white border border-[#0C141C]/10">
             <div>
-              <label className="block text-[11px] font-medium text-[#6E767E] mb-1">
+              <label className="block text-[11px] font-medium text-[#6E6A66] mb-1">
                 {isRtl ? 'لون التمييز / الزر' : 'Accent Color'}
               </label>
               <div className="flex items-center gap-2">
@@ -237,7 +237,7 @@ export function SectionEditor({
             {tone === 'custom' && (
               <>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#6E767E] mb-1">
+                  <label className="block text-[11px] font-medium text-[#6E6A66] mb-1">
                     {isRtl ? 'لون الخلفية' : 'Background Color'}
                   </label>
                   <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export function SectionEditor({
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#6E767E] mb-1">
+                  <label className="block text-[11px] font-medium text-[#6E6A66] mb-1">
                     {isRtl ? 'لون النص' : 'Text Color'}
                   </label>
                   <div className="flex items-center gap-2">
@@ -357,7 +357,7 @@ export function SectionEditor({
           <button
             type="submit"
             disabled={submitting}
-            className="h-10 px-7 rounded-full bg-[#C89E46] text-[#05090D] text-sm font-semibold hover:bg-[#DFBD74] disabled:opacity-50 transition-colors"
+            className="h-10 px-7 rounded-full bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] disabled:opacity-50 transition-colors"
           >
             {submitting ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : isRtl ? 'حفظ السيكشن' : 'Save Section'}
           </button>

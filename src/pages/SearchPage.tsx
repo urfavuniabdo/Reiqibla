@@ -31,13 +31,13 @@ export function SearchPage({ initialQuery = '' }: SearchPageProps) {
   return (
     <div className="max-w-[1160px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
       <div className="max-w-2xl mx-auto text-center mb-10">
-        <p className="text-xs font-medium text-[#8C6A24] mb-2">{ui.search.kicker}</p>
+        <p className="text-xs font-medium text-[#A9761C] mb-2">{ui.search.kicker}</p>
         <h1 className="font-editorial text-[clamp(2rem,3.6vw,3rem)] font-semibold text-[#0C141C]">
           {ui.search.title}
         </h1>
         <div className="relative mt-6">
           <Search
-            className="w-5 h-5 text-[#8C6A24] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
+            className="w-5 h-5 text-[#A9761C] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -45,13 +45,13 @@ export function SearchPage({ initialQuery = '' }: SearchPageProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={ui.search.placeholder}
-            className="w-full h-12 ps-12 pe-5 rounded-full bg-white border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#C89E46]"
+            className="w-full h-12 ps-12 pe-5 rounded-full bg-white border border-[#0C141C]/[0.14] text-sm focus:outline-none focus:border-[#E0AC3E]"
           />
         </div>
       </div>
 
       {productMatches.length === 0 && faqMatches.length === 0 ? (
-        <p className="py-16 text-center text-sm text-[#565F67]">{ui.search.noResults}</p>
+        <p className="py-16 text-center text-sm text-[#6E6A66]">{ui.search.noResults}</p>
       ) : (
         <div className="space-y-14">
           {productMatches.length > 0 && (
@@ -78,7 +78,7 @@ export function SearchPage({ initialQuery = '' }: SearchPageProps) {
                     <h3 className="text-[15px] font-semibold text-[#0C141C]">
                       {t(faq.question, locale)}
                     </h3>
-                    <p className="text-sm text-[#565F67] mt-1.5 leading-relaxed">
+                    <p className="text-sm text-[#6E6A66] mt-1.5 leading-relaxed">
                       {t(faq.answer, locale)}
                     </p>
                   </div>

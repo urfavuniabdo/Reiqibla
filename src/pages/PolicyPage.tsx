@@ -12,11 +12,11 @@ export function PolicyPage({ type }: PolicyPageProps) {
 
   return (
     <article className="max-w-[780px] mx-auto px-5 md:px-8 pt-24 pb-20 md:pt-28 animate-page-enter">
-      <p className="text-xs font-medium text-[#8C6A24] mb-2">{t(policy.updatedAt, locale)}</p>
+      <p className="text-xs font-medium text-[#A9761C] mb-2">{t(policy.updatedAt, locale)}</p>
       <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.3rem)] font-semibold text-[#0C141C] leading-tight">
         {t(policy.title, locale)}
       </h1>
-      <p className="mt-3 text-[15px] text-[#565F67] leading-relaxed">
+      <p className="mt-3 text-[15px] text-[#6E6A66] leading-relaxed">
         {t(policy.subtitle, locale)}
       </p>
 
@@ -26,7 +26,7 @@ export function PolicyPage({ type }: PolicyPageProps) {
             <h2 className="text-lg font-semibold text-[#0C141C] mb-2.5">
               {t(section.heading, locale)}
             </h2>
-            <p className="text-[15px] text-[#565F67] leading-[1.8]">
+            <p className="text-[15px] text-[#6E6A66] leading-[1.8]">
               {t(section.body, locale)}
             </p>
           </section>
