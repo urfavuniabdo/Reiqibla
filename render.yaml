@@ -1,7 +1,7 @@
 services:
   - type: web
     name: iqibla-egypt
-    env: static
+    runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     envVars:
