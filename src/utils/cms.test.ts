@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isAdminPathname, legacyRouteRedirect, parseRoutePath, parseLocationToRoute, routeToPath } from './router';
-import { isSafeMediaUrl, isValidHexColor, slugify } from '../services/cmsApi';
+import { isSafeMediaUrl, isValidHexColor, resolveCmsMode, slugify } from '../services/cmsApi';
+
+test('CMS uses the API by default, with an explicit development-only preview', () => {
+  assert.equal(resolveCmsMode({}), 'api');
+  assert.equal(resolveCmsMode({ mode: 'api' }), 'api');
+  assert.equal(resolveCmsMode({ mode: 'local-preview' }), 'local-preview');
+  assert.equal(resolveCmsMode({ override: 'local-preview' }), 'local-preview');
+  assert.equal(resolveCmsMode({ production: true, mode: 'local-preview' }), 'api');
+  assert.equal(resolveCmsMode({ apiBase: '/backend', override: 'local-preview' }), 'api');
+});
 
 test('routing supports /Admin via both pathname and hash case-insensitively', () => {
   assert.equal(isAdminPathname('/Admin'), true);

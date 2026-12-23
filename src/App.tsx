@@ -21,9 +21,10 @@ import { SupportPage } from './pages/SupportPage';
 import { SearchPage } from './pages/SearchPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { AdminPage } from './pages/AdminPage';
+import { LocalPreviewBackup } from './components/admin/LocalPreviewBackup';
 
 function AppShell() {
-  const { route, toastMessage } = useApp();
+  const { route, toastMessage, isRtl } = useApp();
   const { ready, loading, lastError } = useCms();
 
   if (!ready) {
@@ -36,6 +37,7 @@ function AppShell() {
             <button type="button" onClick={() => window.location.reload()} className="rounded-full bg-[#0C141C] px-6 py-3 text-white">
               إعادة المحاولة
             </button>
+            {route.name === 'admin' && <LocalPreviewBackup isRtl={isRtl} />}
           </>
         )}
       </main>

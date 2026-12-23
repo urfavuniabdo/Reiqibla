@@ -29,6 +29,7 @@ import { ProductEditor } from '../components/admin/ProductEditor';
 import { SectionEditor } from '../components/admin/SectionEditor';
 import { CategoryEditor } from '../components/admin/CategoryEditor';
 import { AboutMediaEditor } from '../components/admin/AboutMediaEditor';
+import { LocalPreviewBackup } from '../components/admin/LocalPreviewBackup';
 import { CopyEditor } from '../components/admin/CopyEditor';
 import { getAboutMedia } from '../data/aboutMedia';
 import { formatCurrency, t } from '../utils/format';
@@ -203,6 +204,7 @@ export function AdminPage() {
               </button>
             </div>
           )}
+          {authMode === 'api' && <LocalPreviewBackup isRtl={isRtl} />}
         </div>
       </div>
     );
@@ -240,6 +242,12 @@ export function AdminPage() {
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (authMode === 'api' && !window.confirm(isRtl
+      ? 'الاستيراد سيحدّث محتوى الموقع المشترك وقد يحذف عناصر غير موجودة في النسخة. هل تريد المتابعة؟'
+      : 'Importing updates shared site content and may remove items missing from the backup. Continue?')) {
+      e.target.value = '';
+      return;
+    }
     try {
       const text = await file.text();
       await importJsonState(text);
@@ -1104,6 +1112,7 @@ export function AdminPage() {
                     <span>{isRtl ? 'استيراد JSON' : 'Import JSON'}</span>
                   </button>
                   <input ref={importInputRef} type="file" accept="application/json" className="hidden" onChange={handleImportFile} />
+                  {authMode === 'api' && <LocalPreviewBackup isRtl={isRtl} />}
                 </div>
               </div>
 

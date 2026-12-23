@@ -1,4 +1,4 @@
-import type { CmsSession, CmsState } from '../types/cms';
+import type { CmsAuthMode, CmsSession, CmsState } from '../types/cms';
 
 export const CMS_STORAGE_KEY = 'iqibla_cms_state_v1';
 export const CMS_SESSION_STORAGE_KEY = 'iqibla_admin_session_v1';
@@ -9,8 +9,24 @@ export function getApiBaseUrl(): string {
   return RAW_API_BASE.replace(/\/+$/, '');
 }
 
+export function resolveCmsMode(options: {
+  production?: boolean;
+  mode?: string;
+  override?: string;
+  apiBase?: string;
+}): CmsAuthMode {
+  if (options.production || options.apiBase) return 'api';
+  if (options.mode === 'local-preview' || options.override === 'local-preview') return 'local-preview';
+  return 'api';
+}
+
 export function isRemoteApiConfigured(): boolean {
-  return Boolean(RAW_API_BASE) || import.meta.env.PROD || import.meta.env.VITE_CMS_MODE === 'api';
+  return resolveCmsMode({
+    production: import.meta.env?.PROD,
+    mode: import.meta.env?.MODE,
+    override: import.meta.env?.VITE_CMS_MODE,
+    apiBase: RAW_API_BASE,
+  }) === 'api';
 }
 
 export function isSafeMediaUrl(url: string): boolean {

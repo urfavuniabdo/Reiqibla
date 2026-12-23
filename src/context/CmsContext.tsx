@@ -21,6 +21,7 @@ import type {
 } from '../types/cms';
 import { createDefaultCmsState, DEFAULT_CMS_SECTIONS, DEFAULT_CMS_THEME } from '../data/cmsDefaults';
 import { isVideoFile, resolveSupportedVideoMime } from '../utils/media';
+import { prepareCmsForRemoteImport } from '../services/cmsImport';
 import {
   fetchCmsFromApi,
   isRemoteApiConfigured,
@@ -581,7 +582,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           throw new Error('حجم الصورة يجب أن يكون 5 ميجابايت أو أقل. / Image size must be 5 MB or less.');
         }
       }
-      if (authMode === 'api' && session?.token) {
+      if (authMode === 'api') {
+        if (!session?.token) throw new Error('Admin authentication required.');
         const uploaded = await uploadMediaApi(file, title, category, session.token);
         const item: CmsMediaItem = {
           id: uploaded.id,
@@ -630,12 +632,23 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const importJsonState = useCallback(
     async (jsonString: string) => {
       const parsed = JSON.parse(jsonString) as CmsState;
-      if (!parsed || !parsed.theme || !Array.isArray(parsed.products) || !Array.isArray(parsed.sections)) {
+      if (!parsed || !parsed.theme || !parsed.siteTexts || !Array.isArray(parsed.products)
+        || !Array.isArray(parsed.sections) || !Array.isArray(parsed.categories) || !Array.isArray(parsed.media)) {
         throw new Error('Invalid CMS JSON structure.');
       }
-      await persistState(parsed);
+      if (authMode === 'api') {
+        if (!session?.token) throw new Error('Admin authentication required.');
+        const token = session.token;
+        const prepared = await prepareCmsForRemoteImport(parsed, async (file, title, category) => {
+          const uploaded = await uploadMediaApi(file, title, category, token);
+          return { ...uploaded, category };
+        });
+        await persistState(prepared);
+      } else {
+        await persistState(parsed);
+      }
     },
-    [persistState]
+    [authMode, session, persistState]
   );
 
   const exportJsonState = useCallback(() => JSON.stringify(cms, null, 2), [cms]);
