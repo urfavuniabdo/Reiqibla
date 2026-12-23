@@ -15,6 +15,21 @@ export function isVideoFile(file: File): boolean {
   return VIDEO_EXTENSION_RE.test(file.name);
 }
 
+export type SupportedVideoMime = 'video/mp4' | 'video/webm' | 'video/ogg';
+
+// Returns the browser-safe video type, or null when the format may not play in Chrome/Safari
+// (for example .mov / QuickTime / HEVC). Falls back to the file extension when the type is empty.
+export function resolveSupportedVideoMime(file: File): SupportedVideoMime | null {
+  if (file.type === 'video/mp4' || file.type === 'video/webm' || file.type === 'video/ogg') {
+    return file.type;
+  }
+  const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+  if (ext === 'mp4') return 'video/mp4';
+  if (ext === 'webm') return 'video/webm';
+  if (ext === 'ogg' || ext === 'ogv') return 'video/ogg';
+  return null;
+}
+
 // Combines the new media list with the old single-media field (keeps older saved states working).
 export function mediaListFrom(single?: string, list?: string[]): string[] {
   const clean = (list ?? []).map((item) => item.trim()).filter(Boolean);

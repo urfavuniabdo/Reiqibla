@@ -10,7 +10,6 @@ export const CONCEPT_MEDIA = {
   zikrMacroGold: '/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg',
   sanctuaryLight: '/src/assets/images/concept_sanctuary_light_1797930260418.jpg',
   ecosystemWaves: '/src/assets/images/concept_ecosystem_waves_1797930260976.jpg',
-  duoSculpture: '/src/assets/images/concept_duo_sculpture_1797930259686.jpg',
   // Turn 3 bespoke product-page chapter visuals (zero text, zero repeated shots)
   ringWaterDroplets: '/src/assets/images/prod_ring_water_droplets_1797931734649.jpg',
   ringTactileLight: '/src/assets/images/prod_ring_tactile_light_1797931733611.jpg',
@@ -227,7 +226,7 @@ export const PRODUCTS: Product[] = [
       { ar: 'دليل الاستخدام السريع', en: 'Quick start guide' },
     ],
     compatibleAccessoryIds: ['iqibla-magnetic-cable', 'zikr-ring-presentation-case'],
-    relatedProductIds: ['qwatch-s6-lite', 'complete-faith-duo'],
+    relatedProductIds: ['qwatch-s6-lite'],
     faqs: [
       {
         question: { ar: 'كيف أختار المقاس المناسب؟', en: 'How do I select the right ring size?' },
@@ -331,11 +330,6 @@ export const PRODUCTS: Product[] = [
       {
         src: CONCEPT_MEDIA.ecosystemWaves,
         alt: { ar: 'حلقات نحاسية ذهبية وأقراص زجاجية تعبر عن تناغم المنظومة', en: 'Concentric brushed brass rings and smoked glass discs' },
-        style: 'editorial',
-      },
-      {
-        src: CONCEPT_MEDIA.duoSculpture,
-        alt: { ar: 'دراسة ضوئية تجمع الدائرة والمنشور الزجاجي', en: 'Chiaroscuro sculpture pairing ring and monolith forms' },
         style: 'editorial',
       },
     ],
@@ -459,7 +453,7 @@ export const PRODUCTS: Product[] = [
       { ar: 'دليل البدء السريع', en: 'Quick start guide' },
     ],
     compatibleAccessoryIds: ['iqibla-magnetic-cable', 'qwatch-silicone-strap'],
-    relatedProductIds: ['zikr-ring-jood-lite', 'complete-faith-duo'],
+    relatedProductIds: ['zikr-ring-jood-lite'],
     faqs: [
       {
         question: { ar: 'كم تدوم بطارية كيو وتش اس 6؟', en: 'How long does the Qwatch S6 Lite battery last?' },
@@ -487,152 +481,6 @@ export const PRODUCTS: Product[] = [
       companionApp: { ar: 'تطبيق iQibla', en: 'iQibla App' },
       idealFor: { ar: 'تجربة شاملة تجمع الصلاة والقبلة والصحة', en: 'All-in-one prayer, Qibla, and daily wellness' },
     },
-  },
-  {
-    id: 'complete-faith-duo',
-    slug: 'complete-faith-duo',
-    category: 'bundle',
-    featured: true,
-    code: '03 · Signature Duo',
-    storyRoute: { name: 'product', slug: 'complete-faith-duo' },
-    name: {
-      ar: 'مجموعة الإيمان المتكاملة',
-      en: 'The Complete iQibla Duo',
-    },
-    tagline: {
-      ar: 'الخاتم والساعة في تناغم واحد.',
-      en: 'Zikr Ring Jood Lite and Qwatch S6 Lite, paired together.',
-    },
-    shortDescription: {
-      ar: 'اختر لون الخاتم ولون الساعة معاً واستمتع بتوفير فوري في باقة واحدة.',
-      en: 'Pair your preferred Zikr Ring and Qwatch finishes in one cohesive bundle.',
-    },
-    editorialIntro: {
-      ar: 'عندما يعمل خاتم جود لايت وساعة كيو وتش اس 6 معاً، يكتمل التوازن بين التسبيح الصامت على إصبعك ومعرفة الوقت والقبلة على معصمك. باقة مصممة للاقتناء الشخصي أو كهدية راقية ذات معنى.',
-      en: 'Together, Zikr Ring Jood Lite and Qwatch S6 Lite form the complete iQibla ritual — quiet tasbih counting on your hand, prayer times and Qibla direction on your wrist. Curated for daily use or meaningful gifting.',
-    },
-    badge: { ar: 'باقة التوفير', en: 'Bundle Offer' },
-    isDemoPricing: true,
-    variants: [
-      {
-        id: 'camel-obsidian',
-        sku: 'IQB-DUO-CM-BK',
-        colorName: { ar: 'جملي + أسود', en: 'Camel Ring + Obsidian Watch' },
-        colorHex: '#998A77',
-        priceEgp: 2899,
-        compareAtEgp: 3099,
-        image: CONCEPT_MEDIA.duoSculpture,
-        imageStyle: 'editorial',
-        tintClass: 'tint-camel',
-        availability: 'in-stock',
-        ringSizes: [18, 20, 22],
-      },
-      {
-        id: 'obsidian-obsidian',
-        sku: 'IQB-DUO-BK-BK',
-        colorName: { ar: 'أسود + أسود', en: 'Obsidian Ring + Obsidian Watch' },
-        colorHex: '#191919',
-        priceEgp: 2899,
-        compareAtEgp: 3099,
-        image: CONCEPT_MEDIA.duoSculpture,
-        imageStyle: 'editorial',
-        tintClass: 'tint-obsidian',
-        availability: 'in-stock',
-        ringSizes: [18, 20, 22],
-      },
-    ],
-    gallery: [
-      {
-        src: CONCEPT_MEDIA.duoSculpture,
-        alt: { ar: 'منحوتتان داكنتان تستحضران ثنائي الخاتم والساعة', en: 'Chiaroscuro sculpture representing the iQibla Duo' },
-        style: 'editorial',
-      },
-      {
-        src: CONCEPT_MEDIA.ecosystemWaves,
-        alt: { ar: 'تكوين هندسي للتكامل بين أجهزة iQibla', en: 'Architectural harmony across the iQibla ecosystem' },
-        style: 'editorial',
-      },
-    ],
-    highlights: [
-      { label: { ar: 'محتوى الباقة', en: 'Included' }, value: { ar: 'خاتم + ساعة', en: '1 Ring + 1 Watch' } },
-      { label: { ar: 'التوفير', en: 'Bundle Saving' }, value: { ar: '200 ج.م', en: '200 EGP' } },
-      { label: { ar: 'التخصيص', en: 'Configuration' }, value: { ar: 'اختر الألوان والمقاس', en: 'Pick finishes & size' } },
-      { label: { ar: 'التكامل', en: 'Ecosystem' }, value: { ar: 'تطبيق iQibla واحد', en: 'Unified iQibla App' } },
-    ],
-    featureStories: [
-      {
-        id: 'duo-harmony',
-        kicker: { ar: 'تجربة واحدة متكاملة', en: 'One Unified Ritual' },
-        title: {
-          ar: 'هدية تبقى في اليوم كله.',
-          en: 'Designed to be worn together.',
-        },
-        description: {
-          ar: 'الساعة ترشدك نحو القبلة وتذكرك بالمواقيت وتتابع صحتك، والخاتم يرافقك في الذكر والتسبيح بخفة تامة — كلاهما عبر تطبيق iQibla.',
-          en: 'Qwatch guides your prayers, Qibla, and daily wellness while Zikr Ring keeps every tasbih effortless. Both devices work seamlessly inside the iQibla app.',
-        },
-        image: CONCEPT_MEDIA.duoSculpture,
-        imageStyle: 'editorial',
-        tone: 'dark',
-      },
-    ],
-    specs: [
-      { label: { ar: 'الجهاز الأول', en: 'Device 1' }, value: { ar: 'Zikr Ring Jood Lite (السعر الفردي 1,200 ج.م)', en: 'Zikr Ring Jood Lite (1,200 EGP standalone)' } },
-      { label: { ar: 'الجهاز الثاني', en: 'Device 2' }, value: { ar: 'Qwatch S6 Lite (السعر الفردي 1,899 ج.م)', en: 'Qwatch S6 Lite (1,899 EGP standalone)' } },
-      { label: { ar: 'سعر الباقة التقديري', en: 'Bundle Price (Demo)' }, value: { ar: '2,899 ج.م (بدلاً من 3,099 ج.م)', en: '2,899 EGP (vs. 3,099 EGP combined)' } },
-      { label: { ar: 'الدفع', en: 'Payment' }, value: { ar: 'الدفع عند الاستلام داخل مصر', en: 'Cash on Delivery across Egypt' } },
-    ],
-    specGroups: [
-      {
-        id: 'duo-devices',
-        icon: 'layers',
-        title: { ar: 'الأجهزة المشمولة', en: 'Included Devices' },
-        items: [
-          { label: { ar: 'الجهاز الأول', en: 'Device 1' }, value: { ar: 'Zikr Ring Jood Lite (السعر الفردي 1,200 ج.م)', en: 'Zikr Ring Jood Lite (1,200 EGP standalone)' } },
-          { label: { ar: 'الجهاز الثاني', en: 'Device 2' }, value: { ar: 'Qwatch S6 Lite (السعر الفردي 1,899 ج.م)', en: 'Qwatch S6 Lite (1,899 EGP standalone)' } },
-        ],
-      },
-      {
-        id: 'duo-pricing',
-        icon: 'sparkles',
-        title: { ar: 'التسعير والتوفير', en: 'Bundle Value' },
-        items: [
-          { label: { ar: 'سعر الباقة التقديري', en: 'Bundle Price (Demo)' }, value: { ar: '2,899 ج.م (بدلاً من 3,099 ج.م)', en: '2,899 EGP (vs. 3,099 EGP combined)' } },
-          { label: { ar: 'التوفير الفوري', en: 'Savings' }, value: { ar: '200 ج.م (عرض تجريبي قابل للتحديث)', en: '200 EGP (configurable demo offer)' } },
-          { label: { ar: 'الدفع', en: 'Payment' }, value: { ar: 'الدفع عند الاستلام داخل مصر', en: 'Cash on Delivery across Egypt' } },
-        ],
-      },
-      {
-        id: 'duo-sync',
-        icon: 'smartphone',
-        title: { ar: 'التوافق والضمان', en: 'Ecosystem & Warranty' },
-        items: [
-          { label: { ar: 'التطبيق', en: 'Companion App' }, value: { ar: 'تطبيق iQibla واحد للجهازين', en: 'One unified iQibla app' } },
-          { label: { ar: 'الضمان', en: 'Warranty' }, value: { ar: 'ضمان على كل قطعة (لا يشمل الفقد)', en: 'Hardware warranty on each device (excludes loss)' } },
-        ],
-      },
-    ],
-    inTheBox: [
-      { ar: 'خاتم Zikr Ring Jood Lite باللون والمقاس المختارين', en: 'Zikr Ring Jood Lite in your chosen finish and size' },
-      { ar: 'ساعة Qwatch S6 Lite باللون المختار', en: 'Qwatch S6 Lite in your chosen finish' },
-      { ar: 'كابلات الشحن وأدلة الاستخدام للقطعتين', en: 'Charging cables and quick start guides for both devices' },
-    ],
-    compatibleAccessoryIds: ['iqibla-magnetic-cable'],
-    relatedProductIds: ['zikr-ring-jood-lite', 'qwatch-s6-lite'],
-    faqs: [
-      {
-        question: { ar: 'هل سعر الباقة نهائي؟', en: 'Is the bundle price final?' },
-        answer: {
-          ar: 'الأسعار الفردية (1,200 ج.م و1,899 ج.م) مستمدة من الموقع الرسمي. خصم الباقة (200 ج.م) مُعد كعرض تجريبي قابل للتحديث من لوحة المتجر عند الربط.',
-          en: 'Individual device prices (1,200 EGP & 1,899 EGP) match the current Egypt storefront. The 200 EGP bundle saving is configured as a demo offer ready to connect to live pricing.',
-        },
-      },
-    ],
-    bundleItems: [
-      { productId: 'zikr-ring-jood-lite', defaultVariantId: 'camel', label: { ar: 'خاتم جود لايت', en: 'Zikr Ring Jood Lite' } },
-      { productId: 'qwatch-s6-lite', defaultVariantId: 'obsidian', label: { ar: 'ساعة كيو وتش اس 6', en: 'Qwatch S6 Lite' } },
-    ],
-    bundleSavingsEgp: 200,
   },
   {
     id: 'iqibla-magnetic-cable',
@@ -782,7 +630,7 @@ export const PRODUCTS: Product[] = [
     ],
     inTheBox: [{ ar: 'علبة حفظ مبطنة', en: 'Lined presentation case' }],
     compatibleAccessoryIds: [],
-    relatedProductIds: ['zikr-ring-jood-lite', 'complete-faith-duo'],
+    relatedProductIds: ['zikr-ring-jood-lite'],
     faqs: [],
   },
   {

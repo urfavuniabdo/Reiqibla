@@ -31,7 +31,6 @@ export function Header() {
   const isDarkProductSlug =
     route.name === 'product' &&
     (route.slug === 'zikr-ring-jood-lite' ||
-      route.slug === 'complete-faith-duo' ||
       route.slug === 'qwatch-silicone-strap');
   const isDarkCategorySlug = route.name === 'category' && route.slug === 'tasbih-rings';
   const isPersistentDarkRoute =

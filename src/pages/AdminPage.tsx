@@ -941,7 +941,7 @@ export function AdminPage() {
                   ref={uploadInputRef}
                   type="file"
                   multiple
-                  accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/ogg,video/quicktime"
+                  accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg"
                   className="hidden"
                   onChange={async (e) => {
                     const files = Array.from(e.target.files ?? []);

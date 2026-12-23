@@ -91,8 +91,8 @@ export function HomePage() {
                       style={{ backgroundColor: cardBg, color: cardText }}
                       className={`group relative overflow-hidden flex flex-col ${
                         isFullSpan
-                          ? 'md:col-span-2 min-h-[420px] md:min-h-[480px] justify-end'
-                          : 'min-h-[520px] md:min-h-[580px] justify-start'
+                          ? 'md:col-span-2 min-h-[100svh] justify-end'
+                          : 'min-h-[100svh] justify-start'
                       } ${
                         !cardBg
                           ? isDark
@@ -184,10 +184,10 @@ export function HomePage() {
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone="dark"
-              className="min-h-[92vh] md:min-h-[96vh] flex items-center"
+              className="min-h-[100svh] flex items-center"
               overlayClassName="bg-gradient-to-b from-[#05090D]/62 via-[#05090D]/16 to-[#05090D]/86"
             >
-              <div className="max-w-[920px] mx-auto px-6 pt-28 pb-24 text-center flex flex-col items-center justify-center min-h-[92vh] md:min-h-[96vh]">
+              <div className="max-w-[920px] mx-auto px-6 pt-28 pb-24 text-center flex flex-col items-center justify-center min-h-[100svh]">
                 <p
                   dir="ltr"
                   style={{ color: accent }}
@@ -253,12 +253,14 @@ export function HomePage() {
               }`}
             >
               {/* Mobile: text sits over the image */}
-              <div className="relative lg:hidden min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden">
+              <div className="relative lg:hidden min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden bg-[#05090D]">
                 {mediaListFrom(section.image, section.media).length > 0 && (
                   <MediaCycle
                     sources={mediaListFrom(section.image, section.media)}
                     alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                     loading="lazy"
+                    fit="contain"
+                    objectPosition="object-bottom"
                   />
                 )}
                 <div
@@ -309,29 +311,29 @@ export function HomePage() {
               {/* Desktop: text beside the image */}
               <div className="hidden lg:grid w-full grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[600px]">
                 <Reveal
-                  className={`lg:col-span-5 px-6 sm:px-10 md:px-14 py-12 lg:py-16 flex flex-col justify-center items-start text-start ${
+                  className={`lg:col-span-5 px-6 sm:px-12 md:px-16 lg:px-14 xl:px-20 2xl:px-24 py-14 lg:py-20 flex flex-col justify-center items-start text-start ${
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
                   <p
                     dir="ltr"
                     style={{ color: accent }}
-                    className="text-xs md:text-[13px] font-semibold tracking-[0.2em] uppercase mb-3"
+                    className="text-xs md:text-[13px] xl:text-sm font-semibold tracking-[0.2em] uppercase mb-4"
                   >
                     {t(section.eyebrow, locale)}
                   </p>
-                  <h2 className="font-editorial text-[clamp(2.2rem,4vw,3.9rem)] leading-[1.08] text-balance">
+                  <h2 className="font-editorial text-[clamp(2.6rem,4.4vw,5rem)] leading-[1.05] text-balance">
                     {t(section.headline, locale)}
                   </h2>
                   <p
-                    className={`mt-4 max-w-md text-base md:text-[17px] leading-relaxed text-pretty ${
+                    className={`mt-5 max-w-xl text-[15px] md:text-base xl:text-lg leading-relaxed text-pretty ${
                       isDark ? 'text-white/75' : 'opacity-80'
                     }`}
                   >
                     {t(section.body, locale)}
                   </p>
                   {(section.primaryCta || section.secondaryCta) && (
-                    <div className="mt-8 flex flex-wrap items-center gap-5">
+                    <div className="mt-9 flex flex-wrap items-center gap-5">
                       {section.primaryCta && (
                         <button
                           type="button"
@@ -358,15 +360,17 @@ export function HomePage() {
                 </Reveal>
 
                 <div
-                  className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] lg:min-h-full overflow-hidden bg-[#E6E2DA] ${
-                    reverse ? 'lg:order-1' : ''
-                  }`}
+                  className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] lg:min-h-full overflow-hidden ${
+                    isDark ? 'bg-[#05090D]' : 'bg-[#FFFFFF]'
+                  } ${reverse ? 'lg:order-1' : ''}`}
                 >
                   {mediaListFrom(section.image, section.media).length > 0 && (
                     <MediaCycle
                       sources={mediaListFrom(section.image, section.media)}
                       alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                       loading="lazy"
+                      fit="contain"
+                      objectPosition="object-bottom"
                     />
                   )}
                 </div>
@@ -391,7 +395,7 @@ export function HomePage() {
                   : 'bg-gradient-to-b from-[#FFFFFF]/82 via-[#FFFFFF]/42 to-[#FFFFFF]/86'
               }
             >
-              <div className="max-w-[820px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[76vh] md:min-h-[84vh]">
+                              <div className="max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[76vh] md:min-h-[84vh]">
                 <p
                   dir="ltr"
                   style={{ color: accent }}
@@ -400,14 +404,14 @@ export function HomePage() {
                   {t(section.eyebrow, locale)}
                 </p>
                 <h2
-                  className={`font-editorial text-[clamp(2.4rem,5.2vw,4.5rem)] leading-[1.06] text-balance ${
+                  className={`font-editorial text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.05] text-balance ${
                     isDark ? 'text-white' : 'text-[var(--color-obsidian,#0C141C)]'
                   }`}
                 >
                   {t(section.headline, locale)}
                 </h2>
                 <p
-                  className={`mt-4 max-w-lg text-base md:text-lg leading-relaxed ${
+                  className={`mt-5 max-w-xl text-[15px] md:text-[17px] leading-relaxed ${
                     isDark ? 'text-white/76' : 'text-[#6E6A66]'
                   }`}
                 >
@@ -451,7 +455,7 @@ export function HomePage() {
                 backgroundColor: isCustom && section.bgColor ? section.bgColor : undefined,
                 color: isCustom && section.textColor ? section.textColor : undefined,
               }}
-              className={`py-20 md:py-28 border-t border-[#0C141C]/[0.06] ${
+              className={`min-h-[100svh] flex items-center py-20 md:py-28 border-t border-[#0C141C]/[0.06] ${
                 isCustom && section.bgColor
                   ? ''
                   : isDark
@@ -461,7 +465,7 @@ export function HomePage() {
                       : 'bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]'
               }`}
             >
-              <Reveal className="max-w-[820px] mx-auto px-6 text-center space-y-5">
+              <Reveal className="w-full max-w-[820px] mx-auto px-6 text-center space-y-5">
                 {section.eyebrow && (
                   <p
                     style={{ color: accent }}

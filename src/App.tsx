@@ -12,7 +12,6 @@ import { EcosystemPage } from './pages/EcosystemPage';
 import { BuyPage } from './pages/BuyPage';
 import { ShopPage } from './pages/ShopPage';
 import { ComparePage } from './pages/ComparePage';
-import { BundlesPage } from './pages/BundlesPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ConfirmationPage } from './pages/ConfirmationPage';
@@ -63,8 +62,6 @@ function AppShell() {
         return <ShopPage initialCategory={route.category} />;
       case 'compare':
         return <ComparePage />;
-      case 'bundles':
-        return <BundlesPage />;
       case 'cart':
         return <CartPage />;
       case 'checkout':

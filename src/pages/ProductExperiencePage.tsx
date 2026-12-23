@@ -236,75 +236,6 @@ const PRODUCT_STORIES: Record<string, ProductStoryConfig> = {
       en: 'Available in Obsidian, Grey, and Pink with Cash on Delivery across Egypt.',
     },
   },
-  'complete-faith-duo': {
-    heroTone: 'dark',
-    heroImage: CONCEPT_MEDIA.duoSculpture,
-    heroCaption: {
-      ar: 'منحوتتان داكنتان تستحضران تناغم خاتم الذكر وساعة القبلة في مساحة واحدة.',
-      en: 'Chiaroscuro pairing of sculpted dark ring and monolith glass watch.',
-    },
-    eyebrow: { ar: 'The Complete iQibla Duo', en: 'The Complete iQibla Duo' },
-    headline: { ar: 'قوتان. إيقاع واحد.', en: 'Two forms. One rhythm.' },
-    subtitle: {
-      ar: 'خاتم Zikr Ring Jood Lite وساعة Qwatch S6 Lite معاً في باقة واحدة مع توفير 200 ج.م (عرض تجريبي).',
-      en: 'Zikr Ring Jood Lite and Qwatch S6 Lite paired together with 200 EGP demo savings.',
-    },
-    highlightIcons: [Layers, Sparkles, Fingerprint, Smartphone],
-    chapters: [
-      {
-        id: 'chapter-duo-ring',
-        layout: 'split-dark',
-        kicker: { ar: 'على يدك', en: 'On Your Hand' },
-        title: { ar: 'خفة الخاتم للتسبيح الصامت.', en: 'Featherlight focus for every tasbih.' },
-        body: {
-          ar: 'يمنحك خاتم جود لايت عدّاد تسبيح ذكي بشاشة 0.6 بوصة OLED ومقاومة للماء والغبار وبطارية حتى يومين.',
-          en: 'Zikr Ring Jood Lite delivers standalone tactile tasbih counting, a 0.6" OLED display, water and dust resistance, and up to two days of battery.',
-        },
-        image: CONCEPT_MEDIA.ringTactileLight,
-        alt: {
-          ar: 'سطح معدني دقيق لزر التسبيح في خاتم جود لايت',
-          en: 'Precision concentric tactile surface study',
-        },
-      },
-      {
-        id: 'chapter-duo-watch',
-        layout: 'split-light',
-        reverse: true,
-        kicker: { ar: 'على معصمك', en: 'On Your Wrist' },
-        title: { ar: 'وضوح الساعة للصلاة والقبلة.', en: 'AMOLED clarity for prayer and Qibla.' },
-        body: {
-          ar: 'ترشدك ساعة كيو وتش اس 6 نحو القبلة مع تنبيهات الصلوات الخمس والأذكار ومراقبة نبض القلب والأكسجين حتى 4 أيام.',
-          en: 'Qwatch S6 Lite adds a built-in Qibla compass, five daily prayer reminders, heart rate and SpO2 tracking, and up to four days of endurance.',
-        },
-        image: CONCEPT_MEDIA.watchCompassBrass,
-        alt: {
-          ar: 'بوصلة قبلة نحاسية دقيقة على حجر داكن',
-          en: 'Precision satin gold compass ring over basalt stone',
-        },
-      },
-      {
-        id: 'chapter-duo-sync',
-        layout: 'ambient-light',
-        kicker: { ar: 'منظومة موحدة', en: 'One Ecosystem' },
-        title: { ar: 'اختر ألوانك ومقاسك معاً.', en: 'Curate your matching finishes.' },
-        body: {
-          ar: 'خصّص لون الخاتم ومقاسه (18 / 20 / 22 ملم) ولون الساعة في خطوة واحدة داخل تطبيق iQibla واحد.',
-          en: 'Select your preferred ring finish, ring size (18 / 20 / 22 mm), and watch finish together — unified inside the iQibla app.',
-        },
-        image: CONCEPT_MEDIA.ecosystemWaves,
-        alt: {
-          ar: 'تناغم هندسي لأجهزة iQibla',
-          en: 'Concentric brass rings representing the connected duo',
-        },
-      },
-    ],
-    showInTheBoxStill: true,
-    closingTitle: { ar: 'خصّص مجموعتك المتكاملة.', en: 'Configure your iQibla Duo.' },
-    closingBody: {
-      ar: 'السعر الفردي للقطعتين 3,099 ج.م — سعر الباقة التقديري 2,899 ج.م مع الدفع عند الاستلام.',
-      en: '3,099 EGP combined individually — 2,899 EGP demo bundle with Cash on Delivery.',
-    },
-  },
   'iqibla-magnetic-cable': {
     heroTone: 'light',
     heroImage: CONCEPT_MEDIA.accessoryStudioStill,
@@ -473,7 +404,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
     if (story.chapters.length > 0) {
       items.push({ id: story.chapters[0].id, label: ui.productExp.design });
     }
-    if (product.variants.length > 1 && product.slug !== 'complete-faith-duo') {
+    if (product.variants.length > 1) {
       items.push({ id: 'finishes', label: ui.productExp.finish });
     }
     if (story.showInTheBoxStill) {
@@ -875,7 +806,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
       })}
 
       {/* ACT 4 — Interactive Finish & Color Explorer (Architectural Swatch Monolith — Zero Image Duplication!) */}
-      {product.variants.length > 1 && product.slug !== 'complete-faith-duo' && (
+      {product.variants.length > 1 && (
         <section
           id="finishes"
           className="scroll-mt-subnav bg-[#F2F2F2] text-[#0C141C] py-28 md:py-36 border-t border-[#0C141C]/[0.07]"

@@ -20,15 +20,11 @@ export interface ProductFilterOptions {
 export function makeCartKey(
   productId: string,
   variantId: string,
-  ringSize?: number,
-  bundleConfig?: { ringVariantId: string; watchVariantId: string }
+  ringSize?: number
 ): string {
   const parts = [productId, variantId];
   if (ringSize !== undefined) {
     parts.push(`s${ringSize}`);
-  }
-  if (bundleConfig) {
-    parts.push(`b-${bundleConfig.ringVariantId}-${bundleConfig.watchVariantId}`);
   }
   return parts.join('::');
 }
@@ -81,15 +77,6 @@ export function calculateOrderTotals(
   const shippingEgp = calculateShippingCost(subtotalEgp, governorate, freeThresholdEgp);
   const totalEgp = subtotalEgp + shippingEgp;
   return { subtotalEgp, shippingEgp, totalEgp };
-}
-
-export function calculateBundleSavings(
-  standalonePrices: number[],
-  bundlePriceEgp: number
-): { combinedStandalone: number; savingsEgp: number } {
-  const combinedStandalone = standalonePrices.reduce((acc, p) => acc + p, 0);
-  const savingsEgp = Math.max(0, combinedStandalone - bundlePriceEgp);
-  return { combinedStandalone, savingsEgp };
 }
 
 /**

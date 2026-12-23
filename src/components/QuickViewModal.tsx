@@ -140,10 +140,6 @@ export function QuickViewModal() {
                   productId: product.id,
                   variantId: variant.id,
                   ringSize: variant.ringSizes ? ringSize : undefined,
-                  bundleConfig:
-                    product.category === 'bundle'
-                      ? { ringVariantId: 'camel', watchVariantId: 'obsidian' }
-                      : undefined,
                 });
               }}
               className={`w-full h-11 rounded-full text-sm font-medium transition-colors ${

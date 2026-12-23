@@ -19,8 +19,8 @@ import type {
   CmsState,
   CmsTheme,
 } from '../types/cms';
-import { createDefaultCmsState, DEFAULT_CMS_THEME } from '../data/cmsDefaults';
-import { isVideoFile } from '../utils/media';
+import { createDefaultCmsState, DEFAULT_CMS_SECTIONS, DEFAULT_CMS_THEME } from '../data/cmsDefaults';
+import { isVideoFile, resolveSupportedVideoMime } from '../utils/media';
 import {
   fetchCmsFromApi,
   isRemoteApiConfigured,
@@ -171,6 +171,70 @@ function migrateHomeHeroCta(state: CmsState): CmsState {
   };
 }
 
+// The duo bundle was removed from the store. Drop its saved section, product and media,
+// and put the design philosophy section in the bundle card slot.
+const REMOVED_DUO_ID = 'complete-faith-duo';
+const REMOVED_DUO_SECTION_ID = 'home-promo-duo';
+const PHILOSOPHY_SECTION_ID = 'home-promo-philosophy';
+
+function isRemovedDuoRoute(target?: string): boolean {
+  if (!target) return false;
+  return target.includes(REMOVED_DUO_ID) || target.includes('/bundles');
+}
+
+function migrateRemoveDuoBundle(state: CmsState): CmsState {
+  const defaultPhilosophy = DEFAULT_CMS_SECTIONS.find((s) => s.id === PHILOSOPHY_SECTION_ID)!;
+  const hasPhilosophy = state.sections.some((s) => s.id === PHILOSOPHY_SECTION_ID);
+
+  const sections = state.sections
+    .filter((section) => {
+      if (section.id === REMOVED_DUO_SECTION_ID) return false;
+      if (isRemovedDuoRoute(section.primaryCta?.targetRoute)) return false;
+      if (isRemovedDuoRoute(section.secondaryCta?.targetRoute)) return false;
+      return true;
+    })
+    .map((section) => {
+      if (section.id === PHILOSOPHY_SECTION_ID) {
+        return {
+          ...section,
+          sortOrder: 3,
+          span: 'half' as const,
+          eyebrow: { ...defaultPhilosophy.eyebrow },
+          headline: { ...defaultPhilosophy.headline },
+          body: { ...defaultPhilosophy.body },
+          primaryCta: defaultPhilosophy.primaryCta ? { ...defaultPhilosophy.primaryCta } : undefined,
+          secondaryCta: undefined,
+        };
+      }
+      return section;
+    });
+
+  if (!hasPhilosophy) {
+    sections.push({ ...defaultPhilosophy });
+  }
+
+  return {
+    ...state,
+    products: state.products.filter(
+      (product) =>
+        product.id !== REMOVED_DUO_ID &&
+        product.slug !== REMOVED_DUO_ID &&
+        (product.category as string) !== 'bundle'
+    ),
+    media: state.media.filter((item) => item.id !== 'duo-sculpture' && !item.url.includes('concept_duo_sculpture')),
+    sections,
+  };
+}
+
+// Saved states created before the ecosystem page became editable have no ecosystem sections;
+// add the defaults once so the page keeps its content and can be edited in Admin.
+function migrateEnsureEcosystemSections(state: CmsState): CmsState {
+  if (state.sections.some((s) => s.pageKey === 'ecosystem')) return state;
+  const defaults = DEFAULT_CMS_SECTIONS.filter((s) => s.pageKey === 'ecosystem');
+  if (defaults.length === 0) return state;
+  return { ...state, sections: [...state.sections, ...defaults.map((s) => ({ ...s }))] };
+}
+
 function readFileAsDataUrl(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -218,7 +282,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     if (typeof window === 'undefined') return createDefaultCmsState();
     const stored = readStoredCmsState();
     if (!stored) return createDefaultCmsState();
-    return migrateHomeHeroCta(migrateLegacyPalette(stored));
+    return migrateEnsureEcosystemSections(migrateRemoveDuoBundle(migrateHomeHeroCta(migrateLegacyPalette(stored))));
   });
 
   const [session, setSession] = useState<CmsSession | null>(() => {
@@ -244,7 +308,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     readStoredCmsStateAsync()
       .then((stored) => {
         if (!active || !stored) return;
-        setCms(migrateHomeHeroCta(migrateLegacyPalette(stored)));
+        setCms(migrateEnsureEcosystemSections(migrateRemoveDuoBundle(migrateHomeHeroCta(migrateLegacyPalette(stored)))));
       })
       .catch(() => {
         // Ignore fallback read errors
@@ -262,7 +326,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     fetchCmsFromApi()
       .then((remote) => {
         if (!active) return;
-        const migrated = migrateHomeHeroCta(remote);
+        const migrated = migrateEnsureEcosystemSections(migrateRemoveDuoBundle(migrateHomeHeroCta(remote)));
         setCms(migrated);
         void writeStoredCmsState(migrated).catch(() => {
           // Cache write is best-effort here; the remote API remains the source of truth.
@@ -493,12 +557,12 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       category: CmsMediaItem['category']
     ): Promise<CmsMediaItem> => {
       const allowedImages = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
-      const allowedVideos = ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime', 'video/x-m4v'];
       const isVideo = isVideoFile(file);
+      const videoMime = isVideo ? resolveSupportedVideoMime(file) : null;
       if (isVideo) {
-        if (file.type && !allowedVideos.includes(file.type)) {
+        if (!videoMime) {
           throw new Error(
-            'صيغة الفيديو غير مدعومة. استخدم MP4 أو WEBM أو OGG. / Unsupported video format. Use MP4, WEBM, or OGG.'
+            'صيغة الفيديو غير مدعومة. حوّل الفيديو لـ MP4 (H.264) أو WEBM أو OGG ثم ارفعه تاني. / Unsupported video format. Convert the video to MP4 (H.264), WEBM, or OGG and upload again.'
           );
         }
         const maxVideoMb = authMode === 'api' ? 100 : 25;
@@ -529,8 +593,15 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         setCms((prev) => ({ ...prev, media: [item, ...prev.media] }));
         return item;
       }
-      // Images are compressed to WebP; videos are stored as they are (base64 data URL).
-      const dataUrl = isVideo ? await readFileAsDataUrl(file) : await readOptimizedImageAsDataUrl(file);
+      // Images are compressed to WebP. Videos are stored as they are, with a correct video/* type
+      // so the browser treats them as video even when the file had no type.
+      let dataUrl: string;
+      if (isVideo) {
+        const typedFile = file.type === videoMime ? file : new Blob([file], { type: videoMime ?? 'video/mp4' });
+        dataUrl = await readFileAsDataUrl(typedFile);
+      } else {
+        dataUrl = await readOptimizedImageAsDataUrl(file);
+      }
       const item: CmsMediaItem = {
         id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         title: title.trim() || file.name,

@@ -146,8 +146,6 @@ export function ProductEditor({
         relatedProductIds: initial?.relatedProductIds ?? [],
         faqs: faqs.filter((f) => f.question.ar.trim() || f.question.en.trim()),
         comparisonData: initial?.comparisonData,
-        bundleItems: initial?.bundleItems,
-        bundleSavingsEgp: initial?.bundleSavingsEgp,
       };
       await onSave(next);
     } catch (err) {
@@ -226,7 +224,6 @@ export function ProductEditor({
                   <option value="qwatch">{isRtl ? 'الساعات (Watches)' : 'Watches'}</option>
                   <option value="zikr-ring">{isRtl ? 'خواتم التسبيح (Tasbih Rings)' : 'Tasbih Rings'}</option>
                   <option value="accessory">{isRtl ? 'مستلزمات أخرى (Other Accessories)' : 'Other Accessories'}</option>
-                  <option value="bundle">{isRtl ? 'باقات (Bundles)' : 'Bundles'}</option>
                 </select>
               </div>
               <div className="flex items-end gap-6 pb-2">

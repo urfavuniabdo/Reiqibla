@@ -5,7 +5,6 @@ import {
   updateCartItemQuantity,
   calculateCartCount,
   calculateOrderTotals,
-  calculateBundleSavings,
   isValidEgyptianPhone,
   normalizeEgyptianPhone,
   validateCheckoutForm,
@@ -63,24 +62,18 @@ test('order totals apply governorate shipping rate and free threshold', () => {
   assert.equal(totalsBelow.shippingEgp, 60);
   assert.equal(totalsBelow.totalEgp, 1260);
 
-  const duoAbove = [
+  const watchAbove = [
     {
-      key: 'duo-1',
-      productId: 'complete-faith-duo',
-      variantId: 'camel-obsidian',
+      key: 'watch-1',
+      productId: 'qwatch-s6-lite',
+      variantId: 'obsidian',
       quantity: 1,
       unitPriceEgp: 3099,
     },
   ];
-  const totalsAbove = calculateOrderTotals(duoAbove, cairo, 3000);
+  const totalsAbove = calculateOrderTotals(watchAbove, cairo, 3000);
   assert.equal(totalsAbove.shippingEgp, 0);
   assert.equal(totalsAbove.totalEgp, 3099);
-});
-
-test('bundle savings match individual prices minus bundle price', () => {
-  const result = calculateBundleSavings([1200, 1899], 2899);
-  assert.equal(result.combinedStandalone, 3099);
-  assert.equal(result.savingsEgp, 200);
 });
 
 test('Egyptian phone validation accepts valid prefixes and rejects invalid numbers', () => {

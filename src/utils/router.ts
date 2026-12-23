@@ -20,8 +20,6 @@ export function routeToHash(route: RoutePath): string {
       return `#/product/${encodeURIComponent(route.slug)}`;
     case 'compare':
       return '#/compare';
-    case 'bundles':
-      return '#/bundles';
     case 'cart':
       return '#/cart';
     case 'checkout':
@@ -90,7 +88,7 @@ export function parseHashToRoute(hash: string): RoutePath {
     if (second === 'accessory' || second === 'other-accessories') {
       return { name: 'category', slug: 'other-accessories' };
     }
-    const validCategories: ProductCategory[] = ['zikr-ring', 'qwatch', 'bundle', 'accessory'];
+    const validCategories: ProductCategory[] = ['zikr-ring', 'qwatch', 'accessory'];
     if (second && validCategories.includes(second as ProductCategory)) {
       return { name: 'shop', category: second as ProductCategory };
     }
@@ -103,7 +101,6 @@ export function parseHashToRoute(hash: string): RoutePath {
     return { name: 'product', slug: decodeURIComponent(second) };
   }
   if (first === 'compare') return { name: 'compare' };
-  if (first === 'bundles') return { name: 'bundles' };
   if (first === 'cart') return { name: 'cart' };
   if (first === 'checkout') return { name: 'checkout' };
   if (first === 'confirmation' && second) {

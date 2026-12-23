@@ -53,6 +53,8 @@ export interface CmsSection {
   eyebrow: LocalizedText;
   headline: LocalizedText;
   body: LocalizedText;
+  /** Short tab label (used by the ecosystem page feature tabs). */
+  navLabel?: LocalizedText;
   image?: string;
   /** Section media list (images/videos). They show one after another. `image` keeps the first item. */
   media?: string[];

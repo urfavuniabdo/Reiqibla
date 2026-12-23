@@ -99,7 +99,6 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                 objectPosition={category.heroObjectPosition ?? 'object-center'}
                 className="aspect-[16/9] md:aspect-[16/7.2] md:max-h-[54vh]"
                 overlayClassName="bg-gradient-to-b from-transparent via-transparent to-[#05090D]/16"
-                showControl={false}
               />
             </div>
           </div>

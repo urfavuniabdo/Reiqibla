@@ -16,7 +16,7 @@ interface MediaPickerFieldProps {
 }
 
 export const MEDIA_ACCEPT_IMAGES = 'image/png,image/jpeg,image/webp,image/gif';
-export const MEDIA_ACCEPT_VIDEOS = 'video/mp4,video/webm,video/ogg,video/quicktime';
+export const MEDIA_ACCEPT_VIDEOS = 'video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg';
 
 export function MediaPickerField({
   label,

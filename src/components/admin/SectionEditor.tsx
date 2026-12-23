@@ -54,6 +54,8 @@ export function SectionEditor({
   const [headlineEn, setHeadlineEn] = useState(initial?.headline.en ?? '');
   const [bodyAr, setBodyAr] = useState(initial?.body.ar ?? '');
   const [bodyEn, setBodyEn] = useState(initial?.body.en ?? '');
+  const [navLabelAr, setNavLabelAr] = useState(initial?.navLabel?.ar ?? '');
+  const [navLabelEn, setNavLabelEn] = useState(initial?.navLabel?.en ?? '');
   const [media, setMedia] = useState<string[]>(() =>
     mediaListFrom(initial?.image ?? '/src/assets/images/concept_sanctuary_light_1797930260418.jpg', initial?.media)
   );
@@ -95,6 +97,10 @@ export function SectionEditor({
         eyebrow: { ar: eyebrowAr.trim(), en: eyebrowEn.trim() },
         headline: { ar: headlineAr.trim(), en: headlineEn.trim() },
         body: { ar: bodyAr.trim(), en: bodyEn.trim() },
+        navLabel:
+          navLabelAr.trim() || navLabelEn.trim()
+            ? { ar: navLabelAr.trim(), en: navLabelEn.trim() }
+            : undefined,
         image: cleanMedia[0],
         media: cleanMedia.length > 0 ? cleanMedia : undefined,
         imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
@@ -288,6 +294,18 @@ export function SectionEditor({
             <div>
               <label className="block text-xs font-medium mb-1">{isRtl ? 'النص / الوصف (إنجليزي)' : 'Body Copy (EN)'}</label>
               <textarea dir="ltr" value={bodyEn} onChange={(e) => setBodyEn(e.target.value)} className={areaCls} />
+            </div>
+            <div>
+              <label className="block text-xs font-medium mb-1">
+                {isRtl ? 'اسم التبويب (عربي) — لصفحة المنظومة' : 'Tab Label (AR) — ecosystem page'}
+              </label>
+              <input value={navLabelAr} onChange={(e) => setNavLabelAr(e.target.value)} className={inputCls} />
+            </div>
+            <div>
+              <label className="block text-xs font-medium mb-1">
+                {isRtl ? 'اسم التبويب (إنجليزي) — لصفحة المنظومة' : 'Tab Label (EN) — ecosystem page'}
+              </label>
+              <input dir="ltr" value={navLabelEn} onChange={(e) => setNavLabelEn(e.target.value)} className={inputCls} />
             </div>
           </div>
 

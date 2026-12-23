@@ -193,7 +193,7 @@ export const POLICY_SECTIONS: Record<
       {
         heading: { ar: 'المنتجات والأسعار', en: 'Products & Pricing' },
         body: {
-          ar: 'أسعار الأجهزة الأساسية (خاتم جود لايت وكيو وتش اس 6) بالجنيه المصري. أي باقات ترويجية أو إكسسوارات أو رسوم شحن مميزة بعلامة «تجريبي» هي قيم قابلة للتحديث عند الربط الرسمي.',
+          ar: 'أسعار الأجهزة الأساسية (خاتم جود لايت وكيو وتش اس 6) بالجنيه المصري. أي إكسسوارات أو رسوم شحن مميزة بعلامة «تجريبي» هي قيم قابلة للتحديث عند الربط الرسمي.',
           en: 'Core device prices (Zikr Ring Jood Lite and Qwatch S6 Lite) are displayed in Egyptian Pounds (EGP). Items or shipping rates marked as demo are configurable placeholders pending live backend integration.',
         },
       },

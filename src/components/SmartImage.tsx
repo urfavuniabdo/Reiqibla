@@ -8,6 +8,8 @@ interface SmartImageProps {
   tintClass?: string;
   cutoutPadding?: string;
   variant?: 'editorial' | 'png-cutout';
+  /** cover fills the frame and may crop; contain shows the whole image. */
+  fit?: 'cover' | 'contain';
   tone?: 'light' | 'dark';
   loading?: 'lazy' | 'eager';
 }
@@ -24,12 +26,14 @@ export function SmartImage({
   tintClass = '',
   cutoutPadding = 'p-6 md:p-8',
   variant = 'editorial',
+  fit = 'cover',
   tone = 'light',
   loading = 'lazy',
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
 
   const isCutout = variant === 'png-cutout';
+  const useContain = isCutout || fit === 'contain';
   const bgClass = tone === 'dark' ? 'bg-[#0C141C]' : 'bg-[#F2F2F2]';
 
   if (failed) {
@@ -58,8 +62,8 @@ export function SmartImage({
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className={
-          isCutout
-            ? `w-full h-full object-contain ${cutoutPadding} ${tintClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
+          useContain
+            ? `w-full h-full object-contain ${isCutout ? cutoutPadding : ''} ${tintClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
             : `w-full h-full object-cover ${tintClass} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
         }
       />

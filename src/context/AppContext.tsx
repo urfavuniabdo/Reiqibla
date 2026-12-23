@@ -36,10 +36,6 @@ interface AddToCartInput {
   variantId: string;
   quantity?: number;
   ringSize?: number;
-  bundleConfig?: {
-    ringVariantId: string;
-    watchVariantId: string;
-  };
   openDrawer?: boolean;
 }
 
@@ -218,7 +214,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       variantId,
       quantity = 1,
       ringSize,
-      bundleConfig,
       openDrawer = true,
     }: AddToCartInput) => {
       const product = getProductById(productId);
@@ -226,7 +221,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const variant = getVariantById(product, variantId);
       if (variant.availability === 'coming-soon') return;
 
-      const key = makeCartKey(productId, variant.id, ringSize, bundleConfig);
+      const key = makeCartKey(productId, variant.id, ringSize);
       setCart((prev) =>
         addOrIncrementCartItem(prev, {
           key,
@@ -234,7 +229,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
           variantId: variant.id,
           quantity,
           ringSize,
-          bundleConfig,
           unitPriceEgp: variant.priceEgp,
         })
       );
@@ -269,19 +263,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const itemsSnapshot = cart.map((item) => {
         const product = getProductById(item.productId)!;
         const variant = getVariantById(product, item.variantId);
-        let variantLabel = variant.colorName;
-        if (item.bundleConfig) {
-          const ringProduct = getProductById('zikr-ring-jood-lite');
-          const watchProduct = getProductById('qwatch-s6-lite');
-          const ringVar = ringProduct ? getVariantById(ringProduct, item.bundleConfig.ringVariantId) : null;
-          const watchVar = watchProduct ? getVariantById(watchProduct, item.bundleConfig.watchVariantId) : null;
-          if (ringVar && watchVar) {
-            variantLabel = {
-              ar: `خاتم ${ringVar.colorName.ar} + ساعة ${watchVar.colorName.ar}`,
-              en: `${ringVar.colorName.en} Ring + ${watchVar.colorName.en} Watch`,
-            };
-          }
-        }
+        const variantLabel = variant.colorName;
         return {
           key: item.key,
           productId: product.id,

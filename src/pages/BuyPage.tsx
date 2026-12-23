@@ -12,37 +12,22 @@ interface BuyPageProps {
 
 export function BuyPage({ slug }: BuyPageProps) {
   const { locale, isRtl, ui, navigate, addToCart } = useApp();
-  const { getProductById, getProductBySlug } = useCms();
+  const { getProductBySlug } = useCms();
   const product = getProductBySlug(slug);
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
 
-  const isBundle = product?.category === 'bundle';
-  const ringProduct = getProductById('zikr-ring-jood-lite');
-  const watchProduct = getProductById('qwatch-s6-lite');
-
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<number>(20);
-  const [bundleRingVariantId, setBundleRingVariantId] = useState('camel');
-  const [bundleWatchVariantId, setBundleWatchVariantId] = useState('obsidian');
 
   useEffect(() => {
     setSelectedVariantIdx(0);
     setSelectedSize(20);
-    setBundleRingVariantId('camel');
-    setBundleWatchVariantId('obsidian');
   }, [slug]);
 
   const activeVariant = useMemo(() => {
     if (!product) return undefined;
-    if (isBundle) {
-      const targetId =
-        bundleRingVariantId === 'obsidian' && bundleWatchVariantId === 'obsidian'
-          ? 'obsidian-obsidian'
-          : 'camel-obsidian';
-      return product.variants.find((v) => v.id === targetId) ?? product.variants[0];
-    }
     return product.variants[selectedVariantIdx] ?? product.variants[0];
-  }, [product, isBundle, bundleRingVariantId, bundleWatchVariantId, selectedVariantIdx]);
+  }, [product, selectedVariantIdx]);
 
   if (!product || !activeVariant) {
     return (
@@ -69,9 +54,6 @@ export function BuyPage({ slug }: BuyPageProps) {
       productId: product.id,
       variantId: activeVariant.id,
       ringSize: hasSizes ? selectedSize : undefined,
-      bundleConfig: isBundle
-        ? { ringVariantId: bundleRingVariantId, watchVariantId: bundleWatchVariantId }
-        : undefined,
       openDrawer: !openCheckout,
     });
     if (openCheckout) {
@@ -111,6 +93,7 @@ export function BuyPage({ slug }: BuyPageProps) {
               src={activeVariant.image}
               alt={`${t(product.name, locale)} — ${t(activeVariant.colorName, locale)}`}
               tintClass={activeVariant.tintClass}
+              fit="contain"
               tone="dark"
               loading="eager"
               className="w-full h-full"
@@ -148,115 +131,41 @@ export function BuyPage({ slug }: BuyPageProps) {
             )}
           </div>
 
-          {/* Step 1: Finish Selection (Regular Product vs. Duo Bundle) */}
-          {!isBundle ? (
-            <div className="pt-8 border-t border-[#0C141C]/[0.08]">
-              <h2 className="text-sm font-semibold text-[#0C141C] mb-4">{ui.buyPage.stepFinish}</h2>
-              <div className="grid grid-cols-2 gap-3">
-                {product.variants.map((variant, idx) => {
-                  const selected = idx === selectedVariantIdx;
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      onClick={() => setSelectedVariantIdx(idx)}
-                      aria-pressed={selected}
-                      className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all ${
-                        selected
-                          ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
-                          : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
-                      }`}
-                    >
-                      <span
-                        className="w-6 h-6 rounded-full shrink-0 ring-1 ring-[#0C141C]/15"
-                        style={{ backgroundColor: variant.colorHex }}
-                      />
-                      <span className="text-sm font-medium text-[#0C141C] truncate">
-                        {t(variant.colorName, locale)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Step 1: Finish Selection */}
+          <div className="pt-8 border-t border-[#0C141C]/[0.08]">
+            <h2 className="text-sm font-semibold text-[#0C141C] mb-4">{ui.buyPage.stepFinish}</h2>
+            <div className="grid grid-cols-2 gap-3">
+              {product.variants.map((variant, idx) => {
+                const selected = idx === selectedVariantIdx;
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    onClick={() => setSelectedVariantIdx(idx)}
+                    aria-pressed={selected}
+                    className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all ${
+                      selected
+                        ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
+                        : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
+                    }`}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-full shrink-0 ring-1 ring-[#0C141C]/15"
+                      style={{ backgroundColor: variant.colorHex }}
+                    />
+                    <span className="text-sm font-medium text-[#0C141C] truncate">
+                      {t(variant.colorName, locale)}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          ) : (
-            <div className="space-y-8 pt-8 border-t border-[#0C141C]/[0.08]">
-              {ringProduct && (
-                <div>
-                  <h2 className="text-sm font-semibold text-[#0C141C] mb-4">
-                    {ui.buyPage.stepBundleRing}
-                  </h2>
-                  <div className="grid grid-cols-2 gap-3">
-                    {ringProduct.variants.map((v) => {
-                      const selected = bundleRingVariantId === v.id;
-                      return (
-                        <button
-                          key={v.id}
-                          type="button"
-                          onClick={() => setBundleRingVariantId(v.id)}
-                          aria-pressed={selected}
-                          className={`p-3.5 rounded-xl border text-start flex items-center gap-3 transition-all ${
-                            selected
-                              ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
-                              : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
-                          }`}
-                        >
-                          <span
-                            className="w-6 h-6 rounded-full shrink-0 ring-1 ring-[#0C141C]/15"
-                            style={{ backgroundColor: v.colorHex }}
-                          />
-                          <span className="text-sm font-medium text-[#0C141C] truncate">
-                            {t(v.colorName, locale)}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {watchProduct && (
-                <div>
-                  <h2 className="text-sm font-semibold text-[#0C141C] mb-4">
-                    {ui.buyPage.stepBundleWatch}
-                  </h2>
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {watchProduct.variants.map((v) => {
-                      const selected = bundleWatchVariantId === v.id;
-                      return (
-                        <button
-                          key={v.id}
-                          type="button"
-                          onClick={() => setBundleWatchVariantId(v.id)}
-                          aria-pressed={selected}
-                          className={`p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all ${
-                            selected
-                              ? 'bg-white border-[#E0AC3E] shadow-[0_6px_18px_rgba(224,172,62,0.12)]'
-                              : 'bg-white/60 border-[#0C141C]/[0.1] hover:border-[#0C141C]/30'
-                          }`}
-                        >
-                          <span
-                            className="w-5 h-5 rounded-full ring-1 ring-[#0C141C]/15"
-                            style={{ backgroundColor: v.colorHex }}
-                          />
-                          <span className="text-xs font-medium text-[#0C141C]">
-                            {t(v.colorName, locale)}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+          </div>
 
           {/* Step 2 / 3: Ring Size Selection */}
           {hasSizes && (
             <div className="pt-8 border-t border-[#0C141C]/[0.08]">
-              <h2 className="text-sm font-semibold text-[#0C141C] mb-4">
-                {isBundle ? ui.buyPage.stepBundleSize : ui.buyPage.stepSize}
-              </h2>
+              <h2 className="text-sm font-semibold text-[#0C141C] mb-4">{ui.buyPage.stepSize}</h2>
               <div className="grid grid-cols-3 gap-3">
                 {ringSizes.map((size) => {
                   const selected = selectedSize === size;

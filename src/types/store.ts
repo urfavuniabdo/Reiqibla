@@ -1,6 +1,6 @@
 export type Locale = 'ar' | 'en';
 
-export type ProductCategory = 'zikr-ring' | 'qwatch' | 'bundle' | 'accessory';
+export type ProductCategory = 'zikr-ring' | 'qwatch' | 'accessory';
 
 export type CategorySlug = 'watches' | 'tasbih-rings' | 'other-accessories';
 
@@ -102,12 +102,6 @@ export interface Product {
     companionApp: LocalizedText;
     idealFor: LocalizedText;
   };
-  bundleItems?: Array<{
-    productId: string;
-    defaultVariantId: string;
-    label: LocalizedText;
-  }>;
-  bundleSavingsEgp?: number;
   isDemoPricing?: boolean;
 }
 
@@ -117,10 +111,6 @@ export interface CartItem {
   variantId: string;
   quantity: number;
   ringSize?: number;
-  bundleConfig?: {
-    ringVariantId: string;
-    watchVariantId: string;
-  };
   unitPriceEgp: number;
 }
 
@@ -222,7 +212,6 @@ export type RoutePath =
   | { name: 'buy'; slug: string }
   | { name: 'product'; slug: string }
   | { name: 'compare' }
-  | { name: 'bundles' }
   | { name: 'cart' }
   | { name: 'checkout' }
   | { name: 'confirmation'; orderNumber: string }
