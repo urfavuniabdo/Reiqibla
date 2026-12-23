@@ -40,6 +40,19 @@ export interface ProductFeatureStory {
   tone?: 'light' | 'dark';
 }
 
+export interface ProductExperienceChapter {
+  id: string;
+  layout: 'split-dark' | 'split-light' | 'full-dark' | 'centered-dark' | 'ambient-dark' | 'ambient-light';
+  kicker: LocalizedText;
+  title: LocalizedText;
+  body: LocalizedText;
+  image: string;
+  alt: LocalizedText;
+  metric?: LocalizedText;
+  reverse?: boolean;
+  filmCaption?: LocalizedText;
+}
+
 export interface ProductFaqItem {
   question: LocalizedText;
   answer: LocalizedText;
@@ -85,6 +98,9 @@ export interface Product {
     value: LocalizedText;
   }>;
   featureStories: ProductFeatureStory[];
+  experienceChapters?: ProductExperienceChapter[];
+  experienceClosingTitle?: LocalizedText;
+  experienceClosingBody?: LocalizedText;
   specs: ProductSpecItem[];
   specGroups?: SpecCategoryGroup[];
   inTheBox: LocalizedText[];

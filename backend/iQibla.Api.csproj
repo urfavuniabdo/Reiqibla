@@ -8,15 +8,26 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Seed/cms-initial.json" LogicalName="iQibla.Api.Seed.cms-initial.json" />
+    <EmbeddedResource Include="Seed/copy-defaults.json" LogicalName="iQibla.Api.Seed.copy-defaults.json" />
+    <EmbeddedResource Include="Migrations/001_InitialCreate.sql" LogicalName="iQibla.Api.Migrations.LegacyBaseline.sql" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
     <PackageReference Include="Scalar.AspNetCore" Version="2.0.0" />
   </ItemGroup>
+
+  <Target Name="PublishStorefront" AfterTargets="Publish" Condition="'$(PublishStorefront)' != 'false'">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/../dist/index.html')" Text="Build the storefront with npm run build before publishing." />
+    <ItemGroup>
+      <StorefrontFiles Include="$(MSBuildProjectDirectory)/../dist/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(StorefrontFiles)" DestinationFiles="@(StorefrontFiles->'$(PublishDir)wwwroot/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

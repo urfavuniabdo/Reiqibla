@@ -1,0 +1,1454 @@
+{
+  "brand.tagline": {
+    "ar": "تكنولوجيا للإيمان",
+    "en": "Technology for Faith"
+  },
+  "brand.subTagline": {
+    "ar": "99 ماسة تضيء الإيمان",
+    "en": "99 Diamonds Shine Faith"
+  },
+  "brand.egypt": {
+    "ar": "مصر",
+    "en": "Egypt"
+  },
+  "nav.home": {
+    "ar": "الرئيسية",
+    "en": "Home"
+  },
+  "nav.shop": {
+    "ar": "المنتجات",
+    "en": "Shop"
+  },
+  "nav.rings": {
+    "ar": "خواتم التسبيح",
+    "en": "Tasbih Rings"
+  },
+  "nav.watches": {
+    "ar": "الساعات",
+    "en": "Watches"
+  },
+  "nav.accessories": {
+    "ar": "مستلزمات أخرى",
+    "en": "Other Accessories"
+  },
+  "nav.ecosystem": {
+    "ar": "المنظومة",
+    "en": "Ecosystem"
+  },
+  "nav.compare": {
+    "ar": "قارن",
+    "en": "Compare"
+  },
+  "nav.support": {
+    "ar": "الدعم",
+    "en": "Support"
+  },
+  "nav.about": {
+    "ar": "عن iQibla",
+    "en": "About"
+  },
+  "nav.track": {
+    "ar": "تتبع طلبك",
+    "en": "Track Order"
+  },
+  "nav.search": {
+    "ar": "بحث",
+    "en": "Search"
+  },
+  "nav.bag": {
+    "ar": "السلة",
+    "en": "Bag"
+  },
+  "nav.languageSwitch": {
+    "ar": "EN",
+    "en": "العربية"
+  },
+  "nav.languageLabel": {
+    "ar": "Switch to English",
+    "en": "Switch to Arabic"
+  },
+  "nav.menu": {
+    "ar": "القائمة",
+    "en": "Menu"
+  },
+  "nav.close": {
+    "ar": "إغلاق",
+    "en": "Close"
+  },
+  "nav.megaViewAll": {
+    "ar": "تصفح جميع الفئات",
+    "en": "Explore all categories"
+  },
+  "nav.megaDevices": {
+    "ar": "الفئات الرئيسية",
+    "en": "Main Categories"
+  },
+  "nav.megaDiscover": {
+    "ar": "استكشف iQibla",
+    "en": "Discover iQibla"
+  },
+  "nav.megaAccessories": {
+    "ar": "مستلزمات أخرى",
+    "en": "Other Accessories"
+  },
+  "nav.megaSupportLinks": {
+    "ar": "الخدمات والمساعدة",
+    "en": "Customer Care"
+  },
+  "categoriesUi.shopEyebrow": {
+    "ar": "المنتجات · iQibla Egypt",
+    "en": "Shop · iQibla Egypt"
+  },
+  "categoriesUi.shopTitle": {
+    "ar": "ثلاث فئات. هدوء واحد.",
+    "en": "Three categories. One calm vision."
+  },
+  "categoriesUi.shopSubtitle": {
+    "ar": "استكشف مجموعة iQibla المصنّفة بوضوح: الساعات، خواتم التسبيح، ومستلزمات أخرى.",
+    "en": "Explore the curated iQibla lineup across Watches, Tasbih Rings, and Other Accessories."
+  },
+  "categoriesUi.exploreCategory": {
+    "ar": "استكشف الفئة",
+    "en": "Explore category"
+  },
+  "categoriesUi.exploreProduct": {
+    "ar": "اكتشف المنتج",
+    "en": "Explore product"
+  },
+  "categoriesUi.itemSingular": {
+    "ar": "منتج واحد",
+    "en": "1 product"
+  },
+  "categoriesUi.itemPlural": {
+    "ar": "منتجات",
+    "en": "products"
+  },
+  "categoriesUi.inPreparation": {
+    "ar": "قيد التجهيز",
+    "en": "In preparation"
+  },
+  "categoriesUi.featuredInCategory": {
+    "ar": "ضمن هذه الفئة",
+    "en": "In this category"
+  },
+  "categoriesUi.otherCategories": {
+    "ar": "استكشف الفئات الأخرى",
+    "en": "Explore other categories"
+  },
+  "categoriesUi.startingFrom": {
+    "ar": "يبدأ من",
+    "en": "From"
+  },
+  "categoriesUi.availableFinishes": {
+    "ar": "الألوان المتاحة",
+    "en": "Available finishes"
+  },
+  "categoriesUi.viewWatches": {
+    "ar": "تصفح الساعات",
+    "en": "Explore Watches"
+  },
+  "categoriesUi.viewRings": {
+    "ar": "تصفح خواتم التسبيح",
+    "en": "Explore Tasbih Rings"
+  },
+  "categoriesUi.contactSupport": {
+    "ar": "تواصل معنا",
+    "en": "Contact support"
+  },
+  "ambientFilm.play": {
+    "ar": "تشغيل الحركة السينمائية",
+    "en": "Play ambient motion"
+  },
+  "ambientFilm.pause": {
+    "ar": "إيقاف الحركة السينمائية",
+    "en": "Pause ambient motion"
+  },
+  "ambientFilm.labelPrefix": {
+    "ar": "تصور فيلم الإطلاق",
+    "en": "Launch Film Concept"
+  },
+  "ambientFilm.heroCaption": {
+    "ar": "لقطة بطيئة لحلقة من التيتانيوم الداكن المطفي وخط ذهبي مصقول يدور بهدوء في فضاء أوبسيديان صامت.",
+    "en": "Slow-motion study of matte obsidian titanium and brushed gold rotating inside silent deep darkness."
+  },
+  "ambientFilm.sanctuaryCaption": {
+    "ar": "حزمة ضوء ذهبية تتسلل من قبة معمارية دائرية وتنعكس على سطح مائي ساكن على مدار ساعات الصلاة.",
+    "en": "A golden oculus beam drifting calmly across a dark architectural reflecting pool across the five daily hours."
+  },
+  "ambientFilm.macroCaption": {
+    "ar": "تكبير سينمائي بطيء على التقاء المعدن الداكن بالذهب المصقول لإبراز دقة التفاصيل.",
+    "en": "Cinematic macro glide tracing the precision seam where anodized dark metal meets champagne gold."
+  },
+  "actions.learnMore": {
+    "ar": "اكتشف المزيد",
+    "en": "Learn more"
+  },
+  "actions.buy": {
+    "ar": "اشترِ الآن",
+    "en": "Buy"
+  },
+  "actions.compareModels": {
+    "ar": "قارن الأجهزة",
+    "en": "Compare models"
+  },
+  "actions.exploreEcosystem": {
+    "ar": "استكشف المنظومة",
+    "en": "Explore ecosystem"
+  },
+  "actions.viewSpecifications": {
+    "ar": "المواصفات الكاملة",
+    "en": "Full specifications"
+  },
+  "hero.kicker": {
+    "ar": "iQibla Egypt",
+    "en": "iQibla Egypt"
+  },
+  "hero.headline": {
+    "ar": "كل تسبيحة لها مقدار.",
+    "en": "Measured devotion."
+  },
+  "hero.subtitle": {
+    "ar": "تكنولوجيا هادئة صُممت لترافق ذكرك وصلاتك بدقة متناهية.",
+    "en": "Quiet wearable precision crafted for every prayer, count, and Qibla glance."
+  },
+  "hero.primaryCta": {
+    "ar": "اكتشف المزيد",
+    "en": "Learn more"
+  },
+  "hero.secondaryCta": {
+    "ar": "اشترِ الآن",
+    "en": "Buy"
+  },
+  "home.featuredKicker": {
+    "ar": "الأجهزة الرئيسية",
+    "en": "The Lineup"
+  },
+  "home.featuredTitle": {
+    "ar": "ثنائي صُمم ليكمل يومك.",
+    "en": "Two instruments for daily rhythm."
+  },
+  "home.featuredSubtitle": {
+    "ar": "اختر بين خفة الخاتم الذكي أو شمولية الساعة على معصمك.",
+    "en": "Choose the featherlight focus of a smart ring or full clarity on your wrist."
+  },
+  "home.exploreDevice": {
+    "ar": "اكتشف المزيد",
+    "en": "Learn more"
+  },
+  "home.shopNow": {
+    "ar": "اشترِ الآن",
+    "en": "Buy"
+  },
+  "home.quickView": {
+    "ar": "معاينة سريعة",
+    "en": "Quick view"
+  },
+  "home.storyRingKicker": {
+    "ar": "Zikr Ring Jood Lite",
+    "en": "Zikr Ring Jood Lite"
+  },
+  "home.storyRingTitle": {
+    "ar": "صُمم للسكينة. وهُندس للدقة.",
+    "en": "Designed for stillness. Built for precision."
+  },
+  "home.storyRingBody": {
+    "ar": "خاتم تسبيح ذكي بشاشة OLED مقاس 0.6 بوصة وتنبيهات الصلوات الخمس.",
+    "en": "0.6\" OLED smart tasbih ring with five daily prayer reminders."
+  },
+  "home.storyWatchKicker": {
+    "ar": "Qwatch S6 Lite",
+    "en": "Qwatch S6 Lite"
+  },
+  "home.storyWatchTitle": {
+    "ar": "وقتك. إيمانك. قبلتك.",
+    "en": "Your time. Your faith. Your Qibla."
+  },
+  "home.storyWatchBody": {
+    "ar": "شاشة AMOLED مقاس 1.78 بوصة. بوصلة قبلة مدمجة ومتابعة صحية هادئة.",
+    "en": "1.78\" AMOLED display. Integrated Qibla compass and calm daily wellness."
+  },
+  "home.ecosystemKicker": {
+    "ar": "تطبيق iQibla",
+    "en": "iQibla Ecosystem"
+  },
+  "home.ecosystemTitle": {
+    "ar": "منظومة واحدة متصلة.",
+    "en": "One calm, connected world."
+  },
+  "home.ecosystemSubtitle": {
+    "ar": "كل أجهزتك تتناغم داخل تطبيق iQibla لمواقيت الصلاة، القبلة، والقرآن الكريم.",
+    "en": "Every device harmonizes inside the iQibla app for prayers, Qibla, and Quran."
+  },
+  "home.philosophyKicker": {
+    "ar": "فلسفة التصميم",
+    "en": "Design Philosophy"
+  },
+  "home.philosophyTitle": {
+    "ar": "هدوء التقنية في خدمة العبادة.",
+    "en": "Technology in service of stillness."
+  },
+  "home.philosophyBody": {
+    "ar": "توازن دقيق بين الضوء والمعدن والصمت، بعيداً عن ضجيج الإشعارات المعتادة.",
+    "en": "Light, metal, and quiet restraint — freed from the noise of ordinary notifications."
+  },
+  "home.compareKicker": {
+    "ar": "قارن الأجهزة",
+    "en": "Compare Lineup"
+  },
+  "home.compareTitle": {
+    "ar": "أي رفيق يناسب يومك؟",
+    "en": "Which companion fits your day?"
+  },
+  "home.compareBody": {
+    "ar": "مقارنة واضحة بين خاتم جود لايت وساعة كيو وتش اس 6 في المواصفات والتجربة.",
+    "en": "Compare Zikr Ring Jood Lite and Qwatch S6 Lite side by side."
+  },
+  "home.benefitsTitle": {
+    "ar": "مصممة لراحة بالك.",
+    "en": "Crafted for peace of mind."
+  },
+  "home.finalCtaKicker": {
+    "ar": "الدفع عند الاستلام في جميع محافظات مصر",
+    "en": "Cash on Delivery across Egypt"
+  },
+  "home.finalCtaTitle": {
+    "ar": "ابدأ تجربتك مع iQibla اليوم.",
+    "en": "Begin your iQibla ritual today."
+  },
+  "home.finalCtaSubtitle": {
+    "ar": "اطلب مباشرة دون الحاجة لإنشاء حساب، واستلم طلبك في منزلك.",
+    "en": "Order effortlessly with no account required and pay cash upon delivery."
+  },
+  "zikrRingPage.eyebrow": {
+    "ar": "Zikr Ring Jood Lite",
+    "en": "Zikr Ring Jood Lite"
+  },
+  "zikrRingPage.heroTitle": {
+    "ar": "حضور هادئ. دقة لا تغيب.",
+    "en": "Quiet presence. Unbroken focus."
+  },
+  "zikrRingPage.heroSubtitle": {
+    "ar": "تصميم خفيف يتوارى في يدك ويحفظ حضورك في كل ذكر وصلاة.",
+    "en": "A sculpted form that disappears on your hand and anchors every count and prayer."
+  },
+  "zikrRingPage.startingAt": {
+    "ar": "يبدأ من",
+    "en": "From"
+  },
+  "zikrRingPage.craftKicker": {
+    "ar": "التصميم والخامات",
+    "en": "Material & Form"
+  },
+  "zikrRingPage.craftTitle": {
+    "ar": "التقاء الظل بالذهب المصقول.",
+    "en": "Where shadow meets brushed gold."
+  },
+  "zikrRingPage.craftBody": {
+    "ar": "استُلهم الشكل من توازن الدائرة الكاملة. سطح مطفي مقاوم للبصمات مع حافة مصقولة وزر لمسي يستجيب برفق دون أن يشتت انتباهك.",
+    "en": "Shaped around the symmetry of a continuous arc. A matte obsidian finish resists fingerprints while the tactile button answers every remembrance without pulling your gaze."
+  },
+  "zikrRingPage.ritualKicker": {
+    "ar": "الاستخدام اليومي",
+    "en": "Daily Rhythm"
+  },
+  "zikrRingPage.ritualTitle": {
+    "ar": "ثلاث لحظات تبقى معك طوال اليوم.",
+    "en": "Engineered for quiet endurance."
+  },
+  "zikrRingPage.highlights.0.metric": {
+    "ar": "0.6″",
+    "en": "0.6″"
+  },
+  "zikrRingPage.highlights.0.label": {
+    "ar": "شاشة رقمية OLED",
+    "en": "OLED Display"
+  },
+  "zikrRingPage.highlights.0.body": {
+    "ar": "قراءة واضحة ومريحة لأعداد التسبيح والوقت دون إجهاد.",
+    "en": "Sharp, low-glare clarity for live counts and daily timekeeping."
+  },
+  "zikrRingPage.highlights.1.metric": {
+    "ar": "5×",
+    "en": "5×"
+  },
+  "zikrRingPage.highlights.1.label": {
+    "ar": "تنبيهات الصلوات",
+    "en": "Prayer Reminders"
+  },
+  "zikrRingPage.highlights.1.body": {
+    "ar": "إشعارات لطيفة بمواقيت الصلوات الخمس في موعدها الدقيق.",
+    "en": "Discreet alerts aligned to all five daily prayer times."
+  },
+  "zikrRingPage.highlights.2.metric": {
+    "ar": "2 يوم",
+    "en": "2 days"
+  },
+  "zikrRingPage.highlights.2.label": {
+    "ar": "بطارية تصمد معك",
+    "en": "Battery Endurance"
+  },
+  "zikrRingPage.highlights.2.body": {
+    "ar": "شحن سهل واستمرارية هادئة عبر تفاصيل يومك المزدحم.",
+    "en": "Calm everyday continuity with simple magnetic charging."
+  },
+  "zikrRingPage.highlights.3.metric": {
+    "ar": "IP",
+    "en": "IP"
+  },
+  "zikrRingPage.highlights.3.label": {
+    "ar": "مقاومة الماء والغبار",
+    "en": "Everyday Resilience"
+  },
+  "zikrRingPage.highlights.3.body": {
+    "ar": "مصمم لتحمل الوضوء والاستخدام اليومي بثقة تامة.",
+    "en": "Water and dust resistant for daily ablution and movement."
+  },
+  "zikrRingPage.specsKicker": {
+    "ar": "نظرة عن قرب",
+    "en": "Under the Surface"
+  },
+  "zikrRingPage.specsTitle": {
+    "ar": "المواصفات التقنية.",
+    "en": "Technical specifications."
+  },
+  "zikrRingPage.closingTitle": {
+    "ar": "اجعله رفيق ذكرك اليومي.",
+    "en": "Make remembrance effortless."
+  },
+  "zikrRingPage.closingBody": {
+    "ar": "متوفر بأربعة ألوان هادئة وثلاثة مقاسات (18، 20، 22 ملم) مع الدفع عند الاستلام في مصر.",
+    "en": "Available in four restrained finishes and three sizes (18, 20, 22 mm) with Cash on Delivery."
+  },
+  "qwatchPage.eyebrow": {
+    "ar": "Qwatch S6 Lite",
+    "en": "Qwatch S6 Lite"
+  },
+  "qwatchPage.heroTitle": {
+    "ar": "وقتك. إيمانك. قبلتك.",
+    "en": "Your time. Your faith. Your Qibla."
+  },
+  "qwatchPage.heroSubtitle": {
+    "ar": "منشور زجاجي مدخن على معصمك يجمع وضوح AMOLED وبوصلة القبلة والعافية اليومية.",
+    "en": "Smoked glass clarity on your wrist combining AMOLED brilliance, Qibla guidance, and daily vitals."
+  },
+  "qwatchPage.startingAt": {
+    "ar": "يبدأ من",
+    "en": "From"
+  },
+  "qwatchPage.displayKicker": {
+    "ar": "الشاشة والوضوح",
+    "en": "Light & Legibility"
+  },
+  "qwatchPage.displayTitle": {
+    "ar": "ضوء يتكيف مع كل ساعة.",
+    "en": "Clarity tuned for every hour."
+  },
+  "qwatchPage.displayBody": {
+    "ar": "شاشة AMOLED مقاس 1.78 بوصة بتباين عميق تعرض العد التنازلي للصلاة القادمة واتجاه القبلة والأذكار بوضوح فوري في ضوء النهار والليل.",
+    "en": "The 1.78\" AMOLED panel renders deep blacks, the countdown to your next prayer, Qibla direction, and Azkar reminders with effortless legibility day and night."
+  },
+  "qwatchPage.wellnessKicker": {
+    "ar": "توازن اليوم",
+    "en": "Balanced Wellbeing"
+  },
+  "qwatchPage.wellnessTitle": {
+    "ar": "معرفة هادئة بجسدك ووقتك.",
+    "en": "Quiet awareness of your day."
+  },
+  "qwatchPage.highlights.0.metric": {
+    "ar": "1.78″",
+    "en": "1.78″"
+  },
+  "qwatchPage.highlights.0.label": {
+    "ar": "شاشة AMOLED",
+    "en": "AMOLED Display"
+  },
+  "qwatchPage.highlights.0.body": {
+    "ar": "مساحة رحبة وتفاصيل نقية تليق بقراءة الوقت والأذكار.",
+    "en": "Expansive contrast crafted for instant prayer and time clarity."
+  },
+  "qwatchPage.highlights.1.metric": {
+    "ar": "360°",
+    "en": "360°"
+  },
+  "qwatchPage.highlights.1.label": {
+    "ar": "بوصلة القبلة",
+    "en": "Qibla Compass"
+  },
+  "qwatchPage.highlights.1.body": {
+    "ar": "توجيه مباشر ودقيق نحو القبلة أينما كنت.",
+    "en": "Built-in directional guidance to the Qibla wherever you travel."
+  },
+  "qwatchPage.highlights.2.metric": {
+    "ar": "4 أيام",
+    "en": "4 days"
+  },
+  "qwatchPage.highlights.2.label": {
+    "ar": "عمر البطارية",
+    "en": "Battery Life"
+  },
+  "qwatchPage.highlights.2.body": {
+    "ar": "أربعة أيام من الحضور المتواصل قبل الحاجة للشحن.",
+    "en": "Up to four continuous days between magnetic charges."
+  },
+  "qwatchPage.highlights.3.metric": {
+    "ar": "SpO₂",
+    "en": "SpO₂"
+  },
+  "qwatchPage.highlights.3.label": {
+    "ar": "نبض القلب والأكسجين",
+    "en": "Heart Rate & Oxygen"
+  },
+  "qwatchPage.highlights.3.body": {
+    "ar": "مراقبة يومية صامتة للمؤشرات الحيوية الأساسية.",
+    "en": "Calm daily awareness of essential wellness metrics."
+  },
+  "qwatchPage.specsKicker": {
+    "ar": "التفاصيل التقنية",
+    "en": "Architecture"
+  },
+  "qwatchPage.specsTitle": {
+    "ar": "مواصفات Qwatch S6 Lite.",
+    "en": "Qwatch S6 Lite specifications."
+  },
+  "qwatchPage.closingTitle": {
+    "ar": "اختبر وضوح الوقت والقبلة.",
+    "en": "Experience clarity on your wrist."
+  },
+  "qwatchPage.closingBody": {
+    "ar": "ثلاثة تشطيبات راقية — أسود، رمادي، ووردي — مع الدفع عند الاستلام.",
+    "en": "Available in Obsidian, Grey, and Pink with Cash on Delivery across Egypt."
+  },
+  "ecosystemPage.eyebrow": {
+    "ar": "منظومة iQibla",
+    "en": "iQibla Ecosystem"
+  },
+  "ecosystemPage.heroTitle": {
+    "ar": "تجربة واحدة. هدوء متصل.",
+    "en": "One calm, connected world."
+  },
+  "ecosystemPage.heroSubtitle": {
+    "ar": "تطبيق iQibla يجمع خاتمك وساعتك في مساحة رقمية واحدة تخدم يومك.",
+    "en": "The iQibla companion app unites your ring and timepiece in one serene space."
+  },
+  "ecosystemPage.tabsLabel": {
+    "ar": "ميزات المنظومة",
+    "en": "Ecosystem features"
+  },
+  "ecosystemPage.tabs.0.id": {
+    "ar": "prayer",
+    "en": "prayer"
+  },
+  "ecosystemPage.tabs.0.label": {
+    "ar": "مواقيت الصلاة",
+    "en": "Prayer Times"
+  },
+  "ecosystemPage.tabs.0.title": {
+    "ar": "دقة جغرافية تتبع موقعك.",
+    "en": "Location precision that travels with you."
+  },
+  "ecosystemPage.tabs.0.body": {
+    "ar": "يزامن التطبيق مواقيت الصلوات الخمس تلقائياً مع الخاتم والساعة حسب مدينتك داخل مصر أو أثناء السفر، مع خيارات تنبيه هادئة.",
+    "en": "Automatically synchronizes all five daily prayer schedules to your ring and watch across Egypt or abroad with calm alert preferences."
+  },
+  "ecosystemPage.tabs.0.metric": {
+    "ar": "5 صلوات يومياً",
+    "en": "5 daily prayers"
+  },
+  "ecosystemPage.tabs.1.id": {
+    "ar": "qibla",
+    "en": "qibla"
+  },
+  "ecosystemPage.tabs.1.label": {
+    "ar": "اتجاه القبلة",
+    "en": "Qibla Direction"
+  },
+  "ecosystemPage.tabs.1.title": {
+    "ar": "بوصلة صافية بلا تعقيد.",
+    "en": "A compass free of visual clutter."
+  },
+  "ecosystemPage.tabs.1.body": {
+    "ar": "اتجاه دقيق وفوري نحو الكعبة المشرفة يعرض على شاشة ساعتك أو داخل التطبيق بأسلوب بصري نقي.",
+    "en": "Instant directional alignment presented with architectural restraint directly on your wrist or inside the companion app."
+  },
+  "ecosystemPage.tabs.1.metric": {
+    "ar": "دقة لحظية",
+    "en": "Live alignment"
+  },
+  "ecosystemPage.tabs.2.id": {
+    "ar": "quran",
+    "en": "quran"
+  },
+  "ecosystemPage.tabs.2.label": {
+    "ar": "القرآن والأذكار",
+    "en": "Quran & Azkar"
+  },
+  "ecosystemPage.tabs.2.title": {
+    "ar": "وردك اليومي في متناولك.",
+    "en": "Daily remembrance in quiet harmony."
+  },
+  "ecosystemPage.tabs.2.body": {
+    "ar": "تتبُّع أهداف التسبيح اليومية، أذكار الصباح والمساء، ومشغل تلاوة مريح متناغم مع أجهزتك.",
+    "en": "Track daily tasbih goals, morning and evening Azkar cues, and integrated Quran listening alongside your connected wearables."
+  },
+  "ecosystemPage.tabs.2.metric": {
+    "ar": "مزامنة مستمرة",
+    "en": "Unified sync"
+  },
+  "buyPage.titlePrefix": {
+    "ar": "اشترِ",
+    "en": "Buy"
+  },
+  "buyPage.stepFinish": {
+    "ar": "01. اختر اللون والتشطيب",
+    "en": "01. Choose your finish"
+  },
+  "buyPage.stepSize": {
+    "ar": "02. اختر مقاس الخاتم",
+    "en": "02. Select ring size"
+  },
+  "buyPage.stepSummary": {
+    "ar": "ملخص اختيارك",
+    "en": "Your configuration"
+  },
+  "buyPage.learnMoreLink": {
+    "ar": "اكتشف القصة الكاملة لهذا الجهاز",
+    "en": "Explore the full device story"
+  },
+  "buyPage.conceptualNote": {
+    "ar": "الصور المعروضة تصور فني وتصميمي يُبرز الهوية اللونية والتشطيب لكل إصدار.",
+    "en": "Conceptual studio imagery shown to convey finish atmosphere and material direction."
+  },
+  "productExp.overview": {
+    "ar": "نظرة عامة",
+    "en": "Overview"
+  },
+  "productExp.highlights": {
+    "ar": "أبرز المزايا",
+    "en": "Highlights"
+  },
+  "productExp.design": {
+    "ar": "التفاصيل",
+    "en": "Features"
+  },
+  "productExp.finish": {
+    "ar": "الألوان",
+    "en": "Colors"
+  },
+  "productExp.inTheBox": {
+    "ar": "العلبة",
+    "en": "In the Box"
+  },
+  "productExp.specs": {
+    "ar": "المواصفات",
+    "en": "Tech Specs"
+  },
+  "productExp.getHighlights": {
+    "ar": "اكتشف أبرز المزايا.",
+    "en": "Get the highlights."
+  },
+  "productExp.exploreFinish": {
+    "ar": "اختبر الألوان.",
+    "en": "Explore the colors."
+  },
+  "productExp.selectedFinish": {
+    "ar": "اللون المختار",
+    "en": "Selected color"
+  },
+  "productExp.availableSizes": {
+    "ar": "المقاسات المتاحة",
+    "en": "Available sizes"
+  },
+  "productExp.boxTitle": {
+    "ar": "ماذا يوجد داخل العلبة.",
+    "en": "What's in the box."
+  },
+  "productExp.boxSubtitle": {
+    "ar": "كل ما تحتاجه لتبدأ استخدام جهازك منذ اللحظة الأولى.",
+    "en": "Everything required to begin your daily ritual right away."
+  },
+  "productExp.specsEyebrow": {
+    "ar": "المواصفات التقنية",
+    "en": "Technical Specifications"
+  },
+  "productExp.specsTitle": {
+    "ar": "نظرة دقيقة على التفاصيل.",
+    "en": "Engineered down to the detail."
+  },
+  "productExp.specsDisclaimer": {
+    "ar": "تستند المواصفات المعروضة إلى البيانات المعتمدة لمنتجات iQibla مصر الحالية.",
+    "en": "Specifications listed reflect verified iQibla Egypt product data."
+  },
+  "productExp.relatedEyebrow": {
+    "ar": "أكمل التجربة",
+    "en": "Explore the Lineup"
+  },
+  "productExp.relatedTitle": {
+    "ar": "اكتشف المزيد من iQibla.",
+    "en": "More from iQibla."
+  },
+  "productExp.comingSoonNote": {
+    "ar": "هذا الإكسسوار مهيأ في هيكل المتجر وسيتوفر للطلب فور إدراج المخزون الرسمي.",
+    "en": "This accessory listing is prepared in the catalog and will open for orders once official stock arrives."
+  },
+  "productExp.compareCta": {
+    "ar": "قارن بين الأجهزة",
+    "en": "Compare models"
+  },
+  "productExp.codLine": {
+    "ar": "الدفع عند الاستلام داخل مصر · ضمان على الجهاز (لا يشمل الفقد)",
+    "en": "Cash on Delivery across Egypt · Device warranty (excludes loss)"
+  },
+  "productExp.finishConceptualHint": {
+    "ar": "تمثيل لوني تصميمي لكل تشطيب رسمي متوفر.",
+    "en": "Color swatch representation of each official finish."
+  },
+  "shop.title": {
+    "ar": "المجموعة",
+    "en": "Collection"
+  },
+  "shop.subtitle": {
+    "ar": "خواتم ذكر وساعات ذكية — تقنية متقدمة وتجربة إيمان أقرب.",
+    "en": "Smart Zikr rings and Qwatch timepieces crafted for daily faith."
+  },
+  "shop.all": {
+    "ar": "الكل",
+    "en": "All"
+  },
+  "shop.zikr-ring": {
+    "ar": "خواتم الذكر",
+    "en": "Zikr Rings"
+  },
+  "shop.qwatch": {
+    "ar": "الساعات",
+    "en": "Qwatch"
+  },
+  "shop.accessory": {
+    "ar": "الإكسسوارات",
+    "en": "Accessories"
+  },
+  "shop.searchPlaceholder": {
+    "ar": "ابحث باسم الجهاز أو اللون...",
+    "en": "Search by device or finish..."
+  },
+  "shop.sortLabel": {
+    "ar": "ترتيب حسب",
+    "en": "Sort by"
+  },
+  "shop.sortFeatured": {
+    "ar": "المميزة",
+    "en": "Featured"
+  },
+  "shop.sortPriceAsc": {
+    "ar": "السعر: من الأقل إلى الأعلى",
+    "en": "Price: Low to High"
+  },
+  "shop.sortPriceDesc": {
+    "ar": "السعر: من الأعلى إلى الأقل",
+    "en": "Price: High to Low"
+  },
+  "shop.filterColor": {
+    "ar": "اللون",
+    "en": "Finish"
+  },
+  "shop.allColors": {
+    "ar": "جميع الألوان",
+    "en": "All finishes"
+  },
+  "shop.onlyInStock": {
+    "ar": "المتوفر فقط",
+    "en": "In stock only"
+  },
+  "shop.maxPrice": {
+    "ar": "الحد الأقصى للسعر",
+    "en": "Max price"
+  },
+  "shop.resultsCount": {
+    "ar": "منتجات",
+    "en": "items"
+  },
+  "shop.emptyTitle": {
+    "ar": "لا توجد نتائج مطابقة",
+    "en": "No matching devices"
+  },
+  "shop.emptyBody": {
+    "ar": "جرّب تعديل خيارات البحث أو إزالة الفلاتر لعرض جميع أجهزة iQibla.",
+    "en": "Adjust your search query or clear filters to view the full iQibla lineup."
+  },
+  "shop.resetFilters": {
+    "ar": "إعادة ضبط الفلاتر",
+    "en": "Reset filters"
+  },
+  "shop.inStock": {
+    "ar": "متوفر",
+    "en": "In stock"
+  },
+  "shop.lowStock": {
+    "ar": "كمية محدودة",
+    "en": "Limited stock"
+  },
+  "shop.comingSoon": {
+    "ar": "قريباً",
+    "en": "Coming soon"
+  },
+  "shop.from": {
+    "ar": "يبدأ من",
+    "en": "From"
+  },
+  "shop.compareLink": {
+    "ar": "قارن بين الأجهزة",
+    "en": "Compare devices"
+  },
+  "pdp.backToShop": {
+    "ar": "العودة إلى المتجر",
+    "en": "Back to collection"
+  },
+  "pdp.colorLabel": {
+    "ar": "اللون المختار",
+    "en": "Selected finish"
+  },
+  "pdp.sizeLabel": {
+    "ar": "مقاس الخاتم (ملم)",
+    "en": "Ring size (mm)"
+  },
+  "pdp.addToBag": {
+    "ar": "أضف إلى السلة",
+    "en": "Add to bag"
+  },
+  "pdp.addedToBag": {
+    "ar": "تمت الإضافة إلى السلة",
+    "en": "Added to bag"
+  },
+  "pdp.buyNowCod": {
+    "ar": "اطلب الآن — الدفع عند الاستلام",
+    "en": "Order now — Cash on Delivery"
+  },
+  "pdp.notifyUnavailable": {
+    "ar": "سيتوفر قريباً",
+    "en": "Coming soon"
+  },
+  "pdp.availabilityLabel": {
+    "ar": "التوفر",
+    "en": "Availability"
+  },
+  "pdp.codNote": {
+    "ar": "الدفع عند الاستلام · لا يلزم إنشاء حساب",
+    "en": "Cash on Delivery · No account required"
+  },
+  "pdp.warrantyNote": {
+    "ar": "ضمان على القطعة نفسها (لا يشمل الفقد)",
+    "en": "Device warranty included (excludes loss)"
+  },
+  "pdp.demoPriceNotice": {
+    "ar": "سعر تقديري قابل للتحديث عند ربط المتجر بالنظام الرسمي.",
+    "en": "Configurable demo pricing pending live backend sync."
+  },
+  "pdp.specsTitle": {
+    "ar": "المواصفات التقنية",
+    "en": "Technical specifications"
+  },
+  "pdp.boxTitle": {
+    "ar": "ماذا يوجد داخل العلبة؟",
+    "en": "What's in the box"
+  },
+  "pdp.accessoriesTitle": {
+    "ar": "إكسسوارات متوافقة",
+    "en": "Compatible accessories"
+  },
+  "pdp.relatedTitle": {
+    "ar": "قد يعجبك أيضاً",
+    "en": "You may also like"
+  },
+  "pdp.faqTitle": {
+    "ar": "الأسئلة الشائعة",
+    "en": "Frequently asked questions"
+  },
+  "pdp.finalTitle": {
+    "ar": "جاهز لاقتناء جهازك؟",
+    "en": "Ready to make it yours?"
+  },
+  "pdp.viewDetails": {
+    "ar": "عرض التفاصيل",
+    "en": "View details"
+  },
+  "compare.kicker": {
+    "ar": "مقارنة الأجهزة",
+    "en": "Device Comparison"
+  },
+  "compare.title": {
+    "ar": "اختر الجهاز الأنسب ليومك.",
+    "en": "Choose the right companion."
+  },
+  "compare.subtitle": {
+    "ar": "قارن المواصفات الأساسية بين خاتم جود لايت وساعة كيو وتش اس 6 بوضوح تام.",
+    "en": "Compare Zikr Ring Jood Lite and Qwatch S6 Lite side by side."
+  },
+  "compare.feature": {
+    "ar": "الميزة",
+    "en": "Feature"
+  },
+  "compare.price": {
+    "ar": "السعر",
+    "en": "Price"
+  },
+  "compare.colors": {
+    "ar": "الألوان المتاحة",
+    "en": "Available finishes"
+  },
+  "compare.display": {
+    "ar": "الشاشة",
+    "en": "Display"
+  },
+  "compare.battery": {
+    "ar": "عمر البطارية",
+    "en": "Battery life"
+  },
+  "compare.prayerReminders": {
+    "ar": "تذكير الصلوات الخمس",
+    "en": "5 Prayer reminders"
+  },
+  "compare.qiblaCompass": {
+    "ar": "بوصلة القبلة",
+    "en": "Qibla compass"
+  },
+  "compare.tasbihCounter": {
+    "ar": "عدّاد التسبيح والأذكار",
+    "en": "Tasbih & Azkar"
+  },
+  "compare.healthTracking": {
+    "ar": "المتابعة الصحية",
+    "en": "Health tracking"
+  },
+  "compare.waterResistance": {
+    "ar": "مقاومة الماء والغبار",
+    "en": "Durability"
+  },
+  "compare.companionApp": {
+    "ar": "التطبيق المرافق",
+    "en": "Companion app"
+  },
+  "compare.idealFor": {
+    "ar": "الأكثر ملاءمة لـ",
+    "en": "Best for"
+  },
+  "compare.action": {
+    "ar": "اكتشف",
+    "en": "Explore"
+  },
+  "cart.title": {
+    "ar": "سلة التسوق",
+    "en": "Your bag"
+  },
+  "cart.emptyTitle": {
+    "ar": "سلتك فارغة حالياً",
+    "en": "Your bag is empty"
+  },
+  "cart.emptyBody": {
+    "ar": "استكشف خاتم جود لايت وساعة كيو وتش اس 6 لإضافة جهازك الأول.",
+    "en": "Explore Zikr Ring Jood Lite and Qwatch S6 Lite to start your order."
+  },
+  "cart.browseShop": {
+    "ar": "تصفح المنتجات",
+    "en": "Explore collection"
+  },
+  "cart.subtotal": {
+    "ar": "المجموع الفرعي",
+    "en": "Subtotal"
+  },
+  "cart.shipping": {
+    "ar": "الشحن",
+    "en": "Shipping"
+  },
+  "cart.shippingCalc": {
+    "ar": "يُحسب عند اختيار المحافظة",
+    "en": "Calculated at checkout"
+  },
+  "cart.total": {
+    "ar": "الإجمالي",
+    "en": "Total"
+  },
+  "cart.checkoutCta": {
+    "ar": "إتمام الطلب — الدفع عند الاستلام",
+    "en": "Proceed to checkout — COD"
+  },
+  "cart.viewBag": {
+    "ar": "عرض السلة كاملة",
+    "en": "View full bag"
+  },
+  "cart.continueShopping": {
+    "ar": "متابعة التسوق",
+    "en": "Continue shopping"
+  },
+  "cart.remove": {
+    "ar": "حذف",
+    "en": "Remove"
+  },
+  "cart.qty": {
+    "ar": "الكمية",
+    "en": "Qty"
+  },
+  "cart.size": {
+    "ar": "مقاس",
+    "en": "Size"
+  },
+  "cart.itemCountSingle": {
+    "ar": "عنصر واحد",
+    "en": "1 item"
+  },
+  "cart.itemCountPlural": {
+    "ar": "عناصر",
+    "en": "items"
+  },
+  "cart.codHint": {
+    "ar": "لا يلزم تسجيل حساب. الدفع نقداً عند الاستلام.",
+    "en": "No registration needed. Pay cash upon delivery."
+  },
+  "cart.freeShippingUnlocked": {
+    "ar": "مؤهل للشحن المجاني (وفق الإعدادات التقديرية)",
+    "en": "Eligible for free shipping (demo threshold)"
+  },
+  "cart.freeShippingProgress": {
+    "ar": "أضف بقيمة {amount} للحصول على الشحن المجاني (تجريبي)",
+    "en": "Add {amount} more for free shipping (demo threshold)"
+  },
+  "checkout.kicker": {
+    "ar": "الدفع عند الاستلام",
+    "en": "Cash on Delivery"
+  },
+  "checkout.title": {
+    "ar": "إتمام الطلب",
+    "en": "Checkout"
+  },
+  "checkout.subtitle": {
+    "ar": "لا يلزم إنشاء حساب. أدخل بيانات التوصيل فقط وسدد نقداً عند الاستلام.",
+    "en": "No account required. Share your delivery details and pay cash upon arrival."
+  },
+  "checkout.fullName": {
+    "ar": "الاسم الكامل",
+    "en": "Full name"
+  },
+  "checkout.fullNamePlaceholder": {
+    "ar": "أدخل اسمك الثلاثي",
+    "en": "Enter your full name"
+  },
+  "checkout.phone": {
+    "ar": "رقم الهاتف المصري",
+    "en": "Egyptian mobile number"
+  },
+  "checkout.phonePlaceholder": {
+    "ar": "مثال: 01012345678",
+    "en": "e.g. 01012345678"
+  },
+  "checkout.governorate": {
+    "ar": "المحافظة",
+    "en": "Governorate"
+  },
+  "checkout.governorateSearchPlaceholder": {
+    "ar": "ابحث عن محافظتك...",
+    "en": "Search governorates..."
+  },
+  "checkout.selectGovernorate": {
+    "ar": "اختر المحافظة",
+    "en": "Select governorate"
+  },
+  "checkout.address": {
+    "ar": "العنوان التفصيلي",
+    "en": "Detailed delivery address"
+  },
+  "checkout.addressPlaceholder": {
+    "ar": "الحي، الشارع، رقم العمارة والشقة، علامة مميزة",
+    "en": "District, street, building, apartment, landmark"
+  },
+  "checkout.notes": {
+    "ar": "ملاحظات إضافية (اختياري)",
+    "en": "Delivery notes (optional)"
+  },
+  "checkout.notesPlaceholder": {
+    "ar": "مثال: الوقت المناسب للتواصل أو التوصيل",
+    "en": "Preferred delivery time or directions"
+  },
+  "checkout.paymentMethodTitle": {
+    "ar": "طريقة الدفع",
+    "en": "Payment method"
+  },
+  "checkout.codTitle": {
+    "ar": "الدفع عند الاستلام (نقداً)",
+    "en": "Cash on Delivery"
+  },
+  "checkout.codSubtitle": {
+    "ar": "تدفع إجمالي الطلب مباشرة لشركة التوصيل عند استلام شحنتك.",
+    "en": "Pay the total in cash directly to the courier when your order arrives."
+  },
+  "checkout.submitOrder": {
+    "ar": "تأكيد الطلب",
+    "en": "Place order"
+  },
+  "checkout.summaryTitle": {
+    "ar": "ملخص الطلب",
+    "en": "Order summary"
+  },
+  "checkout.estimatedDelivery": {
+    "ar": "مدة التوصيل التقديرية",
+    "en": "Estimated delivery"
+  },
+  "checkout.demoBannerTitle": {
+    "ar": "بيئة معاينة أمامية",
+    "en": "Frontend preview mode"
+  },
+  "checkout.demoBannerBody": {
+    "ar": "الطلب يُسجَّل محلياً في متصفحك فقط لتجربة رحلة التأكيد والتتبع، وأسعار الشحن تقديرية لحين الربط بالخادم الرسمي.",
+    "en": "Orders are saved locally in your browser to demonstrate confirmation and tracking, and shipping rates are configurable demo estimates."
+  },
+  "checkout.errors.nameRequired": {
+    "ar": "يرجى إدخال الاسم الكامل (3 أحرف على الأقل).",
+    "en": "Please enter your full name (at least 3 characters)."
+  },
+  "checkout.errors.phoneInvalid": {
+    "ar": "يرجى إدخال رقم هاتف مصري صحيح يبدأ بـ 010 أو 011 أو 012 أو 015.",
+    "en": "Please enter a valid Egyptian mobile number starting with 010, 011, 012, or 015."
+  },
+  "checkout.errors.govRequired": {
+    "ar": "يرجى اختيار المحافظة.",
+    "en": "Please select a governorate."
+  },
+  "checkout.errors.addressRequired": {
+    "ar": "يرجى إدخال عنوان تفصيلي واضح (10 أحرف على الأقل).",
+    "en": "Please enter a detailed delivery address (at least 10 characters)."
+  },
+  "confirmation.kicker": {
+    "ar": "تم تسجيل الطلب بنجاح",
+    "en": "Order confirmed"
+  },
+  "confirmation.title": {
+    "ar": "شكراً لطلبك من iQibla مصر.",
+    "en": "Thank you for your order."
+  },
+  "confirmation.subtitle": {
+    "ar": "احتفظ برقم الطلب التالي لمتابعة حالة شحنتك بسهولة في أي وقت.",
+    "en": "Save your order number below to track your delivery status anytime."
+  },
+  "confirmation.orderNumberLabel": {
+    "ar": "رقم الطلب",
+    "en": "Order number"
+  },
+  "confirmation.copy": {
+    "ar": "نسخ الرقم",
+    "en": "Copy number"
+  },
+  "confirmation.copied": {
+    "ar": "تم النسخ",
+    "en": "Copied"
+  },
+  "confirmation.trackCta": {
+    "ar": "تتبع حالة الطلب",
+    "en": "Track order"
+  },
+  "confirmation.backHome": {
+    "ar": "العودة للرئيسية",
+    "en": "Return home"
+  },
+  "confirmation.deliveryDetails": {
+    "ar": "بيانات التوصيل",
+    "en": "Delivery details"
+  },
+  "confirmation.paymentMethod": {
+    "ar": "طريقة الدفع",
+    "en": "Payment method"
+  },
+  "confirmation.codValue": {
+    "ar": "الدفع عند الاستلام",
+    "en": "Cash on Delivery"
+  },
+  "confirmation.itemsSummary": {
+    "ar": "المنتجات المطلوبة",
+    "en": "Items ordered"
+  },
+  "confirmation.demoNotice": {
+    "ar": "تم حفظ هذا الطلب محلياً في متصفحك لأغراض المعاينة فقط (لم يتم إرساله لخادم أو شركة شحن حقيقية).",
+    "en": "This order was saved locally in your browser for preview purposes only — no live courier dispatch was triggered."
+  },
+  "tracking.kicker": {
+    "ar": "تتبع الشحنة",
+    "en": "Order Tracking"
+  },
+  "tracking.title": {
+    "ar": "تابع طلبك برقم الطلب.",
+    "en": "Track your delivery."
+  },
+  "tracking.subtitle": {
+    "ar": "لا يلزم تسجيل الدخول. أدخل رقم طلبك لعرض التفاصيل والخط الزمني.",
+    "en": "No login required. Enter your order number to check details and status timeline."
+  },
+  "tracking.inputLabel": {
+    "ar": "رقم الطلب",
+    "en": "Order number"
+  },
+  "tracking.inputPlaceholder": {
+    "ar": "مثال: IQB-DEMO-1042",
+    "en": "e.g. IQB-DEMO-1042"
+  },
+  "tracking.searchBtn": {
+    "ar": "بحث عن الطلب",
+    "en": "Track order"
+  },
+  "tracking.trySample": {
+    "ar": "معاينة مثال تجريبي: IQB-DEMO-1042",
+    "en": "Preview sample order: IQB-DEMO-1042"
+  },
+  "tracking.recentLocalOrders": {
+    "ar": "طلباتك المسجلة على هذا الجهاز",
+    "en": "Orders recorded on this device"
+  },
+  "tracking.notFoundTitle": {
+    "ar": "لم يتم العثور على طلب بهذا الرقم",
+    "en": "No order found for this number"
+  },
+  "tracking.notFoundBody": {
+    "ar": "تأكد من صحة رقم الطلب أو جرب رقم الطلب المسجل في تأكيد طلبك المحلي. في النسخة الكاملة يتصل هذا الحقل مباشرة بنظام تتبع الشحن.",
+    "en": "Double-check your order number or try the reference from your confirmation screen. Live tracking connects directly to your courier API."
+  },
+  "tracking.demoBadge": {
+    "ar": "معاينة تجريبية محلية",
+    "en": "Local demo preview"
+  },
+  "tracking.statuses.confirmed": {
+    "ar": "تم تأكيد الطلب",
+    "en": "Order confirmed"
+  },
+  "tracking.statuses.preparing": {
+    "ar": "جاري التجهيز والفحص",
+    "en": "Preparing & inspecting"
+  },
+  "tracking.statuses.dispatched": {
+    "ar": "تم الشحن",
+    "en": "Dispatched"
+  },
+  "tracking.statuses.out-for-delivery": {
+    "ar": "في طريقه للتوصيل",
+    "en": "Out for delivery"
+  },
+  "tracking.statuses.delivered": {
+    "ar": "تم التسليم",
+    "en": "Delivered"
+  },
+  "tracking.orderDate": {
+    "ar": "تاريخ الطلب",
+    "en": "Order date"
+  },
+  "tracking.governorate": {
+    "ar": "المحافظة",
+    "en": "Governorate"
+  },
+  "tracking.estimatedWindow": {
+    "ar": "موعد الوصول المتوقع",
+    "en": "Estimated window"
+  },
+  "tracking.backendNote": {
+    "ar": "ملاحظة: يبحث هذا النموذج في الطلبات المحفوظة محلياً في متصفحك ومعاينة تجريبية واحدة، وهو مهيأ للربط الفوري بواجهة تتبع الشحن الرسمية.",
+    "en": "Note: Searches locally recorded browser orders plus one sample preview order. Ready to connect directly to live backend tracking."
+  },
+  "about.kicker": {
+    "ar": "عن iQibla مصر",
+    "en": "About iQibla Egypt"
+  },
+  "about.title": {
+    "ar": "تكنولوجيا خدمةً للسكينة واليقين.",
+    "en": "Technology built in service of stillness."
+  },
+  "about.subtitle": {
+    "ar": "كل قطعة تُصنع بعناية لتجعل لحظات الذكر والصلاة أقرب وأسهل في إيقاع الحياة العصرية.",
+    "en": "Every object is shaped to make remembrance and prayer effortless inside the rhythm of modern life."
+  },
+  "about.philosophyTitle": {
+    "ar": "فلسفتنا: الإتقان والبساطة.",
+    "en": "Our philosophy: Quiet precision."
+  },
+  "about.philosophyBody1": {
+    "ar": "في عالم مليء بالإشعارات والضجيج، نؤمن أن التكنولوجيا يمكن أن تكون هادئة وهادفة. نصنع أجهزة قابلة للارتداء تخدم الإيمان اليومي دون أن تطغى على صفائه.",
+    "en": "In a world crowded with noise and notifications, we believe technology can serve a calmer purpose. We build wearables that support daily devotion without distracting from it."
+  },
+  "about.philosophyBody2": {
+    "ar": "من خاتم جود لايت الذي يرافقك في كل تسبيحة، إلى ساعة كيو وتش اس 6 التي تحفظ وقت صلاتك واتجاه قبلتك، صُممت كل تفصيلة لتشعر وكأنها جزء طبيعي منك.",
+    "en": "From the whisper-light Zikr Ring Jood Lite to the 1.78\" AMOLED clarity of Qwatch S6 Lite, every proportion is designed to feel natural on the hand and wrist."
+  },
+  "about.values.0.title": {
+    "ar": "وضوح الهدف",
+    "en": "Purposeful restraint"
+  },
+  "about.values.0.body": {
+    "ar": "كل ميزة وزر وخط على الشاشة يخدم لحظة عملية في يومك.",
+    "en": "Every button, curve, and screen element earns its place in your day."
+  },
+  "about.values.1.title": {
+    "ar": "جودة تُختبر قطعةً قطعة",
+    "en": "Individually inspected"
+  },
+  "about.values.1.body": {
+    "ar": "خامات متوازنة وتشطيبات أنيقة مصممة للاستخدام اليومي المتواصل.",
+    "en": "Balanced materials and clean finishes engineered for continuous everyday wear."
+  },
+  "about.values.2.title": {
+    "ar": "ثقة في مصر",
+    "en": "Built for Egypt"
+  },
+  "about.values.2.body": {
+    "ar": "تجربة طلب مباشرة بالدفع عند الاستلام وضمان حقيقي على الجهاز نفسه.",
+    "en": "Direct Cash on Delivery ordering with genuine hardware warranty coverage."
+  },
+  "about.exploreCta": {
+    "ar": "تصفح المتجر",
+    "en": "Explore the collection"
+  },
+  "support.kicker": {
+    "ar": "الدعم وخدمة العملاء",
+    "en": "Support & Care"
+  },
+  "support.title": {
+    "ar": "كيف يمكننا مساعدتك؟",
+    "en": "How can we help?"
+  },
+  "support.subtitle": {
+    "ar": "إجابات سريعة على الأسئلة الشائعة، تفاصيل الشحن والضمان، وقناة التواصل المباشر.",
+    "en": "Quick answers, configurable shipping rates, warranty coverage, and contact."
+  },
+  "support.tabs.faq": {
+    "ar": "الأسئلة الشائعة",
+    "en": "FAQs"
+  },
+  "support.tabs.contact": {
+    "ar": "تواصل معنا",
+    "en": "Contact us"
+  },
+  "support.tabs.shipping": {
+    "ar": "الشحن والضمان",
+    "en": "Shipping & Warranty"
+  },
+  "support.contactName": {
+    "ar": "الاسم",
+    "en": "Full name"
+  },
+  "support.contactEmailOrPhone": {
+    "ar": "البريد الإلكتروني أو رقم الهاتف",
+    "en": "Email or phone number"
+  },
+  "support.contactMessage": {
+    "ar": "رسالتك",
+    "en": "Message"
+  },
+  "support.contactSubmit": {
+    "ar": "إرسال الرسالة",
+    "en": "Send message"
+  },
+  "support.contactSuccess": {
+    "ar": "تم استلام رسالتك تجريبياً محلياً. سيتم ربط هذا النموذج بقناة خدمة العملاء الرسمية عند الإطلاق.",
+    "en": "Message recorded locally for preview. Connect this form to your official support endpoint in production."
+  },
+  "support.contactError": {
+    "ar": "يرجى استكمال جميع الحقول بشكل صحيح قبل الإرسال.",
+    "en": "Please fill in all fields before sending."
+  },
+  "support.shippingPreviewTitle": {
+    "ar": "جدول رسوم الشحن التقديرية حسب المحافظة",
+    "en": "Configurable Egypt shipping rate table"
+  },
+  "support.shippingPreviewSubtitle": {
+    "ar": "قيم مهيأة وقابلة للتحديث المباشر من نظام شركة الشحن.",
+    "en": "Placeholder estimates structured for live courier API replacement."
+  },
+  "support.govCol": {
+    "ar": "المحافظة",
+    "en": "Governorate"
+  },
+  "support.regionCol": {
+    "ar": "المنطقة",
+    "en": "Region"
+  },
+  "support.rateCol": {
+    "ar": "التكلفة التقديرية",
+    "en": "Demo rate"
+  },
+  "support.timeCol": {
+    "ar": "المدة المتوقعة",
+    "en": "Est. window"
+  },
+  "search.kicker": {
+    "ar": "نتائج البحث",
+    "en": "Search"
+  },
+  "search.title": {
+    "ar": "ابحث في iQibla مصر",
+    "en": "Search iQibla Egypt"
+  },
+  "search.placeholder": {
+    "ar": "ابحث عن خاتم، ساعة، إكسسوار، أو سؤال...",
+    "en": "Search devices, finishes, or FAQs..."
+  },
+  "search.resultsFor": {
+    "ar": "نتائج البحث عن",
+    "en": "Results for"
+  },
+  "search.productsHeading": {
+    "ar": "الأجهزة",
+    "en": "Devices"
+  },
+  "search.faqsHeading": {
+    "ar": "من الأسئلة الشائعة",
+    "en": "From our FAQs"
+  },
+  "search.noResults": {
+    "ar": "لم نجد نتائج مطابقة لعبارة البحث.",
+    "en": "No matching results found for that query."
+  },
+  "footer.followTitle": {
+    "ar": "تابعنا",
+    "en": "Follow us"
+  },
+  "footer.newsletterTitle": {
+    "ar": "النشرة البريدية",
+    "en": "Newsletter"
+  },
+  "footer.newsletterSubtitle": {
+    "ar": "كن أول من يعرف عن أحدث المنتجات والعروض الخاصة.",
+    "en": "Be first to know about new releases and private offers."
+  },
+  "footer.newsletterPlaceholder": {
+    "ar": "أدخل بريدك الإلكتروني",
+    "en": "Enter your email address"
+  },
+  "footer.newsletterSuccess": {
+    "ar": "تم تسجيل بريدك محلياً في قائمة المعاينة.",
+    "en": "Email saved locally in preview list."
+  },
+  "footer.newsletterError": {
+    "ar": "يرجى إدخال بريد إلكتروني صحيح.",
+    "en": "Please enter a valid email address."
+  },
+  "footer.linksStore": {
+    "ar": "المتجر",
+    "en": "Store"
+  },
+  "footer.linksHelp": {
+    "ar": "المساعدة",
+    "en": "Support"
+  },
+  "footer.linksLegal": {
+    "ar": "السياسات",
+    "en": "Policies"
+  },
+  "footer.privacy": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy"
+  },
+  "footer.terms": {
+    "ar": "الشروط والأحكام",
+    "en": "Terms & Conditions"
+  },
+  "footer.shippingReturns": {
+    "ar": "الشحن والاسترجاع",
+    "en": "Shipping & Returns"
+  },
+  "footer.copyright": {
+    "ar": "© iQibla Egypt 2026",
+    "en": "© iQibla Egypt 2026"
+  }
+}

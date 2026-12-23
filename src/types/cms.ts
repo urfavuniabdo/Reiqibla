@@ -65,6 +65,8 @@ export interface CmsSection {
 }
 
 export interface CmsSiteTexts {
+  /** Published translations keyed by their path in the storefront copy. */
+  copyOverrides?: Record<string, LocalizedText>;
   /** Media used by the About page. An empty list intentionally hides that media. */
   aboutMedia?: CmsAboutMedia;
   brandName: string;

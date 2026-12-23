@@ -15,10 +15,9 @@
 | --- | --- | --- |
 | Zikr Ring Jood Lite (خاتم جود لايت) | خاتم تسبيح ذكي | 1,200 ج.م |
 | Qwatch S6 Lite | ساعة ذكية | 1,899 ج.م |
-| Complete Faith Duo (باقة الخاتم + الساعة) | باقة | 2,899 ج.م بدلاً من 3,099 ج.م |
 | iQibla Magnetic Cable | إكسسوار | 249 ج.م (سعر تجريبي) |
 
-أسعار الباقة والإكسسوار مُعلَّمة في الكود كأسعار تجريبية (`isDemoPricing`) وقابلة للتعديل من لوحة الإدارة.
+أسعار الإكسسوارات قابلة للتعديل من لوحة الإدارة.
 
 ---
 
@@ -110,7 +109,7 @@
 
 ## المسارات (Routes)
 
-التوجيه يستخدم مسارات المتصفح العادية. الروابط القديمة التي تبدأ بـ `/#/` تتحول تلقائياً إلى المسار المقابل. عند النشر على استضافة ثابتة، يجب توجيه مسارات التطبيق إلى `index.html` عند إعادة التحميل. إعداد Render في `render.yaml` يتضمن هذا التوجيه.
+التوجيه يستخدم مسارات المتصفح العادية. الروابط القديمة التي تبدأ بـ `/#/` تتحول تلقائياً إلى المسار المقابل. يستضيف الباك إند ملفات الواجهة ويوجّه مسارات التطبيق إلى `index.html`.
 
 | المسار | الصفحة |
 | --- | --- |
@@ -133,103 +132,27 @@
 
 ---
 
-## التشغيل المحلي
+## التشغيل والنشر
 
-### 1. الواجهة الأمامية
+راجع [دليل تشغيل الباك إند](backend/README.md) لإعداد SQL Server وبدء API على المنفذ 8103 وتشغيل الواجهة على 8102.
 
-المتطلبات: Node.js 20 أو أحدث.
+للمعاينة المحلية المستقلة شغّل `npm run dev`. بيانات هذه المعاينة تُحفظ في المتصفح. للتشغيل المتصل بقاعدة البيانات شغّل `npm run api` بعد ضبط إعدادات البيئة، ثم `npm run dev:api` في نافذة أخرى.
 
-```bash
-npm install
-npm run dev
+```powershell
+npm ci
+npm run lint
+npm run build
+npm run publish:split
 ```
 
-ثم افتح `http://127.0.0.1:3000`.
+ينتج نشر الخدمتين API في `artifacts/api` والواجهة في `dist`. شغّل الواجهة باستخدام `npm run start`. للنشر بخدمة واحدة استخدم `npm run publish:server` أو `Dockerfile`.
 
-أوامر أخرى:
+## إدارة المحتوى
 
-```bash
-npm run build     # بناء الإنتاج في dist/
-npm run preview   # معاينة بناء الإنتاج
-npm run lint      # فحص الأنواع بـ tsc
-npm run clean     # حذف dist/
-```
+تقرأ نسخة الإنتاج المحتوى من SQL عبر API. افتح `/admin` لإدارة المنتجات وألوانها وأسعارها والصفحات والسيكشنات والصور والنصوص والألوان. تعرض شاشة تعديل السيكشن معاينة قبل الحفظ.
 
-### 2. وضعان للبيانات
+## ملاحظات
 
-**وضع المعاينة المحلية (الافتراضي)** — عندما يكون `VITE_API_BASE_URL` فارغاً:
-- كل إعدادات الـ CMS تُحفظ في `localStorage` تحت المفتاح `iqibla_cms_state_v1`.
-- السلة والطلبات واللغة تُحفظ في `localStorage` أيضاً.
-- لوحة `/Admin` تفتح بزر "دخول إلى لوحة التحكم (/Admin)" بدون خادم.
-- يمكن تصدير الحالة من **Backup → Export JSON** واستيرادها لاحقاً على الخادم.
-
-**وضع الخلفية (API)** — عندما تضبط `VITE_API_BASE_URL` في `.env.local`:
-- الواجهة تقرأ من `GET /api/cms` وتحفظ عبر `PUT /api/admin/cms` بتوكن JWT.
-- `/Admin` يطلب تسجيل دخول عبر `POST /api/auth/login`.
-- رفع الصور يذهب إلى `POST /api/admin/media/upload`.
-
-### 3. الخلفية (.NET 10 + SQL Server)
-
-المتطلبات: .NET 10 SDK و SQL Server.
-
-```bash
-cd backend
-dotnet restore
-dotnet run --urls http://localhost:5080
-```
-
-اضبط متغيرات البيئة قبل التشغيل:
-
-```bash
-ConnectionStrings__DefaultConnection="Server=YOUR_HOST;Database=iQiblaEgyptCms;User Id=YOUR_USER;Password=YOUR_PASS;TrustServerCertificate=True;"
-Jwt__SecretKey="A_RANDOM_SECRET_AT_LEAST_32_CHARS_LONG"
-AdminBootstrap__Email="admin@example.com"
-AdminBootstrap__Password="A_STRONG_ADMIN_PASSWORD"
-Cors__AllowedOrigins__0="http://127.0.0.1:3000"
-```
-
-نشر الواجهة على الخلفية:
-
-```bash
-VITE_API_BASE_URL="" npm run build
-cp -r dist/* backend/wwwroot/
-```
-
-تفاصيل الخلفية موجودة في [`backend/README.md`](backend/README.md).
-
-### 4. الاختبارات
-
-توجد اختبارات وحدة في `src/utils` تستخدم `node:test` (منطق السلة والشحن، التحقق من رقم الموبايل، التوجيه، وفلاتر الروابط):
-
-```bash
-node --import tsx --test src/utils/commerce.test.ts src/utils/cms.test.ts
-```
-
----
-
-## نقاط نهاية الخلفية
-
-| الطريقة | المسار | الوصف | المصادقة |
-| --- | --- | --- | --- |
-| POST | `/api/auth/login` | تسجيل دخول الأدمن وإرجاع توكن JWT | لا |
-| GET | `/api/cms` | كل حالة الـ CMS (ثيم، نصوص، أقسام، منتجات، سكشنات، ميديا) | لا |
-| PUT | `/api/admin/cms` | حفظ حالة الـ CMS كاملة | نعم (Admin) |
-| POST | `/api/admin/media/upload` | رفع صورة (حتى 5 ميجابايت) | نعم (Admin) |
-| GET | `/api/admin/orders` | آخر 200 طلب | نعم (Admin) |
-| PATCH | `/api/admin/orders/{orderNumber}/status` | تحديث حالة الطلب | نعم (Admin) |
-| POST | `/api/orders` | إنشاء طلب | لا |
-| GET | `/api/orders/{orderNumber}` | تتبع طلب | لا |
-
-حالات الطلب المقبولة: `confirmed`، `preparing`، `dispatched`، `out-for-delivery`، `delivered`، `cancelled`.
-
----
-
-## ملاحظات مهمة
-
-- **الدفع حالياً محلي بالكامل.** صفحة الدفع تحفظ الطلب في `localStorage` وتولّد رقماً بصيغة `IQB-YYMMDD-XXXX`، ولا ترسل الطلب إلى `/api/orders` بعد. الدفع عند الاستلام فقط.
-- **التتبع محلي أيضاً.** يبحث في الطلبات المحفوظة في المتصفح، ويوجد طلب تجريبي للتجربة برقم `IQB-DEMO-1042`.
-- **أسعار الشحن تقديرية** ومُعرَّفة في `src/config/shipping.ts`. يمكن تعديلها أو ربطها بشركة شحن لاحقاً.
-- **قاعدة البيانات.** ملف `backend/Migrations` يحتوي على سكربت SQL واحد لإنشاء الجداول، بينما `Program.cs` يستخدم `Database.MigrateAsync()`. شغّل السكربت يدوياً على SQL Server أو أضف EF Core migrations قبل أول تشغيل.
-- **صور المنتجات** تُشار إليها بمسارات جذرية مثل `/src/assets/images/...`. إعداد Vite ينسخ مجلد `src/assets` إلى `dist` أثناء البناء حتى تعمل هذه المسارات في الإنتاج.
-- **رابط النشرة البريدية** في الفوتر يحفظ الإيميلات في `localStorage` فقط (بدون خادم).
-- أيقونات وألوان الثيم الافتراضية معرّفة في `src/index.css` و `src/data/cmsDefaults.ts`، ويمكن تغييرها مباشرة من تبويب **Brand** في لوحة الإدارة.
+- بيانات السلة والطلبات في واجهة الدفع الحالية تُحفظ محليًا في المتصفح. توجد واجهات طلبات في الباك إند لم تُربط بعد بتدفق الدفع.
+- تُخزّن ملفات الوسائط في مجلد `Media__Root` الدائم وتُحفظ مساراتها في SQL.
+- الروابط القديمة التي تبدأ بـ `/#/` تتحول إلى مسارات المتصفح العادية.

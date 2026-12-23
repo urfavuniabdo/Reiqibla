@@ -12,6 +12,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<CmsSectionEntity> CmsSections => Set<CmsSectionEntity>();
     public DbSet<CmsMediaAsset> CmsMediaAssets => Set<CmsMediaAsset>();
     public DbSet<OrderEntity> Orders => Set<OrderEntity>();
+    public DbSet<ProductFamily> ProductFamilies => Set<ProductFamily>();
+    public DbSet<ProductVariant> ProductVariants => Set<ProductVariant>();
+    public DbSet<SitePage> Pages => Set<SitePage>();
+    public DbSet<ContentSection> ContentSections => Set<ContentSection>();
+    public DbSet<ContentOverride> ContentOverrides => Set<ContentOverride>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -34,5 +40,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         modelBuilder.Entity<OrderEntity>()
             .HasIndex(o => o.CreatedAtUtc);
+
+        modelBuilder.Entity<ProductFamily>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<ProductFamily>().HasIndex(x => x.Key).IsUnique();
+        modelBuilder.Entity<ProductVariant>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<ProductVariant>().HasIndex(x => new { x.FamilyId, x.Key }).IsUnique();
+        modelBuilder.Entity<ProductFamily>().HasMany(x => x.Variants).WithOne(x => x.Family)
+            .HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<SitePage>().HasIndex(x => x.Slug).IsUnique();
+        modelBuilder.Entity<SitePage>().HasMany(x => x.Sections).WithOne(x => x.Page)
+            .HasForeignKey(x => x.PageId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<ContentSection>().HasIndex(x => x.Key).IsUnique();
+        modelBuilder.Entity<ContentOverride>().HasIndex(x => new { x.Page, x.Kind, x.Path, x.Prop }).IsUnique();
+        modelBuilder.Entity<MediaAsset>().HasIndex(x => x.Key).IsUnique();
     }
 }

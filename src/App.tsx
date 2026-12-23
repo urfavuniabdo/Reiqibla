@@ -1,5 +1,5 @@
 import { AppProvider, useApp } from './context/AppContext';
-import { CmsProvider } from './context/CmsContext';
+import { CmsProvider, useCms } from './context/CmsContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
@@ -24,6 +24,23 @@ import { AdminPage } from './pages/AdminPage';
 
 function AppShell() {
   const { route, toastMessage } = useApp();
+  const { ready, loading, lastError } = useCms();
+
+  if (!ready) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center" dir="rtl">
+        <p role="status">{loading ? 'جاري تحميل محتوى الموقع...' : 'تعذر تحميل محتوى الموقع من الخادم.'}</p>
+        {!loading && (
+          <>
+            {lastError && <p className="text-sm text-[#6E6A66]">{lastError}</p>}
+            <button type="button" onClick={() => window.location.reload()} className="rounded-full bg-[#0C141C] px-6 py-3 text-white">
+              إعادة المحاولة
+            </button>
+          </>
+        )}
+      </main>
+    );
+  }
 
   if (route.name === 'admin') {
     return (

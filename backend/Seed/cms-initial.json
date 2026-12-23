@@ -1,0 +1,2664 @@
+{
+  "version": 1,
+  "updatedAtIso": "2026-12-23T14:28:51.167Z",
+  "theme": {
+    "obsidian": "#0C141C",
+    "obsidianDeep": "#05090D",
+    "obsidianSoft": "#141F2B",
+    "gold": "#E0AC3E",
+    "goldHover": "#C7962F",
+    "goldInk": "#A9761C",
+    "goldLight": "#E3B657",
+    "alabaster": "#FFFFFF",
+    "canvas": "#FFFFFF",
+    "sand": "#F2F2F2",
+    "sandDeep": "#E6E2DA",
+    "inkMuted": "#6E6A66",
+    "inkSubtle": "#6E6A66"
+  },
+  "siteTexts": {
+    "aboutMedia": {
+      "hero": [
+        "/src/assets/images/concept_sanctuary_light_1797930260418.jpg"
+      ],
+      "gallery": [
+        "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+        "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg"
+      ]
+    },
+    "brandName": "iQIBLA",
+    "brandTagline": {
+      "ar": "تكنولوجيا للإيمان",
+      "en": "Technology for Faith"
+    },
+    "brandSubTagline": {
+      "ar": "99 ماسة تضيء الإيمان",
+      "en": "99 Diamonds Shine Faith"
+    },
+    "announcementBar": {
+      "enabled": false,
+      "text": {
+        "ar": "الدفع عند الاستلام في جميع محافظات مصر · ضمان رسمي على الجهاز",
+        "en": "Cash on Delivery across Egypt · Official hardware warranty"
+      },
+      "bgColor": "#0C141C",
+      "textColor": "#E3B657"
+    },
+    "contact": {
+      "email": "hello@iqibla.eg",
+      "phone": "+20 100 000 0000",
+      "whatsapp": "201000000000",
+      "instagram": "https://instagram.com/iqibla",
+      "tiktok": "https://tiktok.com/@iqibla",
+      "facebook": "https://facebook.com/iqibla"
+    },
+    "footer": {
+      "newsletterTitle": {
+        "ar": "النشرة البريدية",
+        "en": "Newsletter"
+      },
+      "newsletterSubtitle": {
+        "ar": "كن أول من يعرف عن أحدث المنتجات والعروض الخاصة.",
+        "en": "Be first to know about new releases and private offers."
+      },
+      "copyright": {
+        "ar": "© iQibla Egypt 2026",
+        "en": "© iQibla Egypt 2026"
+      }
+    },
+    "uiOverrides": {
+      "homeHeroLearnMore": {
+        "ar": "اكتشف المزيد",
+        "en": "Learn more"
+      },
+      "homeHeroBuy": {
+        "ar": "اشترِ الآن",
+        "en": "Buy"
+      },
+      "exploreFinish": {
+        "ar": "اختبر الألوان.",
+        "en": "Explore the colors."
+      },
+      "codLine": {
+        "ar": "الدفع عند الاستلام داخل مصر · ضمان على الجهاز (لا يشمل الفقد)",
+        "en": "Cash on Delivery across Egypt · Device warranty (excludes loss)"
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "watches",
+      "slug": "watches",
+      "code": "01 · Watches",
+      "tone": "dark",
+      "heroImage": "/src/assets/images/category_watches_gallery_1797935635314.jpg",
+      "heroObjectPosition": "object-center",
+      "secondaryImage": "/src/assets/images/prod_watch_compass_brass_1797931736934.jpg",
+      "name": {
+        "ar": "الساعات",
+        "en": "Watches"
+      },
+      "eyebrow": {
+        "ar": "مجموعة الساعات · iQibla",
+        "en": "Watches Collection · iQibla"
+      },
+      "headline": {
+        "ar": "إيقاع الوقت. بلغة السكينة.",
+        "en": "Time, composed in stillness."
+      },
+      "description": {
+        "ar": "مجموعة الساعات الذكية المصممة لتنظيم يومك حول مواقيت الصلاة والقبلة والوضوح اليومي الهادئ.",
+        "en": "A curated line of smart timepieces shaped around daily prayer rhythm, Qibla clarity, and quiet wrist presence."
+      },
+      "editorialChapter": {
+        "kicker": {
+          "ar": "رؤية الفئة",
+          "en": "Collection Vision"
+        },
+        "title": {
+          "ar": "مساحة واحدة تجمع الدقة بالهدوء.",
+          "en": "Precision designed without distraction."
+        },
+        "body": {
+          "ar": "صُممت فئة ساعات iQibla لتُعيد تعريف علاقتك بالوقت على معصمك — بعيداً عن الإشعارات المشتتة، وأقرب إلى مواقيت صلاتك واتجاه قبلتك.",
+          "en": "Every iQibla timepiece is conceived to bring calm clarity to your wrist — free from noisy distractions and centered around prayer and Qibla."
+        }
+      },
+      "productSlugs": [
+        "qwatch-s6-lite"
+      ],
+      "sortOrder": 0,
+      "visible": true
+    },
+    {
+      "id": "tasbih-rings",
+      "slug": "tasbih-rings",
+      "code": "02 · Tasbih Rings",
+      "tone": "dark",
+      "heroImage": "/src/assets/images/category_rings_obsidian_1797935635492.jpg",
+      "heroObjectPosition": "object-[50%_72%]",
+      "secondaryImage": "/src/assets/images/prod_ring_tactile_light_1797931733611.jpg",
+      "name": {
+        "ar": "خواتم التسبيح",
+        "en": "Tasbih Rings"
+      },
+      "eyebrow": {
+        "ar": "مجموعة خواتم التسبيح · iQibla",
+        "en": "Tasbih Rings Collection · iQibla"
+      },
+      "headline": {
+        "ar": "الذكر بين يديك. بخفة مطلقة.",
+        "en": "Remembrance, shaped for your hand."
+      },
+      "description": {
+        "ar": "مجموعة خواتم التسبيح الذكية المصممة للعدّ الهادئ والدقة اللمسية في أي لحظة ومكان.",
+        "en": "A dedicated family of featherlight smart tasbih rings crafted for quiet tactile counting wherever your day leads."
+      },
+      "editorialChapter": {
+        "kicker": {
+          "ar": "هوية الفئة",
+          "en": "Collection Craft"
+        },
+        "title": {
+          "ar": "حضور هادئ في أصغر تفصيلة.",
+          "en": "Quiet focus in its purest form."
+        },
+        "body": {
+          "ar": "تجمع فئة خواتم التسبيح بين خفة الارتداء طوال اليوم، دقة الاستجابة اللمسية، والبساطة الهندسية لتجعل الذكر عادة سلسة دون أي تشتيت.",
+          "en": "Our tasbih rings unite all-day comfort, balanced tactile feedback, and restrained geometry so daily remembrance feels effortless."
+        }
+      },
+      "productSlugs": [
+        "zikr-ring-jood-lite"
+      ],
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "other-accessories",
+      "slug": "other-accessories",
+      "code": "03 · Other Accessories",
+      "tone": "sand",
+      "heroImage": "/src/assets/images/prod_accessory_studio_still_1797931738285.jpg",
+      "heroObjectPosition": "object-[50%_72%]",
+      "name": {
+        "ar": "مستلزمات أخرى",
+        "en": "Other Accessories"
+      },
+      "eyebrow": {
+        "ar": "مستلزمات iQibla · قيد التجهيز",
+        "en": "iQibla Essentials · In Preparation"
+      },
+      "headline": {
+        "ar": "تفاصيل تُكمّل التجربة.",
+        "en": "Considered essentials, coming soon."
+      },
+      "description": {
+        "ar": "مساحة مخصصة للمستلزمات والملحقات الرسمية المتوافقة مع أجهزة iQibla فور اعتمادها وإضافتها إلى المتجر.",
+        "en": "A dedicated space reserved for official iQibla essentials and accessories as they are curated and introduced."
+      },
+      "emptyState": {
+        "kicker": {
+          "ar": "قيد الإعداد",
+          "en": "Being Curated"
+        },
+        "title": {
+          "ar": "يتم تجهيز هذه الفئة حالياً.",
+          "en": "This collection is currently being prepared."
+        },
+        "body": {
+          "ar": "نحرص على عرض المستلزمات والملحقات الرسمية فقط بعد اعتماد مواصفاتها وتوفرها الفعلي. لا توجد منتجات مضافة في هذه الفئة حالياً.",
+          "en": "Only verified official accessories with confirmed specifications and availability will appear here. No items have been added to this category yet."
+        },
+        "hint": {
+          "ar": "يمكنك في الوقت الحالي استكشاف الساعات وخواتم التسبيح المتوفرة للطلب المباشر.",
+          "en": "In the meantime, explore our Watches and Tasbih Rings available to order today."
+        }
+      },
+      "productSlugs": [],
+      "sortOrder": 2,
+      "visible": true
+    }
+  ],
+  "products": [
+    {
+      "id": "zikr-ring-jood-lite",
+      "slug": "zikr-ring-jood-lite",
+      "category": "zikr-ring",
+      "featured": true,
+      "code": "01 · Zikr Ring Jood Lite",
+      "storyRoute": {
+        "name": "zikr-ring"
+      },
+      "name": {
+        "ar": "خاتم جود لايت",
+        "en": "Zikr Ring Jood Lite"
+      },
+      "tagline": {
+        "ar": "ذكرك في كل لحظة.",
+        "en": "Your remembrance, distilled."
+      },
+      "shortDescription": {
+        "ar": "خاتم تسبيح ذكي بشاشة رقمية 0.6 بوصة وتنبيهات مواقيت الصلوات الخمس.",
+        "en": "Smart tasbih ring with a 0.6\" digital OLED display and five daily prayer reminders."
+      },
+      "editorialIntro": {
+        "ar": "صُمم خاتم جود لايت ليكون امتداداً هادئاً وطبيعياً ليومك. هيكل متوازن، زر لمسي دقيق للتسبيح، وشاشة رقمية واضحة تتكامل مع تطبيق iQibla لتُبقيك قريباً من ذكرك ومواقيت صلاتك أينما كنت.",
+        "en": "Engineered to feel like a quiet extension of your daily rhythm. A sculpted housing, a tactile concentric counting button, and a crisp digital display pair effortlessly with the iQibla app to keep every prayer and remembrance close."
+      },
+      "badge": {
+        "ar": "الأكثر طلباً",
+        "en": "Signature"
+      },
+      "variants": [
+        {
+          "id": "camel",
+          "sku": "IQB-ZL-CML",
+          "colorName": {
+            "ar": "جملي",
+            "en": "Camel"
+          },
+          "colorHex": "#998A77",
+          "priceEgp": 1200,
+          "image": "/src/assets/images/concept_hero_monolith_1797930258001.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-camel",
+          "availability": "in-stock",
+          "ringSizes": [
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "id": "obsidian",
+          "sku": "IQB-ZL-BLK",
+          "colorName": {
+            "ar": "أسود",
+            "en": "Obsidian"
+          },
+          "colorHex": "#191919",
+          "priceEgp": 1200,
+          "image": "/src/assets/images/concept_hero_monolith_1797930258001.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-obsidian",
+          "availability": "in-stock",
+          "ringSizes": [
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "id": "olive",
+          "sku": "IQB-ZL-OLV",
+          "colorName": {
+            "ar": "أخضر",
+            "en": "Olive"
+          },
+          "colorHex": "#272D1C",
+          "priceEgp": 1200,
+          "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-olive",
+          "availability": "in-stock",
+          "ringSizes": [
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "id": "burgundy",
+          "sku": "IQB-ZL-BRG",
+          "colorName": {
+            "ar": "أحمر",
+            "en": "Burgundy"
+          },
+          "colorHex": "#431D1D",
+          "priceEgp": 1200,
+          "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-burgundy",
+          "availability": "low-stock",
+          "ringSizes": [
+            18,
+            20,
+            22
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/src/assets/images/concept_hero_monolith_1797930258001.jpg",
+          "alt": {
+            "ar": "تكوين معدني داكن يستحضر تصميم خاتم جود لايت",
+            "en": "Sculptural obsidian and gold ring study"
+          },
+          "style": "editorial"
+        },
+        {
+          "src": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "alt": {
+            "ar": "تفصيل ماكرو لمعدن مطفي ولمسة ذهبية مصقولة",
+            "en": "Macro seam of matte dark titanium and brushed gold"
+          },
+          "style": "editorial"
+        },
+        {
+          "src": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+          "alt": {
+            "ar": "مساحة معمارية هادئة يغمرها الضوء الذهبي",
+            "en": "Minimal architectural sanctuary bathed in golden light"
+          },
+          "style": "editorial"
+        }
+      ],
+      "highlights": [
+        {
+          "label": {
+            "ar": "الشاشة",
+            "en": "Display"
+          },
+          "value": {
+            "ar": "0.6 بوصة رقمية",
+            "en": "0.6\" OLED Digital"
+          }
+        },
+        {
+          "label": {
+            "ar": "البطارية",
+            "en": "Battery Life"
+          },
+          "value": {
+            "ar": "حتى يومين",
+            "en": "Up to 2 days"
+          }
+        },
+        {
+          "label": {
+            "ar": "التنبيهات",
+            "en": "Reminders"
+          },
+          "value": {
+            "ar": "5 صلوات يومياً",
+            "en": "5 daily prayers"
+          }
+        },
+        {
+          "label": {
+            "ar": "المتانة",
+            "en": "Protection"
+          },
+          "value": {
+            "ar": "مقاوم للماء والغبار",
+            "en": "Water & dust resistant"
+          }
+        }
+      ],
+      "featureStories": [
+        {
+          "id": "ring-counter",
+          "kicker": {
+            "ar": "عدّاد تسبيح ذكي",
+            "en": "Precision Counting"
+          },
+          "title": {
+            "ar": "لمسة واحدة، حضور كامل.",
+            "en": "A quiet click. Complete focus."
+          },
+          "description": {
+            "ar": "زر التسبيح المدمج مصمم لاستجابة واضحة ومريحة تتيح لك عدّ الأذكار دون الحاجة للنظر إلى الشاشة، مع عرض فوري للأرقام على شاشة OLED الساطعة.",
+            "en": "The recessed concentric button responds with calm tactile precision so you can keep count naturally without looking down. Numbers stay crisp on the integrated 0.6\" OLED screen."
+          },
+          "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "imageStyle": "editorial",
+          "tone": "dark"
+        },
+        {
+          "id": "ring-lifestyle",
+          "kicker": {
+            "ar": "مصمم لليوم بأكمله",
+            "en": "Everyday Poise"
+          },
+          "title": {
+            "ar": "رفيق خفيف لا يفرض حضوره.",
+            "en": "Subtle enough for every moment."
+          },
+          "description": {
+            "ar": "يتحمل تفاصيل يومك بفضل مقاومته للماء والغبار وبطاريته التي تدوم حتى يومين، ويُذكِّرك بهدوء بمواقيت الصلوات الخمس وأهداف التسبيح اليومية.",
+            "en": "Built for everyday wear with water and dust resistance and up to two days of battery life. Gentle reminders keep your five daily prayers and tasbih goals seamlessly aligned."
+          },
+          "image": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+          "imageStyle": "editorial",
+          "tone": "dark"
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "ar": "الموديل",
+            "en": "Model"
+          },
+          "value": {
+            "ar": "Zikr Ring Jood Lite",
+            "en": "Zikr Ring Jood Lite"
+          }
+        },
+        {
+          "label": {
+            "ar": "الشاشة",
+            "en": "Display"
+          },
+          "value": {
+            "ar": "شاشة رقمية OLED مقاس 0.6 بوصة",
+            "en": "0.6\" OLED digital display"
+          }
+        },
+        {
+          "label": {
+            "ar": "العدّاد",
+            "en": "Counter"
+          },
+          "value": {
+            "ar": "عدّاد تسبيح ذكي بزر لمسي مدمج",
+            "en": "Smart tasbih counter with tactile button"
+          }
+        },
+        {
+          "label": {
+            "ar": "التنبيهات",
+            "en": "Reminders"
+          },
+          "value": {
+            "ar": "تذكيرات مواقيت الصلوات الخمس + التسبيح",
+            "en": "5 daily prayer times & tasbih reminders"
+          }
+        },
+        {
+          "label": {
+            "ar": "عمر البطارية",
+            "en": "Battery"
+          },
+          "value": {
+            "ar": "تدوم حتى يومين (حسب الاستخدام)",
+            "en": "Up to 2 days (usage dependent)"
+          }
+        },
+        {
+          "label": {
+            "ar": "المقاومة",
+            "en": "Durability"
+          },
+          "value": {
+            "ar": "مقاوم للماء والغبار",
+            "en": "Water and dust resistant"
+          }
+        },
+        {
+          "label": {
+            "ar": "الاتصال",
+            "en": "App Sync"
+          },
+          "value": {
+            "ar": "متوافق مع تطبيق iQibla",
+            "en": "Compatible with iQibla companion app"
+          }
+        },
+        {
+          "label": {
+            "ar": "الضمان",
+            "en": "Warranty"
+          },
+          "value": {
+            "ar": "ضمان على القطعة نفسها (لا يشمل الفقد)",
+            "en": "Hardware warranty (excludes loss)"
+          }
+        }
+      ],
+      "specGroups": [
+        {
+          "id": "ring-design",
+          "icon": "layers",
+          "title": {
+            "ar": "التصميم والمقاسات",
+            "en": "Design & Fit"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "الموديل",
+                "en": "Model"
+              },
+              "value": {
+                "ar": "Zikr Ring Jood Lite",
+                "en": "Zikr Ring Jood Lite"
+              }
+            },
+            {
+              "label": {
+                "ar": "التشطيبات المتاحة",
+                "en": "Finishes"
+              },
+              "value": {
+                "ar": "جملي، أسود، أخضر، أحمر",
+                "en": "Camel, Obsidian, Olive, Burgundy"
+              }
+            },
+            {
+              "label": {
+                "ar": "المقاسات",
+                "en": "Ring Sizes"
+              },
+              "value": {
+                "ar": "18 / 20 / 22 ملم",
+                "en": "18 / 20 / 22 mm"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring-display",
+          "icon": "monitor",
+          "title": {
+            "ar": "الشاشة والتحكم",
+            "en": "Display & Control"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "الشاشة",
+                "en": "Display"
+              },
+              "value": {
+                "ar": "شاشة رقمية OLED مقاس 0.6 بوصة",
+                "en": "0.6\" OLED digital display"
+              }
+            },
+            {
+              "label": {
+                "ar": "التحكم",
+                "en": "Control"
+              },
+              "value": {
+                "ar": "عدّاد تسبيح ذكي بزر لمسي مدمج",
+                "en": "Integrated tactile tasbih button"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring-faith",
+          "icon": "compass",
+          "title": {
+            "ar": "الذكر والتنبيهات",
+            "en": "Faith Features"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "تنبيهات الصلاة",
+                "en": "Prayer Reminders"
+              },
+              "value": {
+                "ar": "مواقيت الصلوات الخمس يومياً",
+                "en": "5 daily prayer time alerts"
+              }
+            },
+            {
+              "label": {
+                "ar": "التسبيح",
+                "en": "Tasbih Tracking"
+              },
+              "value": {
+                "ar": "عدّ مستقل ومزامنة الأهداف عبر التطبيق",
+                "en": "Standalone counting with app sync"
+              }
+            },
+            {
+              "label": {
+                "ar": "اتجاه القبلة",
+                "en": "Qibla Direction"
+              },
+              "value": {
+                "ar": "عبر تطبيق iQibla",
+                "en": "Via iQibla companion app"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring-battery",
+          "icon": "battery",
+          "title": {
+            "ar": "البطارية والمتانة",
+            "en": "Battery & Durability"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "عمر البطارية",
+                "en": "Battery Life"
+              },
+              "value": {
+                "ar": "تدوم حتى يومين (حسب الاستخدام)",
+                "en": "Up to 2 days (usage dependent)"
+              }
+            },
+            {
+              "label": {
+                "ar": "المقاومة",
+                "en": "Protection"
+              },
+              "value": {
+                "ar": "مقاوم للماء والغبار",
+                "en": "Water and dust resistant"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring-sync",
+          "icon": "smartphone",
+          "title": {
+            "ar": "التوافق والضمان",
+            "en": "Connectivity & Warranty"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "التطبيق المرافق",
+                "en": "Companion App"
+              },
+              "value": {
+                "ar": "متوافق مع تطبيق iQibla",
+                "en": "Compatible with iQibla app"
+              }
+            },
+            {
+              "label": {
+                "ar": "الضمان",
+                "en": "Warranty"
+              },
+              "value": {
+                "ar": "ضمان على القطعة نفسها (لا يشمل الفقد)",
+                "en": "Hardware warranty (excludes loss)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ring-box",
+          "icon": "package",
+          "title": {
+            "ar": "محتويات العلبة",
+            "en": "In the Box"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "الجهاز",
+                "en": "Device"
+              },
+              "value": {
+                "ar": "خاتم Zikr Ring Jood Lite",
+                "en": "Zikr Ring Jood Lite device"
+              }
+            },
+            {
+              "label": {
+                "ar": "الملحقات",
+                "en": "Included"
+              },
+              "value": {
+                "ar": "كابل الشحن ودليل الاستخدام السريع",
+                "en": "Charging cable & quick start guide"
+              }
+            }
+          ]
+        }
+      ],
+      "inTheBox": [
+        {
+          "ar": "خاتم Zikr Ring Jood Lite",
+          "en": "Zikr Ring Jood Lite device"
+        },
+        {
+          "ar": "كابل الشحن المغناطيسي",
+          "en": "Charging cable"
+        },
+        {
+          "ar": "دليل الاستخدام السريع",
+          "en": "Quick start guide"
+        }
+      ],
+      "compatibleAccessoryIds": [
+        "iqibla-magnetic-cable",
+        "zikr-ring-presentation-case"
+      ],
+      "relatedProductIds": [
+        "qwatch-s6-lite"
+      ],
+      "faqs": [
+        {
+          "question": {
+            "ar": "كيف أختار المقاس المناسب؟",
+            "en": "How do I select the right ring size?"
+          },
+          "answer": {
+            "ar": "يتوفر الخاتم بمقاسات 18 و20 و22 ملم. يمكنك قياس محيط الإصبع باستخدام خيط رفيع ثم مقارنته بالقطر الداخلي المريح لك.",
+            "en": "The ring is available in 18, 20, and 22 mm inner diameter options. Measure your preferred finger circumference with a strip of paper to pick the closest comfortable fit."
+          }
+        },
+        {
+          "question": {
+            "ar": "هل يعمل الخاتم بدون الهاتف؟",
+            "en": "Does the ring work without my phone nearby?"
+          },
+          "answer": {
+            "ar": "نعم، يعمل عدّاد التسبيح والشاشة الرقمية بشكل مستقل تماماً، وتُزامن بياناتك مع تطبيق iQibla عند الاتصال.",
+            "en": "Yes. Counting and the OLED display work completely independently; counts and prayer schedules sync whenever you connect to the iQibla app."
+          }
+        },
+        {
+          "question": {
+            "ar": "ماذا يشمل الضمان؟",
+            "en": "What does the warranty cover?"
+          },
+          "answer": {
+            "ar": "الضمان يغطي عيوب الصناعة في القطعة نفسها، ولا يشمل الفقد أو سوء الاستخدام.",
+            "en": "Warranty covers manufacturing defects on the device itself and does not cover loss or physical misuse."
+          }
+        }
+      ],
+      "comparisonData": {
+        "display": {
+          "ar": "0.6 بوصة OLED رقمية",
+          "en": "0.6\" OLED Digital"
+        },
+        "battery": {
+          "ar": "حتى يومين",
+          "en": "Up to 2 days"
+        },
+        "prayerReminders": {
+          "ar": "نعم — الصلوات الخمس",
+          "en": "Yes — 5 daily prayers"
+        },
+        "qiblaCompass": {
+          "ar": "عبر تطبيق iQibla",
+          "en": "Via iQibla App"
+        },
+        "tasbihCounter": {
+          "ar": "مدمج — زر لمسي مباشر",
+          "en": "Built-in tactile button"
+        },
+        "healthTracking": {
+          "ar": "غير متوفر",
+          "en": "Not included"
+        },
+        "waterResistance": {
+          "ar": "مقاوم للماء والغبار",
+          "en": "Water & dust resistant"
+        },
+        "companionApp": {
+          "ar": "تطبيق iQibla",
+          "en": "iQibla App"
+        },
+        "idealFor": {
+          "ar": "التسبيح اليومي الهادئ وخفة الارتداء",
+          "en": "Dedicated daily tasbih and featherlight wear"
+        }
+      },
+      "sortOrder": 0,
+      "visible": true,
+      "experienceChapters": [
+        {
+          "id": "chapter-tactile",
+          "layout": "split-dark",
+          "kicker": {
+            "ar": "العدّ اللمسي",
+            "en": "Tactile Precision"
+          },
+          "title": {
+            "ar": "لمسة واحدة. حضور كامل.",
+            "en": "A quiet press. Unbroken focus."
+          },
+          "body": {
+            "ar": "استجابة الزر المدمج تتيح لك عدّ التسبيح بثبات وهدوء دون الحاجة لإبعاد نظرك، مع عرض رقمي واضح على شاشة OLED مقاس 0.6 بوصة.",
+            "en": "The concentric button answers every count with composed tactile feedback so you can stay present without looking down, paired with crisp 0.6\" OLED legibility."
+          },
+          "metric": {
+            "ar": "0.6″ OLED",
+            "en": "0.6″ OLED"
+          },
+          "image": "/src/assets/images/prod_ring_tactile_light_1797931733611.jpg",
+          "alt": {
+            "ar": "تفصيل ماكرو لزر لمسي داكن مع حافة ذهبية مصقولة",
+            "en": "Concentric matte titanium tactile surface with brushed gold hairline"
+          }
+        },
+        {
+          "id": "chapter-resilience",
+          "layout": "full-dark",
+          "kicker": {
+            "ar": "المقاومة اليومية",
+            "en": "Everyday Resilience"
+          },
+          "title": {
+            "ar": "مصمم ليتحمل تفاصيل يومك.",
+            "en": "Built for water, dust, and daily rhythm."
+          },
+          "body": {
+            "ar": "مقاومة موثوقة للماء والغبار تمنحك راحة بال كاملة أثناء الوضوء والتنقل، مع بطارية تدوم حتى يومين من الاستخدام اليومي.",
+            "en": "Water and dust resistance give you confidence through daily ablution and movement, supported by up to two days of battery life between charges."
+          },
+          "metric": {
+            "ar": "حتى يومين",
+            "en": "Up to 2 days"
+          },
+          "image": "/src/assets/images/prod_ring_water_droplets_1797931734649.jpg",
+          "alt": {
+            "ar": "قطرات ماء نقية على سطح معدني داكن ولمسة ذهبية",
+            "en": "Crystalline water droplets beading on dark matte titanium and gold inlay"
+          }
+        },
+        {
+          "id": "chapter-craft",
+          "layout": "centered-dark",
+          "kicker": {
+            "ar": "التصميم والخامات",
+            "en": "Form & Material"
+          },
+          "title": {
+            "ar": "توازن الظل بالذهب المصقول.",
+            "en": "Where dark metal meets satin gold."
+          },
+          "body": {
+            "ar": "أربعة ألوان هادئة — جملي، أسود، أخضر، وأحمر — بثلاثة مقاسات (18، 20، 22 ملم) لتناسب ذوقك ومقاس إصبعك بدقة.",
+            "en": "Four restrained finishes — Camel, Obsidian, Olive, and Burgundy — in three inner sizes (18, 20, and 22 mm) crafted for all-day comfort."
+          },
+          "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "alt": {
+            "ar": "تكبير ماكرو لالتقاء المعدن الداكن بالذهب المصقول",
+            "en": "Architectural macro view where dark metal meets brushed champagne gold"
+          }
+        },
+        {
+          "id": "chapter-sanctuary",
+          "layout": "ambient-dark",
+          "kicker": {
+            "ar": "السكينة والتكامل",
+            "en": "Quiet Connection"
+          },
+          "title": {
+            "ar": "ذكر مستقل. ومزامنة سلسة.",
+            "en": "Independent when you pray. Connected when you sync."
+          },
+          "body": {
+            "ar": "يعمل عدّاد التسبيح بشكل مستقل دون الهاتف، ويزامن أذكارك ومواقيت الصلوات الخمس مع تطبيق iQibla بكل بساطة.",
+            "en": "Count freely without keeping your phone in hand. Daily counts and five-prayer reminders sync seamlessly whenever you open the iQibla app."
+          },
+          "image": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+          "alt": {
+            "ar": "ضوء ذهبي هادئ ينعكس داخل مساحة معمارية صامتة",
+            "en": "Golden light drifting across a minimalist stone sanctuary"
+          },
+          "filmCaption": {
+            "ar": "ضوء ذهبي يتسلل بهدوء مع إيقاع الصلوات الخمس.",
+            "en": "A quiet golden beam drifting through minimalist architecture."
+          }
+        }
+      ],
+      "experienceClosingTitle": {
+        "ar": "اجعله رفيق ذكرك اليومي.",
+        "en": "Make remembrance effortless."
+      },
+      "experienceClosingBody": {
+        "ar": "اختر لونك ومقاسك واطلب مباشرة بالدفع عند الاستلام في جميع محافظات مصر.",
+        "en": "Choose your finish and size with Cash on Delivery across Egypt."
+      }
+    },
+    {
+      "id": "qwatch-s6-lite",
+      "slug": "qwatch-s6-lite",
+      "category": "qwatch",
+      "featured": true,
+      "code": "02 · Qwatch S6 Lite",
+      "storyRoute": {
+        "name": "qwatch"
+      },
+      "name": {
+        "ar": "ساعة كيو وتش اس 6",
+        "en": "Qwatch S6 Lite"
+      },
+      "tagline": {
+        "ar": "وقتك. إيمانك. قبلتك.",
+        "en": "Your time. Your faith. Your Qibla."
+      },
+      "shortDescription": {
+        "ar": "ساعة ذكية بشاشة AMOLED مقاس 1.78 بوصة، بوصلة قبلة، تذكيرات صلاة وأذكار، ومتابعة صحية.",
+        "en": "1.78\" AMOLED smartwatch with Qibla compass, prayer and Azkar reminders, and daily health tracking."
+      },
+      "editorialIntro": {
+        "ar": "ساعة تواكب يومك وتُقرّبك من ربك. تجمع كيو وتش اس 6 بين شاشة AMOLED عالية الوضوح، بوصلة دقيقة لاتجاه القبلة، تنبيهات مواقيت الصلوات الخمس، ومراقبة معدل ضربات القلب ومستوى الأكسجين في الدم.",
+        "en": "A timepiece built to move through your day with quiet clarity. Qwatch S6 Lite pairs a vibrant 1.78\" AMOLED display with a Qibla direction compass, five daily prayer reminders, Azkar alerts, and continuous heart rate and SpO2 monitoring."
+      },
+      "badge": {
+        "ar": "إصدار متميز",
+        "en": "Flagship Watch"
+      },
+      "variants": [
+        {
+          "id": "obsidian",
+          "sku": "IQB-QS6-BLK",
+          "colorName": {
+            "ar": "أسود",
+            "en": "Obsidian"
+          },
+          "colorHex": "#484848",
+          "priceEgp": 1899,
+          "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-obsidian",
+          "availability": "in-stock"
+        },
+        {
+          "id": "grey",
+          "sku": "IQB-QS6-GRY",
+          "colorName": {
+            "ar": "رمادي",
+            "en": "Grey"
+          },
+          "colorHex": "#97948C",
+          "priceEgp": 1899,
+          "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-grey",
+          "availability": "in-stock"
+        },
+        {
+          "id": "pink",
+          "sku": "IQB-QS6-PNK",
+          "colorName": {
+            "ar": "وردي",
+            "en": "Pink"
+          },
+          "colorHex": "#D6C7BB",
+          "priceEgp": 1899,
+          "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-pink",
+          "availability": "in-stock"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "alt": {
+            "ar": "تكوين معماري من الزجاج المدخن وحواف ذهبية على حجر جيري",
+            "en": "Architectural smoked glass prism over sunlit alabaster"
+          },
+          "style": "editorial"
+        },
+        {
+          "src": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+          "alt": {
+            "ar": "حلقات نحاسية ذهبية وأقراص زجاجية تعبر عن تناغم المنظومة",
+            "en": "Concentric brushed brass rings and smoked glass discs"
+          },
+          "style": "editorial"
+        }
+      ],
+      "highlights": [
+        {
+          "label": {
+            "ar": "الشاشة",
+            "en": "Display"
+          },
+          "value": {
+            "ar": "1.78 بوصة AMOLED",
+            "en": "1.78\" AMOLED"
+          }
+        },
+        {
+          "label": {
+            "ar": "البطارية",
+            "en": "Battery Life"
+          },
+          "value": {
+            "ar": "حتى 4 أيام",
+            "en": "Up to 4 days"
+          }
+        },
+        {
+          "label": {
+            "ar": "القبلة والصلاة",
+            "en": "Faith Tools"
+          },
+          "value": {
+            "ar": "بوصلة + 5 صلوات",
+            "en": "Qibla + 5 prayers"
+          }
+        },
+        {
+          "label": {
+            "ar": "الصحة",
+            "en": "Vitals"
+          },
+          "value": {
+            "ar": "نبض القلب والأكسجين",
+            "en": "Heart rate & SpO2"
+          }
+        }
+      ],
+      "featureStories": [
+        {
+          "id": "watch-display",
+          "kicker": {
+            "ar": "وضوح في كل نظرة",
+            "en": "1.78\" AMOLED Display"
+          },
+          "title": {
+            "ar": "وقت الصلاة واضح، والتفاصيل أنيقة.",
+            "en": "Clarity tuned for every hour."
+          },
+          "description": {
+            "ar": "شاشة AMOLED مقاس 1.78 بوصة تمنحك تبايناً عميقاً وقراءة مريحة للوقت المتبقي للصلاة القادمة واتجاه القبلة والأذكار اليومية.",
+            "en": "An edge-curved 1.78\" AMOLED panel renders deep blacks, the countdown to your next prayer, and daily Azkar reminders with effortless legibility indoors and outdoors."
+          },
+          "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "imageStyle": "editorial",
+          "tone": "light"
+        },
+        {
+          "id": "watch-harmony",
+          "kicker": {
+            "ar": "توازن اليوم والصحة",
+            "en": "Faith Meets Wellness"
+          },
+          "title": {
+            "ar": "متابعة صحية بهدوء دون ضجيج.",
+            "en": "Quiet insight into your daily wellbeing."
+          },
+          "description": {
+            "ar": "راقب معدل ضربات القلب ومستوى الأكسجين في الدم إلى جانب تذكيرات الأذكار ومواقيت الصلاة، مع بطارية تصمد حتى 4 أيام متواصلة.",
+            "en": "Monitor heart rate and blood oxygen levels alongside Qibla guidance and gentle Azkar cues, supported by up to four days of battery life between charges."
+          },
+          "image": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+          "imageStyle": "editorial",
+          "tone": "light"
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "ar": "الموديل",
+            "en": "Model"
+          },
+          "value": {
+            "ar": "Qwatch S6 Lite",
+            "en": "Qwatch S6 Lite"
+          }
+        },
+        {
+          "label": {
+            "ar": "الشاشة",
+            "en": "Display"
+          },
+          "value": {
+            "ar": "AMOLED مقاس 1.78 بوصة",
+            "en": "1.78\" AMOLED display"
+          }
+        },
+        {
+          "label": {
+            "ar": "القبلة",
+            "en": "Qibla"
+          },
+          "value": {
+            "ar": "بوصلة اتجاه القبلة مدمجة",
+            "en": "Built-in Qibla direction compass"
+          }
+        },
+        {
+          "label": {
+            "ar": "الصلوات والأذكار",
+            "en": "Reminders"
+          },
+          "value": {
+            "ar": "تنبيهات الصلوات الخمس + تذكير بالأذكار",
+            "en": "5 daily prayers & Azkar reminders"
+          }
+        },
+        {
+          "label": {
+            "ar": "الصحة والحيوية",
+            "en": "Health Sensors"
+          },
+          "value": {
+            "ar": "مراقبة معدل ضربات القلب والأكسجين في الدم",
+            "en": "Heart rate & blood oxygen (SpO2)"
+          }
+        },
+        {
+          "label": {
+            "ar": "عمر البطارية",
+            "en": "Battery"
+          },
+          "value": {
+            "ar": "تدوم حتى 4 أيام",
+            "en": "Up to 4 days"
+          }
+        },
+        {
+          "label": {
+            "ar": "التحكم",
+            "en": "Control"
+          },
+          "value": {
+            "ar": "شاشة لمس + زر تاج جانبي",
+            "en": "Touch display + side digital crown"
+          }
+        },
+        {
+          "label": {
+            "ar": "الضمان",
+            "en": "Warranty"
+          },
+          "value": {
+            "ar": "ضمان على القطعة نفسها (لا يشمل الفقد)",
+            "en": "Hardware warranty (excludes loss)"
+          }
+        }
+      ],
+      "specGroups": [
+        {
+          "id": "watch-design",
+          "icon": "layers",
+          "title": {
+            "ar": "التصميم والتشطيبات",
+            "en": "Design & Finishes"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "الموديل",
+                "en": "Model"
+              },
+              "value": {
+                "ar": "Qwatch S6 Lite",
+                "en": "Qwatch S6 Lite"
+              }
+            },
+            {
+              "label": {
+                "ar": "الألوان المتاحة",
+                "en": "Finishes"
+              },
+              "value": {
+                "ar": "أسود، رمادي، وردي",
+                "en": "Obsidian, Grey, Pink"
+              }
+            },
+            {
+              "label": {
+                "ar": "التحكم",
+                "en": "Controls"
+              },
+              "value": {
+                "ar": "شاشة لمس + زر تاج جانبي",
+                "en": "Touch display + side digital crown"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-display",
+          "icon": "monitor",
+          "title": {
+            "ar": "الشاشة والوضوح",
+            "en": "Display"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "النوع والمقاس",
+                "en": "Panel"
+              },
+              "value": {
+                "ar": "AMOLED مقاس 1.78 بوصة",
+                "en": "1.78\" AMOLED display"
+              }
+            },
+            {
+              "label": {
+                "ar": "العرض",
+                "en": "Clarity"
+              },
+              "value": {
+                "ar": "تباين عميق لقراءة مواقيت الصلاة والأذكار",
+                "en": "High-contrast prayer countdown & Azkar view"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-faith",
+          "icon": "compass",
+          "title": {
+            "ar": "الصلاة والقبلة والأذكار",
+            "en": "Faith Features"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "بوصلة القبلة",
+                "en": "Qibla Compass"
+              },
+              "value": {
+                "ar": "مدمجة مباشرة على المعصم",
+                "en": "Built-in on wrist"
+              }
+            },
+            {
+              "label": {
+                "ar": "تنبيهات الصلاة",
+                "en": "Prayer Reminders"
+              },
+              "value": {
+                "ar": "الصلوات الخمس يومياً + تذكير بالأذكار",
+                "en": "5 daily prayers & Azkar reminders"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-wellness",
+          "icon": "sparkles",
+          "title": {
+            "ar": "الصحة والحيوية",
+            "en": "Wellness Sensors"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "معدل نبض القلب",
+                "en": "Heart Rate"
+              },
+              "value": {
+                "ar": "مراقبة يومية لنبض القلب",
+                "en": "Continuous daily heart rate tracking"
+              }
+            },
+            {
+              "label": {
+                "ar": "الأكسجين في الدم",
+                "en": "Blood Oxygen"
+              },
+              "value": {
+                "ar": "قياس مستوى الأكسجين (SpO2)",
+                "en": "Blood oxygen (SpO2) monitoring"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-battery",
+          "icon": "battery",
+          "title": {
+            "ar": "البطارية والاستخدام اليومي",
+            "en": "Battery & Durability"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "عمر البطارية",
+                "en": "Battery Life"
+              },
+              "value": {
+                "ar": "تدوم حتى 4 أيام",
+                "en": "Up to 4 days"
+              }
+            },
+            {
+              "label": {
+                "ar": "المتانة",
+                "en": "Everyday Protection"
+              },
+              "value": {
+                "ar": "مناسبة للاستخدام اليومي ورذاذ الماء",
+                "en": "Everyday splash protection"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-sync",
+          "icon": "smartphone",
+          "title": {
+            "ar": "التوافق والضمان",
+            "en": "Connectivity & Warranty"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "التطبيق المرافق",
+                "en": "Companion App"
+              },
+              "value": {
+                "ar": "تطبيق iQibla",
+                "en": "iQibla companion app"
+              }
+            },
+            {
+              "label": {
+                "ar": "الضمان",
+                "en": "Warranty"
+              },
+              "value": {
+                "ar": "ضمان على القطعة نفسها (لا يشمل الفقد)",
+                "en": "Hardware warranty (excludes loss)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "watch-box",
+          "icon": "package",
+          "title": {
+            "ar": "محتويات العلبة",
+            "en": "In the Box"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "الجهاز",
+                "en": "Device"
+              },
+              "value": {
+                "ar": "ساعة Qwatch S6 Lite مع السوار الأصلي",
+                "en": "Qwatch S6 Lite with silicone strap"
+              }
+            },
+            {
+              "label": {
+                "ar": "الملحقات",
+                "en": "Included"
+              },
+              "value": {
+                "ar": "كابل الشحن المغناطيسي ودليل البدء السريع",
+                "en": "Magnetic charging cable & quick start guide"
+              }
+            }
+          ]
+        }
+      ],
+      "inTheBox": [
+        {
+          "ar": "ساعة Qwatch S6 Lite مع السوار الأصلي",
+          "en": "Qwatch S6 Lite with silicone strap"
+        },
+        {
+          "ar": "كابل الشحن المغناطيسي",
+          "en": "Magnetic charging cable"
+        },
+        {
+          "ar": "دليل البدء السريع",
+          "en": "Quick start guide"
+        }
+      ],
+      "compatibleAccessoryIds": [
+        "iqibla-magnetic-cable",
+        "qwatch-silicone-strap"
+      ],
+      "relatedProductIds": [
+        "zikr-ring-jood-lite"
+      ],
+      "faqs": [
+        {
+          "question": {
+            "ar": "كم تدوم بطارية كيو وتش اس 6؟",
+            "en": "How long does the Qwatch S6 Lite battery last?"
+          },
+          "answer": {
+            "ar": "تدوم البطارية حتى 4 أيام من الاستخدام اليومي المعتاد حسب سطوع الشاشة وتكرار التنبيهات.",
+            "en": "Battery life reaches up to 4 days of typical daily use depending on screen brightness and notification frequency."
+          }
+        },
+        {
+          "question": {
+            "ar": "هل الساعة متوافقة مع تطبيق iQibla؟",
+            "en": "Does it pair with the iQibla app?"
+          },
+          "answer": {
+            "ar": "نعم، تتكامل مع تطبيق iQibla لمزامنة مواقيت الصلاة حسب موقعك واتجاه القبلة والأذكار.",
+            "en": "Yes. It connects directly with the iQibla app to sync location-accurate prayer times, Qibla direction, and Azkar preferences."
+          }
+        }
+      ],
+      "comparisonData": {
+        "display": {
+          "ar": "1.78 بوصة AMOLED",
+          "en": "1.78\" AMOLED"
+        },
+        "battery": {
+          "ar": "حتى 4 أيام",
+          "en": "Up to 4 days"
+        },
+        "prayerReminders": {
+          "ar": "نعم — الصلوات الخمس",
+          "en": "Yes — 5 daily prayers"
+        },
+        "qiblaCompass": {
+          "ar": "مدمجة على المعصم",
+          "en": "Built-in on wrist"
+        },
+        "tasbihCounter": {
+          "ar": "تذكير بالأذكار",
+          "en": "Azkar reminders"
+        },
+        "healthTracking": {
+          "ar": "نبض القلب والأكسجين (SpO2)",
+          "en": "Heart rate & SpO2"
+        },
+        "waterResistance": {
+          "ar": "للاستخدام اليومي",
+          "en": "Everyday splash protection"
+        },
+        "companionApp": {
+          "ar": "تطبيق iQibla",
+          "en": "iQibla App"
+        },
+        "idealFor": {
+          "ar": "تجربة شاملة تجمع الصلاة والقبلة والصحة",
+          "en": "All-in-one prayer, Qibla, and daily wellness"
+        }
+      },
+      "sortOrder": 1,
+      "visible": true,
+      "experienceChapters": [
+        {
+          "id": "chapter-amoled",
+          "layout": "full-dark",
+          "kicker": {
+            "ar": "شاشة 1.78 بوصة AMOLED",
+            "en": "1.78″ AMOLED Display"
+          },
+          "title": {
+            "ar": "وضوح عميق في كل ساعة.",
+            "en": "Deep contrast for every glance."
+          },
+          "body": {
+            "ar": "تمنحك شاشة AMOLED مقاس 1.78 بوصة قراءة مريحة للوقت المتبقي للصلاة القادمة والأذكار اليومية بتباين واضح ليلاً ونهاراً.",
+            "en": "Edge-curved 1.78\" AMOLED clarity renders deep obsidian blacks, live prayer countdowns, and daily Azkar reminders effortlessly day and night."
+          },
+          "metric": {
+            "ar": "1.78″ AMOLED",
+            "en": "1.78″ AMOLED"
+          },
+          "image": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+          "alt": {
+            "ar": "زجاج ياقوتي مدخن بانكسارات ضوئية دافئة",
+            "en": "Curved smoked sapphire glass refracting warm champagne light"
+          }
+        },
+        {
+          "id": "chapter-compass",
+          "layout": "split-dark",
+          "reverse": true,
+          "kicker": {
+            "ar": "بوصلة القبلة",
+            "en": "Built-in Qibla Compass"
+          },
+          "title": {
+            "ar": "اتجاهك واضح أينما كنت.",
+            "en": "Guidance anchored to your wrist."
+          },
+          "body": {
+            "ar": "توجيه مباشر نحو القبلة على شاشة ساعتك دون الحاجة لفتح الهاتف، مع تنبيهات دقيقة لمواقيت الصلوات الخمس وأذكار الصباح والمساء.",
+            "en": "Check Qibla direction immediately from your wrist without reaching for your phone, paired with discreet five-prayer and Azkar alerts."
+          },
+          "metric": {
+            "ar": "360° Qibla",
+            "en": "360° Qibla"
+          },
+          "image": "/src/assets/images/prod_watch_compass_brass_1797931736934.jpg",
+          "alt": {
+            "ar": "بوصلة نحاسية ذهبية مصقولة فوق حجر بازلتي داكن",
+            "en": "Precision brushed gold compass ring over dark basalt stone"
+          }
+        },
+        {
+          "id": "chapter-wellness",
+          "layout": "centered-dark",
+          "kicker": {
+            "ar": "العافية اليومية",
+            "en": "Calm Wellness"
+          },
+          "title": {
+            "ar": "معرفة هادئة بنبضك وحيويتك.",
+            "en": "Quiet insight into heart rate and SpO2."
+          },
+          "body": {
+            "ar": "راقب معدل ضربات القلب ومستوى الأكسجين في الدم بهدوء طوال اليوم، مع تحكم سلس عبر شاشة اللمس وزر التاج الجانبي.",
+            "en": "Keep track of daily heart rate and blood oxygen (SpO2) alongside touch and side digital crown controls, lasting up to four days on a single charge."
+          },
+          "metric": {
+            "ar": "HR & SpO₂",
+            "en": "HR & SpO₂"
+          },
+          "image": "/src/assets/images/prod_watch_wellness_pulse_1797931735612.jpg",
+          "alt": {
+            "ar": "موجة زجاجية دافئة تعبر عن التوازن والحيوية الهادئة",
+            "en": "Translucent champagne glass ribbon gliding over calm obsidian slate"
+          }
+        },
+        {
+          "id": "chapter-ecosystem",
+          "layout": "ambient-light",
+          "kicker": {
+            "ar": "تطبيق iQibla",
+            "en": "Unified Ecosystem"
+          },
+          "title": {
+            "ar": "تزامن مستمر مع يومك.",
+            "en": "In quiet sync with the iQibla app."
+          },
+          "body": {
+            "ar": "يتكامل تطبيق iQibla مع ساعتك لتحديث مواقيت الصلاة حسب موقعك وتنسيق أذكارك اليومية في تجربة واحدة منظمة.",
+            "en": "Pair seamlessly with the iQibla app to sync location-accurate prayer times, Qibla alignment, and personal Azkar preferences."
+          },
+          "image": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+          "alt": {
+            "ar": "حلقات ذهبية متحدة المركز ترمز لتكامل منظومة iQibla",
+            "en": "Concentric brushed brass rings symbolizing connected harmony"
+          }
+        }
+      ],
+      "experienceClosingTitle": {
+        "ar": "اختبر وضوح الوقت والقبلة.",
+        "en": "Clarity tuned for every hour."
+      },
+      "experienceClosingBody": {
+        "ar": "متوفرة بثلاثة ألوان — أسود، رمادي، ووردي — مع الدفع عند الاستلام داخل مصر.",
+        "en": "Available in Obsidian, Grey, and Pink with Cash on Delivery across Egypt."
+      }
+    },
+    {
+      "id": "iqibla-magnetic-cable",
+      "slug": "iqibla-magnetic-cable",
+      "category": "accessory",
+      "featured": false,
+      "code": "04 · Essential Accessory",
+      "storyRoute": {
+        "name": "product",
+        "slug": "iqibla-magnetic-cable"
+      },
+      "name": {
+        "ar": "كابل شحن إضافي",
+        "en": "Spare Charging Cable"
+      },
+      "tagline": {
+        "ar": "للمكتب أو السفر.",
+        "en": "Keep a spare for travel or the desk."
+      },
+      "shortDescription": {
+        "ar": "كابل شحن مغناطيسي احتياطي (عنصر مهيأ لعرض قسم الإكسسوارات — السعر قابل للتحديث).",
+        "en": "Configurable placeholder accessory listing ready for official iQibla Egypt SKU pricing."
+      },
+      "editorialIntro": {
+        "ar": "أضف كابل شحن إضافي لحقيبة سفرك أو مكتبك لتبقى أجهزتك جاهزة دائماً. تم إعداد هذا المنتج كنموذج واضح لقسم الإكسسوارات لحين تزويده بتفاصيل التوافق والأسعار الرسمية من قاعدة البيانات.",
+        "en": "Keep your devices ready wherever the day takes you. This accessory slot is structured for direct SKU replacement once official Egypt accessory pricing and compatibility feeds are connected."
+      },
+      "badge": {
+        "ar": "إكسسوار تجريبي",
+        "en": "Demo Item"
+      },
+      "isDemoPricing": true,
+      "variants": [
+        {
+          "id": "standard-black",
+          "sku": "IQB-ACC-CHG",
+          "colorName": {
+            "ar": "أسود",
+            "en": "Obsidian"
+          },
+          "colorHex": "#191919",
+          "priceEgp": 249,
+          "image": "/src/assets/images/prod_accessory_studio_still_1797931738285.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-obsidian",
+          "availability": "coming-soon"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/src/assets/images/prod_accessory_studio_still_1797931738285.jpg",
+          "alt": {
+            "ar": "قرص شحن مغناطيسي وكابل مضفر على حجر الترافرتين",
+            "en": "Minimalist magnetic charging puck and braided cable on travertine"
+          },
+          "style": "editorial"
+        }
+      ],
+      "highlights": [
+        {
+          "label": {
+            "ar": "الحالة",
+            "en": "Availability"
+          },
+          "value": {
+            "ar": "يتوفر قريباً",
+            "en": "Coming Soon"
+          }
+        },
+        {
+          "label": {
+            "ar": "النوع",
+            "en": "Category"
+          },
+          "value": {
+            "ar": "شاحن احتياطي",
+            "en": "Spare Charger"
+          }
+        }
+      ],
+      "featureStories": [],
+      "specs": [
+        {
+          "label": {
+            "ar": "نوع العنصر",
+            "en": "Listing Type"
+          },
+          "value": {
+            "ar": "إكسسوار مهيأ للربط بقاعدة البيانات",
+            "en": "Structured accessory placeholder"
+          }
+        },
+        {
+          "label": {
+            "ar": "التسعير",
+            "en": "Pricing"
+          },
+          "value": {
+            "ar": "سعر تقديري قابل للتعديل",
+            "en": "Configurable demo price"
+          }
+        }
+      ],
+      "specGroups": [
+        {
+          "id": "cable-overview",
+          "icon": "battery",
+          "title": {
+            "ar": "معلومات الإكسسوار",
+            "en": "Accessory Details"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "نوع العنصر",
+                "en": "Listing Type"
+              },
+              "value": {
+                "ar": "إكسسوار مهيأ للربط بقاعدة البيانات",
+                "en": "Structured accessory placeholder"
+              }
+            },
+            {
+              "label": {
+                "ar": "الحالة",
+                "en": "Availability"
+              },
+              "value": {
+                "ar": "يتوفر قريباً",
+                "en": "Coming Soon"
+              }
+            },
+            {
+              "label": {
+                "ar": "التسعير",
+                "en": "Pricing"
+              },
+              "value": {
+                "ar": "سعر تقديري قابل للتعديل (249 ج.م)",
+                "en": "Configurable demo price (249 EGP)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cable-compat",
+          "icon": "smartphone",
+          "title": {
+            "ar": "الأجهزة المرتبطة",
+            "en": "Device Compatibility"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "خواتم وساعات iQibla",
+                "en": "iQibla Lineup"
+              },
+              "value": {
+                "ar": "Zikr Ring Jood Lite / Qwatch S6 Lite (حسب الإصدار الرسمي)",
+                "en": "Zikr Ring Jood Lite / Qwatch S6 Lite (pending final SKU)"
+              }
+            }
+          ]
+        }
+      ],
+      "inTheBox": [
+        {
+          "ar": "كابل شحن احتياطي (حسب الإصدار الرسمي)",
+          "en": "Spare charging cable (final SKU upon backend sync)"
+        }
+      ],
+      "compatibleAccessoryIds": [],
+      "relatedProductIds": [
+        "zikr-ring-jood-lite",
+        "qwatch-s6-lite"
+      ],
+      "faqs": [],
+      "sortOrder": 2,
+      "visible": true,
+      "experienceChapters": [
+        {
+          "id": "chapter-acc-material",
+          "layout": "split-dark",
+          "kicker": {
+            "ar": "تفاصيل التصميم",
+            "en": "Material Study"
+          },
+          "title": {
+            "ar": "تكامل بسيط مع خامات أجهزتك.",
+            "en": "Designed to match your iQibla hardware."
+          },
+          "body": {
+            "ar": "سيتم تحديث تفاصيل الطول والتوافق الدقيق والسعر الرسمي فور ربط الإكسسوار بقاعدة بيانات المتجر.",
+            "en": "Final cable length, compatibility confirmation, and official pricing will activate automatically once synced with inventory."
+          },
+          "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+          "alt": {
+            "ar": "تفصيل ماكرو للمعدن المطفي والذهب",
+            "en": "Matte dark metal and brushed gold detail"
+          }
+        }
+      ],
+      "experienceClosingTitle": {
+        "ar": "استكشف الأجهزة المتوفرة الآن.",
+        "en": "Explore devices available today."
+      },
+      "experienceClosingBody": {
+        "ar": "خاتم جود لايت وساعة كيو وتش اس 6 متوفران للطلب المباشر بالدفع عند الاستلام.",
+        "en": "Zikr Ring Jood Lite and Qwatch S6 Lite are ready to order with Cash on Delivery."
+      }
+    },
+    {
+      "id": "zikr-ring-presentation-case",
+      "slug": "zikr-ring-presentation-case",
+      "category": "accessory",
+      "featured": false,
+      "code": "05 · Gift Presentation",
+      "storyRoute": {
+        "name": "product",
+        "slug": "zikr-ring-presentation-case"
+      },
+      "name": {
+        "ar": "علبة حفظ وإهداء أنيقة",
+        "en": "Presentation & Gift Case"
+      },
+      "tagline": {
+        "ar": "لحفظ الخاتم أو تقديمه كهدية.",
+        "en": "Elevated storage for daily keeping or gifting."
+      },
+      "shortDescription": {
+        "ar": "علبة مبطنة مخصصة لخاتم iQibla (قيد الإدراج — مهيأة للربط بالمخزون الفعلي).",
+        "en": "Structured accessory slot for an official iQibla gift case (coming soon)."
+      },
+      "editorialIntro": {
+        "ar": "تفاصيل التقديم تكتمل بها قيمة الهدية. صُممت هذه الصفحة لإبراز الإكسسوارات الرسمية فور توفرها عبر المتجر.",
+        "en": "Every meaningful gift deserves a quiet, considered presentation. Prepared in the catalog architecture for seamless activation once official stock arrives."
+      },
+      "badge": {
+        "ar": "قريباً",
+        "en": "Coming Soon"
+      },
+      "isDemoPricing": true,
+      "variants": [
+        {
+          "id": "sand",
+          "sku": "IQB-ACC-BOX",
+          "colorName": {
+            "ar": "رملي",
+            "en": "Warm Sand"
+          },
+          "colorHex": "#C8B99E",
+          "priceEgp": 350,
+          "image": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-camel",
+          "availability": "coming-soon"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+          "alt": {
+            "ar": "تقديم هادئ على سطح حجر الترافرتين",
+            "en": "Refined warm stone presentation surface"
+          },
+          "style": "editorial"
+        }
+      ],
+      "highlights": [
+        {
+          "label": {
+            "ar": "الحالة",
+            "en": "Availability"
+          },
+          "value": {
+            "ar": "يتوفر قريباً",
+            "en": "Coming Soon"
+          }
+        },
+        {
+          "label": {
+            "ar": "التوافق",
+            "en": "Fit"
+          },
+          "value": {
+            "ar": "جميع مقاسات جود لايت",
+            "en": "All Jood Lite sizes"
+          }
+        }
+      ],
+      "featureStories": [],
+      "specs": [
+        {
+          "label": {
+            "ar": "نوع العنصر",
+            "en": "Listing Type"
+          },
+          "value": {
+            "ar": "إكسسوار مهيأ للربط بقاعدة البيانات",
+            "en": "Structured accessory placeholder"
+          }
+        }
+      ],
+      "specGroups": [
+        {
+          "id": "case-overview",
+          "icon": "package",
+          "title": {
+            "ar": "معلومات الإكسسوار",
+            "en": "Accessory Details"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "نوع العنصر",
+                "en": "Listing Type"
+              },
+              "value": {
+                "ar": "إكسسوار مهيأ للربط بقاعدة البيانات",
+                "en": "Structured accessory placeholder"
+              }
+            },
+            {
+              "label": {
+                "ar": "الحالة",
+                "en": "Availability"
+              },
+              "value": {
+                "ar": "يتوفر قريباً",
+                "en": "Coming Soon"
+              }
+            },
+            {
+              "label": {
+                "ar": "التوافق",
+                "en": "Compatibility"
+              },
+              "value": {
+                "ar": "جميع مقاسات Zikr Ring Jood Lite (18 / 20 / 22 ملم)",
+                "en": "All Zikr Ring Jood Lite sizes (18 / 20 / 22 mm)"
+              }
+            }
+          ]
+        }
+      ],
+      "inTheBox": [
+        {
+          "ar": "علبة حفظ مبطنة",
+          "en": "Lined presentation case"
+        }
+      ],
+      "compatibleAccessoryIds": [],
+      "relatedProductIds": [
+        "zikr-ring-jood-lite"
+      ],
+      "faqs": [],
+      "sortOrder": 3,
+      "visible": true,
+      "experienceChapters": [
+        {
+          "id": "chapter-case-sanctuary",
+          "layout": "ambient-dark",
+          "kicker": {
+            "ar": "فن الإهداء",
+            "en": "Art of Gifting"
+          },
+          "title": {
+            "ar": "تفاصيل تليق بقيمة الهدية.",
+            "en": "Quiet presentation for meaningful gifts."
+          },
+          "body": {
+            "ar": "تم تجهيز هذه الصفحة ضمن هيكل المتجر لتفعيل الطلب مباشرة فور توفر المخزون الرسمي في مصر.",
+            "en": "Structured cleanly inside the catalog to open for orders as soon as official stock arrives in Egypt."
+          },
+          "image": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+          "alt": {
+            "ar": "إضاءة ذهبية معمارية هادئة",
+            "en": "Golden architectural sanctuary light"
+          }
+        }
+      ],
+      "experienceClosingTitle": {
+        "ar": "استكشف خاتم جود لايت.",
+        "en": "Discover Zikr Ring Jood Lite."
+      },
+      "experienceClosingBody": {
+        "ar": "متوفر بأربعة ألوان وثلاثة مقاسات مع الدفع عند الاستلام.",
+        "en": "Available in four finishes and three sizes with Cash on Delivery."
+      }
+    },
+    {
+      "id": "qwatch-silicone-strap",
+      "slug": "qwatch-silicone-strap",
+      "category": "accessory",
+      "featured": false,
+      "code": "06 · Watch Strap",
+      "storyRoute": {
+        "name": "product",
+        "slug": "qwatch-silicone-strap"
+      },
+      "name": {
+        "ar": "سوار سيليكون بديل لكيو وتش اس 6",
+        "en": "Qwatch S6 Lite Silicone Strap"
+      },
+      "tagline": {
+        "ar": "غيّر إطلالة ساعتك في ثوانٍ.",
+        "en": "Refresh your Qwatch look in seconds."
+      },
+      "shortDescription": {
+        "ar": "أحزمة بديلة بألوان متناسقة مع كيو وتش اس 6 (عنصر مهيأ للربط بالمخزون).",
+        "en": "Soft replacement straps matching Qwatch S6 Lite finishes (demo placeholder)."
+      },
+      "editorialIntro": {
+        "ar": "أضف لمسة جديدة على ساعتك اليومية مع سوار سيليكون ناعم ومريح يبدل بسهولة. مُدرج ضمن هيكل المتجر الجاهز للربط بالمخزون الرسمي.",
+        "en": "Tailor your Qwatch S6 Lite to every occasion with soft-touch interchangeable straps. Ready in the store catalog to activate with official stock."
+      },
+      "badge": {
+        "ar": "قريباً",
+        "en": "Coming Soon"
+      },
+      "isDemoPricing": true,
+      "variants": [
+        {
+          "id": "obsidian-strap",
+          "sku": "IQB-STR-BLK",
+          "colorName": {
+            "ar": "أسود",
+            "en": "Obsidian"
+          },
+          "colorHex": "#484848",
+          "priceEgp": 299,
+          "image": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-obsidian",
+          "availability": "coming-soon"
+        },
+        {
+          "id": "grey-strap",
+          "sku": "IQB-STR-GRY",
+          "colorName": {
+            "ar": "رمادي",
+            "en": "Grey"
+          },
+          "colorHex": "#97948C",
+          "priceEgp": 299,
+          "image": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-grey",
+          "availability": "coming-soon"
+        },
+        {
+          "id": "pink-strap",
+          "sku": "IQB-STR-PNK",
+          "colorName": {
+            "ar": "وردي",
+            "en": "Pink"
+          },
+          "colorHex": "#D6C7BB",
+          "priceEgp": 299,
+          "image": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+          "imageStyle": "editorial",
+          "tintClass": "tint-pink",
+          "availability": "coming-soon"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+          "alt": {
+            "ar": "تكوين بصري لسوار كيو وتش اس 6",
+            "en": "Architectural study for Qwatch S6 Lite strap"
+          },
+          "style": "editorial"
+        }
+      ],
+      "highlights": [
+        {
+          "label": {
+            "ar": "الحالة",
+            "en": "Availability"
+          },
+          "value": {
+            "ar": "يتوفر قريباً",
+            "en": "Coming Soon"
+          }
+        },
+        {
+          "label": {
+            "ar": "التوافق",
+            "en": "Compatibility"
+          },
+          "value": {
+            "ar": "Qwatch S6 Lite",
+            "en": "Qwatch S6 Lite"
+          }
+        }
+      ],
+      "featureStories": [],
+      "specs": [
+        {
+          "label": {
+            "ar": "التوافق",
+            "en": "Compatibility"
+          },
+          "value": {
+            "ar": "Qwatch S6 Lite",
+            "en": "Qwatch S6 Lite"
+          }
+        }
+      ],
+      "specGroups": [
+        {
+          "id": "strap-overview",
+          "icon": "layers",
+          "title": {
+            "ar": "معلومات السوار",
+            "en": "Strap Details"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "التوافق",
+                "en": "Compatibility"
+              },
+              "value": {
+                "ar": "Qwatch S6 Lite",
+                "en": "Qwatch S6 Lite"
+              }
+            },
+            {
+              "label": {
+                "ar": "الألوان",
+                "en": "Finishes"
+              },
+              "value": {
+                "ar": "أسود، رمادي، وردي",
+                "en": "Obsidian, Grey, Pink"
+              }
+            },
+            {
+              "label": {
+                "ar": "الحالة",
+                "en": "Availability"
+              },
+              "value": {
+                "ar": "يتوفر قريباً",
+                "en": "Coming Soon"
+              }
+            }
+          ]
+        }
+      ],
+      "inTheBox": [
+        {
+          "ar": "سوار بديل واحد",
+          "en": "One replacement strap"
+        }
+      ],
+      "compatibleAccessoryIds": [],
+      "relatedProductIds": [
+        "qwatch-s6-lite"
+      ],
+      "faqs": [],
+      "sortOrder": 4,
+      "visible": true,
+      "experienceChapters": [
+        {
+          "id": "chapter-strap-form",
+          "layout": "split-light",
+          "kicker": {
+            "ar": "توافق مباشر",
+            "en": "Seamless Fit"
+          },
+          "title": {
+            "ar": "صُمم خصيصاً لكيو وتش اس 6.",
+            "en": "Tailored to Qwatch S6 Lite."
+          },
+          "body": {
+            "ar": "ثلاثة تشطيبات لونية متناغمة مع هيكل الساعة، جاهزة للتفعيل فور وصول المخزون الرسمي.",
+            "en": "Three muted finishes coordinated to the Qwatch S6 Lite case, prepared for launch once stock arrives."
+          },
+          "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+          "alt": {
+            "ar": "منشور زجاجي معماري لكيو وتش اس 6",
+            "en": "Architectural glass study for Qwatch S6 Lite"
+          }
+        }
+      ],
+      "experienceClosingTitle": {
+        "ar": "اكتشف ساعة كيو وتش اس 6.",
+        "en": "Discover Qwatch S6 Lite."
+      },
+      "experienceClosingBody": {
+        "ar": "شاشة AMOLED مقاس 1.78 بوصة مع بوصلة القبلة وبطارية حتى 4 أيام.",
+        "en": "1.78\" AMOLED display, built-in Qibla compass, and up to 4 days of battery life."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "home-hero",
+      "pageKey": "home",
+      "layout": "hero-dark",
+      "sortOrder": 0,
+      "visible": true,
+      "tone": "dark",
+      "eyebrow": {
+        "ar": "iQibla Egypt",
+        "en": "iQibla Egypt"
+      },
+      "headline": {
+        "ar": "كل تسبيحة لها مقدار.",
+        "en": "Measured devotion."
+      },
+      "body": {
+        "ar": "تكنولوجيا هادئة صُممت لترافق ذكرك وصلاتك بدقة متناهية.",
+        "en": "Quiet wearable precision crafted for every prayer, count, and Qibla glance."
+      },
+      "image": "/src/assets/images/concept_hero_monolith_1797930258001.jpg",
+      "imageAlt": {
+        "ar": "كل تسبيحة لها مقدار.",
+        "en": "Measured devotion."
+      },
+      "filmCaption": {
+        "ar": "لقطة بطيئة لحلقة من التيتانيوم الداكن المطفي وخط ذهبي مصقول يدور بهدوء في فضاء أوبسيديان صامت.",
+        "en": "Slow-motion study of matte obsidian titanium and brushed gold rotating inside silent deep darkness."
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "اكتشف المزيد",
+          "en": "Learn more"
+        },
+        "targetRoute": "/shop",
+        "style": "primary"
+      },
+      "secondaryCta": {
+        "label": {
+          "ar": "اشترِ الآن",
+          "en": "Buy"
+        },
+        "targetRoute": "/buy/zikr-ring-jood-lite",
+        "style": "secondary"
+      }
+    },
+    {
+      "id": "home-qwatch-showcase",
+      "pageKey": "home",
+      "layout": "split-showcase",
+      "sortOrder": 1,
+      "visible": true,
+      "tone": "light",
+      "imagePosition": "end",
+      "eyebrow": {
+        "ar": "Qwatch S6 Lite",
+        "en": "Qwatch S6 Lite"
+      },
+      "headline": {
+        "ar": "وقتك. إيمانك. قبلتك.",
+        "en": "Your time. Your faith. Your Qibla."
+      },
+      "body": {
+        "ar": "شاشة AMOLED مقاس 1.78 بوصة. بوصلة قبلة مدمجة ومتابعة صحية هادئة.",
+        "en": "1.78\" AMOLED display. Integrated Qibla compass and calm daily wellness."
+      },
+      "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+      "imageAlt": {
+        "ar": "دراسة معمارية لساعة كيو وتش اس 6",
+        "en": "Qwatch S6 Lite architectural glass study"
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "اكتشف المزيد",
+          "en": "Learn more"
+        },
+        "targetRoute": "/qwatch",
+        "style": "primary"
+      },
+      "secondaryCta": {
+        "label": {
+          "ar": "اشترِ الآن",
+          "en": "Buy"
+        },
+        "targetRoute": "/buy/qwatch-s6-lite",
+        "style": "link"
+      }
+    },
+    {
+      "id": "home-zikr-macro",
+      "pageKey": "home",
+      "layout": "ambient-band",
+      "sortOrder": 2,
+      "visible": true,
+      "tone": "dark",
+      "eyebrow": {
+        "ar": "Zikr Ring Jood Lite",
+        "en": "Zikr Ring Jood Lite"
+      },
+      "headline": {
+        "ar": "صُمم للسكينة. وهُندس للدقة.",
+        "en": "Designed for stillness. Built for precision."
+      },
+      "body": {
+        "ar": "خاتم تسبيح ذكي بشاشة OLED مقاس 0.6 بوصة وتنبيهات الصلوات الخمس.",
+        "en": "0.6\" OLED smart tasbih ring with five daily prayer reminders."
+      },
+      "image": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+      "imageAlt": {
+        "ar": "تفصيل ماكرو لخاتم جود لايت",
+        "en": "Zikr Ring Jood Lite macro metal study"
+      },
+      "filmCaption": {
+        "ar": "تكبير سينمائي بطيء على التقاء المعدن الداكن بالذهب المصقول لإبراز دقة التفاصيل.",
+        "en": "Cinematic macro glide tracing the precision seam where anodized dark metal meets champagne gold."
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "اكتشف المزيد",
+          "en": "Learn more"
+        },
+        "targetRoute": "/zikr-ring",
+        "style": "primary"
+      },
+      "secondaryCta": {
+        "label": {
+          "ar": "اشترِ الآن",
+          "en": "Buy"
+        },
+        "targetRoute": "/buy/zikr-ring-jood-lite",
+        "style": "link"
+      }
+    },
+    {
+      "id": "home-promo-ecosystem",
+      "pageKey": "home",
+      "layout": "promo-grid-item",
+      "sortOrder": 4,
+      "visible": true,
+      "tone": "sand",
+      "span": "half",
+      "eyebrow": {
+        "ar": "تطبيق iQibla",
+        "en": "iQibla Ecosystem"
+      },
+      "headline": {
+        "ar": "منظومة واحدة متصلة.",
+        "en": "One calm, connected world."
+      },
+      "body": {
+        "ar": "كل أجهزتك تتناغم داخل تطبيق iQibla لمواقيت الصلاة، القبلة، والقرآن الكريم.",
+        "en": "Every device harmonizes inside the iQibla app for prayers, Qibla, and Quran."
+      },
+      "image": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+      "imageAlt": {
+        "ar": "منظومة واحدة متصلة.",
+        "en": "One calm, connected world."
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "استكشف المنظومة",
+          "en": "Explore ecosystem"
+        },
+        "targetRoute": "/ecosystem",
+        "style": "link"
+      }
+    },
+    {
+      "id": "home-promo-philosophy",
+      "pageKey": "home",
+      "layout": "promo-grid-item",
+      "sortOrder": 3,
+      "visible": true,
+      "tone": "dark",
+      "span": "half",
+      "eyebrow": {
+        "ar": "فلسفة التصميم",
+        "en": "Design Philosophy"
+      },
+      "headline": {
+        "ar": "هدوء التقنية في خدمة العبادة.",
+        "en": "Technology in service of stillness."
+      },
+      "body": {
+        "ar": "توازن دقيق بين الضوء والمعدن والصمت، بعيداً عن ضجيج الإشعارات المعتادة.",
+        "en": "Light, metal, and quiet restraint — freed from the noise of ordinary notifications."
+      },
+      "image": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+      "imageAlt": {
+        "ar": "هدوء التقنية في خدمة العبادة.",
+        "en": "Technology in service of stillness."
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "اكتشف المزيد",
+          "en": "Learn more"
+        },
+        "targetRoute": "/about",
+        "style": "link"
+      }
+    },
+    {
+      "id": "home-closing-cta",
+      "pageKey": "home",
+      "layout": "cta-banner",
+      "sortOrder": 6,
+      "visible": true,
+      "tone": "dark",
+      "eyebrow": {
+        "ar": "الدفع عند الاستلام في جميع محافظات مصر",
+        "en": "Cash on Delivery across Egypt"
+      },
+      "headline": {
+        "ar": "ابدأ تجربتك مع iQibla اليوم.",
+        "en": "Begin your iQibla ritual today."
+      },
+      "body": {
+        "ar": "اطلب مباشرة دون الحاجة لإنشاء حساب، واستلم طلبك في منزلك.",
+        "en": "Order effortlessly with no account required and pay cash upon delivery."
+      },
+      "image": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+      "imageAlt": {
+        "ar": "ابدأ تجربتك مع iQibla اليوم.",
+        "en": "Begin your iQibla ritual today."
+      },
+      "filmCaption": {
+        "ar": "حزمة ضوء ذهبية تتسلل من قبة معمارية دائرية وتنعكس على سطح مائي ساكن على مدار ساعات الصلاة.",
+        "en": "A golden oculus beam drifting calmly across a dark architectural reflecting pool across the five daily hours."
+      },
+      "primaryCta": {
+        "label": {
+          "ar": "المنتجات",
+          "en": "Shop"
+        },
+        "targetRoute": "/shop",
+        "style": "primary"
+      },
+      "secondaryCta": {
+        "label": {
+          "ar": "تتبع طلبك",
+          "en": "Track Order"
+        },
+        "targetRoute": "/tracking",
+        "style": "secondary"
+      }
+    },
+    {
+      "id": "ecosystem-hero",
+      "pageKey": "ecosystem",
+      "layout": "ambient-band",
+      "sortOrder": 0,
+      "visible": true,
+      "tone": "light",
+      "eyebrow": {
+        "ar": "منظومة iQibla",
+        "en": "iQibla Ecosystem"
+      },
+      "headline": {
+        "ar": "تجربة واحدة. هدوء متصل.",
+        "en": "One calm, connected world."
+      },
+      "body": {
+        "ar": "تطبيق iQibla يجمع خاتمك وساعتك في مساحة رقمية واحدة تخدم يومك.",
+        "en": "The iQibla companion app unites your ring and timepiece in one serene space."
+      },
+      "image": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+      "imageAlt": {
+        "ar": "تجربة واحدة. هدوء متصل.",
+        "en": "One calm, connected world."
+      }
+    },
+    {
+      "id": "ecosystem-tab-prayer",
+      "pageKey": "ecosystem",
+      "layout": "split-showcase",
+      "sortOrder": 1,
+      "visible": true,
+      "tone": "light",
+      "navLabel": {
+        "ar": "مواقيت الصلاة",
+        "en": "Prayer Times"
+      },
+      "eyebrow": {
+        "ar": "5 صلوات يومياً",
+        "en": "5 daily prayers"
+      },
+      "headline": {
+        "ar": "دقة جغرافية تتبع موقعك.",
+        "en": "Location precision that travels with you."
+      },
+      "body": {
+        "ar": "يزامن التطبيق مواقيت الصلوات الخمس تلقائياً مع الخاتم والساعة حسب مدينتك داخل مصر أو أثناء السفر، مع خيارات تنبيه هادئة.",
+        "en": "Automatically synchronizes all five daily prayer schedules to your ring and watch across Egypt or abroad with calm alert preferences."
+      },
+      "image": "/video/clip-times.mp4",
+      "imageAlt": {
+        "ar": "دقة جغرافية تتبع موقعك.",
+        "en": "Location precision that travels with you."
+      }
+    },
+    {
+      "id": "ecosystem-tab-qibla",
+      "pageKey": "ecosystem",
+      "layout": "split-showcase",
+      "sortOrder": 2,
+      "visible": true,
+      "tone": "light",
+      "navLabel": {
+        "ar": "اتجاه القبلة",
+        "en": "Qibla Direction"
+      },
+      "eyebrow": {
+        "ar": "دقة لحظية",
+        "en": "Live alignment"
+      },
+      "headline": {
+        "ar": "بوصلة صافية بلا تعقيد.",
+        "en": "A compass free of visual clutter."
+      },
+      "body": {
+        "ar": "اتجاه دقيق وفوري نحو الكعبة المشرفة يعرض على شاشة ساعتك أو داخل التطبيق بأسلوب بصري نقي.",
+        "en": "Instant directional alignment presented with architectural restraint directly on your wrist or inside the companion app."
+      },
+      "image": "/video/clip-qibla.mp4",
+      "imageAlt": {
+        "ar": "بوصلة صافية بلا تعقيد.",
+        "en": "A compass free of visual clutter."
+      }
+    },
+    {
+      "id": "ecosystem-tab-quran",
+      "pageKey": "ecosystem",
+      "layout": "split-showcase",
+      "sortOrder": 3,
+      "visible": true,
+      "tone": "light",
+      "navLabel": {
+        "ar": "القرآن والأذكار",
+        "en": "Quran & Azkar"
+      },
+      "eyebrow": {
+        "ar": "مزامنة مستمرة",
+        "en": "Unified sync"
+      },
+      "headline": {
+        "ar": "وردك اليومي في متناولك.",
+        "en": "Daily remembrance in quiet harmony."
+      },
+      "body": {
+        "ar": "تتبُّع أهداف التسبيح اليومية، أذكار الصباح والمساء، ومشغل تلاوة مريح متناغم مع أجهزتك.",
+        "en": "Track daily tasbih goals, morning and evening Azkar cues, and integrated Quran listening alongside your connected wearables."
+      },
+      "image": "/video/clip-quran.mp4",
+      "imageAlt": {
+        "ar": "وردك اليومي في متناولك.",
+        "en": "Daily remembrance in quiet harmony."
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "hero-monolith",
+      "title": "Hero Monolith (Dark)",
+      "url": "/src/assets/images/concept_hero_monolith_1797930258001.jpg",
+      "category": "hero",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "qwatch-arch",
+      "title": "Qwatch Architectural Glass",
+      "url": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "zikr-macro-gold",
+      "title": "Zikr Ring Macro Gold",
+      "url": "/src/assets/images/concept_zikr_macro_gold_1797930259598.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "sanctuary-light",
+      "title": "Sanctuary Golden Light",
+      "url": "/src/assets/images/concept_sanctuary_light_1797930260418.jpg",
+      "category": "editorial",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "ecosystem-waves",
+      "title": "Ecosystem Brass Waves",
+      "url": "/src/assets/images/concept_ecosystem_waves_1797930260976.jpg",
+      "category": "editorial",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "ring-water",
+      "title": "Ring Water Droplets",
+      "url": "/src/assets/images/prod_ring_water_droplets_1797931734649.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "ring-tactile",
+      "title": "Ring Tactile Light",
+      "url": "/src/assets/images/prod_ring_tactile_light_1797931733611.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "watch-amoled",
+      "title": "Watch AMOLED Prism",
+      "url": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "watch-compass",
+      "title": "Watch Brass Compass",
+      "url": "/src/assets/images/prod_watch_compass_brass_1797931736934.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "watch-wellness",
+      "title": "Watch Wellness Pulse",
+      "url": "/src/assets/images/prod_watch_wellness_pulse_1797931735612.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "accessory-studio",
+      "title": "Accessory Studio Still",
+      "url": "/src/assets/images/prod_accessory_studio_still_1797931738285.jpg",
+      "category": "accessory",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "cat-watches-gallery",
+      "title": "Category Watches Gallery",
+      "url": "/src/assets/images/category_watches_gallery_1797935635314.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "cat-rings-obsidian",
+      "title": "Category Rings Obsidian",
+      "url": "/src/assets/images/category_rings_obsidian_1797935635492.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "bundled-lifestyle_ring_hand_1797863870665",
+      "title": "lifestyle ring hand 1797863870665",
+      "url": "/src/assets/images/lifestyle_ring_hand_1797863870665.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "bundled-lifestyle_watch_wrist_1797863868740",
+      "title": "lifestyle watch wrist 1797863868740",
+      "url": "/src/assets/images/lifestyle_watch_wrist_1797863868740.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "bundled-studio_ring_camel_editorial_1797863872400",
+      "title": "studio ring camel editorial 1797863872400",
+      "url": "/src/assets/images/studio_ring_camel_editorial_1797863872400.jpg",
+      "category": "ring",
+      "createdAtIso": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "bundled-studio_watch_obsidian_editorial_1797863869714",
+      "title": "studio watch obsidian editorial 1797863869714",
+      "url": "/src/assets/images/studio_watch_obsidian_editorial_1797863869714.jpg",
+      "category": "watch",
+      "createdAtIso": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}

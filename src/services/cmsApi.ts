@@ -10,7 +10,7 @@ export function getApiBaseUrl(): string {
 }
 
 export function isRemoteApiConfigured(): boolean {
-  return getApiBaseUrl().length > 0;
+  return Boolean(RAW_API_BASE) || import.meta.env.PROD || import.meta.env.VITE_CMS_MODE === 'api';
 }
 
 export function isSafeMediaUrl(url: string): boolean {
@@ -236,15 +236,70 @@ export async function loginAdminApi(email: string, password: string): Promise<Cm
   });
 }
 
-export async function saveCmsStateApi(state: CmsState, token: string): Promise<CmsState> {
-  return apiRequest<CmsState>(
-    '/api/admin/cms',
-    {
-      method: 'PUT',
-      body: JSON.stringify(state),
-    },
-    token
-  );
+function changesFor<T extends { id: string }>(before: T[], after: T[]) {
+  const previous = new Map(before.map((item) => [item.id, item]));
+  const current = new Set(after.map((item) => item.id));
+  return {
+    upsert: after.filter((item) => JSON.stringify(previous.get(item.id)) !== JSON.stringify(item)),
+    deleted: before.filter((item) => !current.has(item.id)).map((item) => item.id),
+  };
+}
+
+export async function saveCmsStateApi(before: CmsState, after: CmsState, token: string): Promise<CmsState> {
+  const products = changesFor(before.products, after.products);
+  const sections = changesFor(before.sections, after.sections);
+  const categories = changesFor(before.categories, after.categories);
+  const media = changesFor(before.media, after.media);
+  const changes = {
+    products: products.upsert, deleteProducts: products.deleted,
+    sections: sections.upsert, deleteSections: sections.deleted,
+    categories: categories.upsert, deleteCategories: categories.deleted,
+    media: media.upsert, deleteMedia: media.deleted,
+    ...(JSON.stringify(before.theme) !== JSON.stringify(after.theme) ? { theme: after.theme } : {}),
+    ...(JSON.stringify(before.siteTexts) !== JSON.stringify(after.siteTexts) ? { siteTexts: after.siteTexts } : {}),
+  };
+  const changed = Object.values(changes).some((value) => !Array.isArray(value) || value.length > 0);
+  if (!changed) return after;
+  const productOnly = products.upsert.length + products.deleted.length === 1
+    && !sections.upsert.length && !sections.deleted.length
+    && !categories.upsert.length && !categories.deleted.length
+    && !media.upsert.length && !media.deleted.length
+    && !('theme' in changes) && !('siteTexts' in changes);
+  let path = '/api/admin/content';
+  let method = 'PUT';
+  let body: unknown = changes;
+  if (productOnly) {
+    if (products.deleted.length) {
+      path = `/api/admin/families/by-key/${encodeURIComponent(products.deleted[0])}`;
+      method = 'DELETE';
+      body = undefined;
+    } else {
+      const product = products.upsert[0];
+      const exists = before.products.some((item) => item.id === product.id);
+      path = exists ? `/api/admin/families/by-key/${encodeURIComponent(product.id)}` : '/api/admin/families';
+      method = exists ? 'PUT' : 'POST';
+      body = product;
+    }
+  } else if (sections.upsert.length + sections.deleted.length > 0
+    && !products.upsert.length && !products.deleted.length
+    && !categories.upsert.length && !categories.deleted.length
+    && !media.upsert.length && !media.deleted.length
+    && !('theme' in changes) && !('siteTexts' in changes)) {
+    const oldPages = sections.deleted.map((id) => before.sections.find((s) => s.id === id)?.pageKey);
+    const pages = new Set([...sections.upsert.map((s) => s.pageKey), ...oldPages].filter(Boolean));
+    if (pages.size === 1) {
+      path = `/api/admin/pages/${encodeURIComponent([...pages][0]!)}`;
+      body = { sections: sections.upsert, deleteSections: sections.deleted };
+    }
+  } else if (!products.upsert.length && !products.deleted.length
+    && !sections.upsert.length && !sections.deleted.length
+    && !categories.upsert.length && !categories.deleted.length
+    && !media.upsert.length && !media.deleted.length
+    && ('theme' in changes || 'siteTexts' in changes)) {
+    path = '/api/admin/site-config';
+  }
+  await apiRequest(path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }, token);
+  return fetchCmsFromApi();
 }
 
 export async function uploadMediaApi(

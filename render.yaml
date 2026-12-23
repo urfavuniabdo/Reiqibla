@@ -1,13 +1,16 @@
 services:
   - type: web
     name: iqibla-egypt
-    runtime: static
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     envVars:
-      - key: NODE_VERSION
-        value: "20"
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__SecretKey
+        sync: false
+      - key: AdminBootstrap__Email
+        sync: false
+      - key: AdminBootstrap__Password
+        sync: false
+      - key: Media__Root
+        sync: false

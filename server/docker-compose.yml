@@ -1,0 +1,15 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA for local SQL Server}"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD for local SQL Server}"
+      MSSQL_PID: Developer
+    ports:
+      - "127.0.0.1:${IQIBLA_SQL_PORT:-14334}:1433"
+    volumes:
+      - iqibla-content-sql:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  iqibla-content-sql:

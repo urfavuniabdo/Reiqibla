@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+!.env.api
+**/bin/
+**/obj/
+.dotnet-home/
+backend/uploads/
+backend/wwwroot/
+artifacts/

@@ -319,3 +319,11 @@ a:not([class*="border"]):not(.apple-link) {
     transition-duration: 0.01ms !important;
   }
 }
+.admin-page-preview [data-cms-section] {
+  cursor: pointer;
+}
+
+.admin-page-preview [data-cms-section]:hover {
+  outline: 3px solid #e0ac3e;
+  outline-offset: -3px;
+}

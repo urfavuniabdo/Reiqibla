@@ -3,6 +3,7 @@ using iQibla.Api.Data;
 using iQibla.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 
@@ -65,6 +66,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<ContentStore>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -89,7 +91,16 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors("StorefrontCors");
 
-// Serve built React app + /uploads static files
+// Media lives outside the published application directory when Media:Root is set.
+var mediaRoot = ContentMediaPaths.Root(app.Configuration, app.Environment);
+Directory.CreateDirectory(mediaRoot);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(mediaRoot),
+    RequestPath = "/uploads"
+});
+
+// Serve the published storefront.
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
@@ -107,6 +118,7 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     await DbSeeder.SeedAsync(db, app.Configuration, logger);
+    await scope.ServiceProvider.GetRequiredService<ContentStore>().InitializeAsync();
 }
 
 app.Run();

@@ -1,10 +1,13 @@
 import { useRef, useState } from 'react';
 import { Plus, Trash2, Upload, X } from 'lucide-react';
 import type { CmsProduct } from '../../types/cms';
-import type { AvailabilityStatus, ProductCategory, ProductFaqItem, ProductFeatureStory, ProductSpecItem, ProductVariant } from '../../types/store';
+import type { AvailabilityStatus, ProductCategory, ProductFaqItem, ProductExperienceChapter, ProductFeatureStory, ProductSpecItem, ProductVariant, SpecCategoryGroup } from '../../types/store';
 import { slugify } from '../../services/cmsApi';
 import { useCms } from '../../context/CmsContext';
 import { MediaPickerField, MEDIA_ACCEPT_IMAGES, MEDIA_ACCEPT_VIDEOS } from './MediaPickerField';
+import { PRODUCT_STORIES } from '../../data/productStories';
+import { ExperienceChaptersEditor } from './ExperienceChaptersEditor';
+import { SpecGroupsEditor } from './SpecGroupsEditor';
 
 interface ProductEditorProps {
   initial?: CmsProduct;
@@ -37,6 +40,7 @@ export function ProductEditor({
   const [slug, setSlug] = useState(initial?.slug ?? '');
   const [code, setCode] = useState(initial?.code ?? '');
   const [category, setCategory] = useState<ProductCategory>(initial?.category ?? 'qwatch');
+  const [price, setPrice] = useState(initial?.variants[0]?.priceEgp ?? 1500);
   const [featured, setFeatured] = useState(initial?.featured ?? false);
   const [visible, setVisible] = useState(initial?.visible ?? true);
   const [badgeAr, setBadgeAr] = useState(initial?.badge?.ar ?? '');
@@ -58,11 +62,19 @@ export function ProductEditor({
   const [featureStories, setFeatureStories] = useState<ProductFeatureStory[]>(
     initial?.featureStories.map((f) => ({ ...f })) ?? []
   );
+  const baseStory = initial ? PRODUCT_STORIES[initial.slug] : undefined;
+  const hasChapterEditor = Boolean(baseStory || initial?.experienceChapters);
+  const [experienceChapters, setExperienceChapters] = useState<ProductExperienceChapter[]>(
+    initial?.experienceChapters ?? baseStory?.chapters ?? []
+  );
+  const [closingTitle, setClosingTitle] = useState(initial?.experienceClosingTitle ?? baseStory?.closingTitle ?? { ar: '', en: '' });
+  const [closingBody, setClosingBody] = useState(initial?.experienceClosingBody ?? baseStory?.closingBody ?? { ar: '', en: '' });
   const [specs, setSpecs] = useState<ProductSpecItem[]>(
     initial?.specs.length
       ? initial.specs.map((s) => ({ ...s }))
       : [{ label: { ar: 'الموديل', en: 'Model' }, value: { ar: '', en: '' } }]
   );
+  const [specGroups, setSpecGroups] = useState<SpecCategoryGroup[] | undefined>(initial?.specGroups);
   const [inTheBox, setInTheBox] = useState(
     initial?.inTheBox.length ? initial.inTheBox.map((b) => ({ ...b })) : [{ ar: '', en: '' }]
   );
@@ -113,7 +125,11 @@ export function ProductEditor({
       return;
     }
     const cleanSlug = slugify(slug || nameEn);
-    const cleanVariants = variants.filter((v) => v.sku.trim() && v.priceEgp >= 0);
+    if (!Number.isFinite(price) || price < 0) {
+      setError(isRtl ? 'أدخل سعرًا صحيحًا للمنتج.' : 'Enter a valid product price.');
+      return;
+    }
+    const cleanVariants = variants.filter((v) => v.sku.trim()).map((v) => ({ ...v, priceEgp: price }));
     if (cleanVariants.length === 0) {
       setError(isRtl ? 'يجب إضافة لون/إصدار واحد على الأقل.' : 'Add at least one color variant.');
       return;
@@ -139,8 +155,11 @@ export function ProductEditor({
         gallery: gallery.filter((g) => g.src.trim()),
         highlights: highlights.filter((h) => h.label.ar.trim() || h.label.en.trim()),
         featureStories,
-        specs: specs.filter((s) => s.label.ar.trim() || s.label.en.trim()),
-        specGroups: initial?.specGroups,
+        experienceChapters: hasChapterEditor ? experienceChapters : initial?.experienceChapters,
+        experienceClosingTitle: hasChapterEditor ? closingTitle : initial?.experienceClosingTitle,
+        experienceClosingBody: hasChapterEditor ? closingBody : initial?.experienceClosingBody,
+        specs: (specGroups ? specGroups.flatMap((group) => group.items) : specs).filter((s) => s.label.ar.trim() || s.label.en.trim()),
+        specGroups,
         inTheBox: inTheBox.filter((b) => b.ar.trim() || b.en.trim()),
         compatibleAccessoryIds: initial?.compatibleAccessoryIds ?? [],
         relatedProductIds: initial?.relatedProductIds ?? [],
@@ -225,6 +244,10 @@ export function ProductEditor({
                   <option value="zikr-ring">{isRtl ? 'خواتم التسبيح (Tasbih Rings)' : 'Tasbih Rings'}</option>
                   <option value="accessory">{isRtl ? 'مستلزمات أخرى (Other Accessories)' : 'Other Accessories'}</option>
                 </select>
+              </div>
+              <div>
+                <label className="block text-xs font-medium mb-1">{isRtl ? 'سعر المنتج لكل الألوان (ج.م)' : 'Price for all colors (EGP)'}</label>
+                <input type="number" min={0} value={price} onChange={(e) => setPrice(Number(e.target.value))} className={inputCls} />
               </div>
               <div className="flex items-end gap-6 pb-2">
                 <label className="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
@@ -368,18 +391,6 @@ export function ProductEditor({
                           className={inputCls}
                         />
                       </div>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'السعر (ج.م)' : 'Price (EGP)'}</label>
-                      <input
-                        type="number"
-                        min={0}
-                        value={variant.priceEgp}
-                        onChange={(e) =>
-                          setVariants((prev) => prev.map((v, i) => (i === idx ? { ...v, priceEgp: Number(e.target.value) } : v)))
-                        }
-                        className={inputCls}
-                      />
                     </div>
                     <div>
                       <label className="block text-[11px] text-[#6E6A66] mb-1">{isRtl ? 'سعر قبل الخصم' : 'Compare At'}</label>
@@ -542,6 +553,12 @@ export function ProductEditor({
           </section>
 
           {/* Feature Stories */}
+          {hasChapterEditor ? (
+            <ExperienceChaptersEditor isRtl={isRtl} chapters={experienceChapters} onChange={setExperienceChapters}
+              closingTitle={closingTitle} closingBody={closingBody} onClosingChange={(title, body) => {
+                setClosingTitle(title); setClosingBody(body);
+              }} />
+          ) : (
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
@@ -594,8 +611,10 @@ export function ProductEditor({
               </div>
             ))}
           </section>
+          )}
 
           {/* Specs, Box, FAQs */}
+          {specGroups ? <SpecGroupsEditor groups={specGroups} onChange={setSpecGroups} isRtl={isRtl} /> : (
           <section className="space-y-4 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
@@ -623,7 +642,11 @@ export function ProductEditor({
                 </div>
               ))}
             </div>
+            <button type="button" className="text-xs underline" onClick={() => setSpecGroups([
+              { id: 'general', icon: 'layers', title: { ar: 'المواصفات', en: 'Specifications' }, items: specs },
+            ])}>{isRtl ? 'تنظيم المواصفات في مجموعات' : 'Group specifications'}</button>
           </section>
+          )}
 
           <section className="space-y-3 pt-6 border-t border-[#0C141C]/10">
             <div className="flex items-center justify-between">

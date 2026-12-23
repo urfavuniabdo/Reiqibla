@@ -85,6 +85,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                   return (
                     <article
                       key={item.id}
+                      data-cms-section={item.id}
                       style={{ backgroundColor: cardBg, color: cardText }}
                       className={`group relative overflow-hidden flex flex-col ${
                         isFullSpan
@@ -177,6 +178,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           return (
             <AmbientFilm
               key={section.id}
+              sectionKey={section.id}
               src={section.image || ''}
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
@@ -236,6 +238,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           return (
             <section
               key={section.id}
+              data-cms-section={section.id}
               style={{
                 backgroundColor: isCustom && section.bgColor ? section.bgColor : undefined,
                 color: isCustom && section.textColor ? section.textColor : undefined,
@@ -405,6 +408,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           return (
             <AmbientFilm
               key={section.id}
+              sectionKey={section.id}
               src={section.image || ''}
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
@@ -478,6 +482,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           return (
             <section
               key={section.id}
+              data-cms-section={section.id}
               style={{
                 backgroundColor: isCustom && section.bgColor ? section.bgColor : undefined,
                 color: isCustom && section.textColor ? section.textColor : undefined,
@@ -541,6 +546,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
         return (
           <AmbientFilm
             key={section.id}
+            sectionKey={section.id}
             src={section.image || ''}
             sources={section.media}
             alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}

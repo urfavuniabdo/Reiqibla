@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUp,
   Database,
+  FileText,
   Download,
   ExternalLink,
   Eye,
@@ -28,12 +29,14 @@ import { ProductEditor } from '../components/admin/ProductEditor';
 import { SectionEditor } from '../components/admin/SectionEditor';
 import { CategoryEditor } from '../components/admin/CategoryEditor';
 import { AboutMediaEditor } from '../components/admin/AboutMediaEditor';
+import { CopyEditor } from '../components/admin/CopyEditor';
 import { getAboutMedia } from '../data/aboutMedia';
 import { formatCurrency, t } from '../utils/format';
 import { MediaThumb } from '../components/MediaThumb';
+import { CmsSectionList } from '../components/CmsSectionList';
 import { firstImageUrl, isVideoUrl, mediaListFrom } from '../utils/media';
 
-type AdminTab = 'overview' | 'sections' | 'products' | 'categories' | 'brand' | 'media' | 'backup';
+type AdminTab = 'overview' | 'sections' | 'products' | 'categories' | 'brand' | 'copy' | 'media' | 'backup';
 
 const THEME_FIELDS: Array<{ key: keyof CmsTheme; labelAr: string; labelEn: string }> = [
   { key: 'obsidian', labelAr: 'الأسود الأساسي (Obsidian)', labelEn: 'Primary Obsidian' },
@@ -79,6 +82,7 @@ export function AdminPage() {
   const [sectionPageFilter, setSectionPageFilter] = useState<CmsSectionPageKey>('home');
   const [editingProduct, setEditingProduct] = useState<CmsProduct | 'new' | null>(null);
   const [editingSection, setEditingSection] = useState<CmsSection | 'new' | null>(null);
+  const [showPagePreview, setShowPagePreview] = useState(false);
   const [editingCategory, setEditingCategory] = useState<CmsCategory | 'new' | null>(null);
   const [editingAboutMedia, setEditingAboutMedia] = useState(false);
 
@@ -253,6 +257,7 @@ export function AdminPage() {
     { id: 'products', labelAr: 'المنتجات', labelEn: 'Products', icon: Package },
     { id: 'categories', labelAr: 'الفئات', labelEn: 'Categories', icon: FolderKanban },
     { id: 'brand', labelAr: 'الألوان والنصوص', labelEn: 'Brand & Copy', icon: Palette },
+    { id: 'copy', labelAr: 'نصوص الواجهة', labelEn: 'Storefront Copy', icon: FileText },
     { id: 'media', labelAr: 'مكتبة الصور', labelEn: 'Media Library', icon: ImageIcon },
     { id: 'backup', labelAr: 'التصدير والربط', labelEn: 'Backup & Sync', icon: Database },
   ];
@@ -487,6 +492,34 @@ export function AdminPage() {
                   <span>{isRtl ? 'إضافة سيكشن جديد' : 'Add Section'}</span>
                 </button>
               </div>
+
+              {sectionPageFilter === 'home' && pageSections.length > 0 && (
+                <div className="space-y-3 rounded-2xl bg-white p-4">
+                  <button type="button" className="rounded-full border border-[#0C141C]/15 px-5 py-2 text-sm font-semibold"
+                    onClick={() => setShowPagePreview((visible) => !visible)}>
+                    {showPagePreview
+                      ? (isRtl ? 'إغلاق معاينة الصفحة' : 'Close page preview')
+                      : (isRtl ? 'معاينة الصفحة واختيار قسم للتعديل' : 'Preview page and select a section')}
+                  </button>
+                  {showPagePreview && (
+                    <>
+                      <p className="text-xs text-[#6E6A66]">{isRtl ? 'اضغط على القسم في المعاينة لفتح محرره.' : 'Select a section in the preview to open its editor.'}</p>
+                      <div className="admin-page-preview max-h-[65vh] overflow-y-auto border border-[#0C141C]/10"
+                        onClickCapture={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          const id = (event.target as Element).closest('[data-cms-section]')?.getAttribute('data-cms-section');
+                          const section = pageSections.find((item) => item.id === id);
+                          if (section) setEditingSection(section);
+                        }}>
+                        <div style={{ zoom: 0.65, width: '153.85%' }}>
+                          <CmsSectionList sections={pageSections.filter((section) => section.visible)} />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
 
               {selectedCategory && (
                 <div className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col sm:flex-row sm:items-center gap-4">
@@ -926,6 +959,13 @@ export function AdminPage() {
                 </button>
               </div>
             </div>
+          )}
+
+          {tab === 'copy' && (
+            <CopyEditor isRtl={isRtl} overrides={cms.siteTexts.copyOverrides} saving={saving} onSave={async (copyOverrides) => {
+              await updateSiteTexts({ ...cms.siteTexts, copyOverrides });
+              showToast(isRtl ? 'تم نشر النصوص' : 'Copy published');
+            }} />
           )}
 
           {/* MEDIA */}

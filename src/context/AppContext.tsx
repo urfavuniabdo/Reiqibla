@@ -18,6 +18,7 @@ import { INTEGRATION_FLAGS } from '../config/integration';
 import { EGYPT_GOVERNORATES } from '../config/shipping';
 import { getVariantById } from '../data/products';
 import { getUi } from '../i18n/translations';
+import { getUiWithOverrides } from '../i18n/copyOverrides';
 import { useCms } from './CmsContext';
 import {
   addOrIncrementCartItem,
@@ -84,7 +85,7 @@ function readLocalStorage<T>(key: string, fallback: T): T {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { getProductById } = useCms();
+  const { getProductById, cms } = useCms();
 
   const [locale, setLocaleState] = useState<Locale>(() => {
     if (typeof window === 'undefined') return 'ar';
@@ -113,7 +114,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const isRtl = locale === 'ar';
-  const ui = useMemo(() => getUi(locale), [locale]);
+  const ui = useMemo(() => getUiWithOverrides(locale, cms.siteTexts.copyOverrides), [locale, cms.siteTexts.copyOverrides]);
 
   // Sync HTML lang/dir attributes immediately
   useEffect(() => {

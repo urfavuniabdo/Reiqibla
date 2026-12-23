@@ -2,9 +2,20 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { fileURLToPath } from 'url';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), 'IQIBLA_');
+  const apiPort = process.env.IQIBLA_API_PORT || env.IQIBLA_API_PORT || '8103';
+  const webPort = Number(process.env.IQIBLA_WEB_PORT || env.IQIBLA_WEB_PORT || 8102);
+  const apiTarget = process.env.IQIBLA_API_TARGET || env.IQIBLA_API_TARGET || `http://127.0.0.1:${apiPort}`;
+  const proxy = {
+    '/api': { target: apiTarget, changeOrigin: true },
+    '/uploads': { target: apiTarget, changeOrigin: true },
+  };
   return {
     plugins: [
       react(),
@@ -19,8 +30,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(projectRoot, 'dist');
+          const srcAssets = path.resolve(projectRoot, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -36,11 +47,15 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': projectRoot,
       },
     },
     server: {
-      port: 3000,
+      port: mode === 'api' ? webPort : 3000,
+      strictPort: mode === 'api',
+      watch: { ignored: ['**/backend/**', '**/.dotnet-home/**', '**/artifacts/**', '**/server/**'] },
+      proxy,
     },
+    preview: { port: webPort, strictPort: true, proxy },
   };
 });

@@ -8,35 +8,12 @@ namespace iQibla.Api.Controllers;
 
 [ApiController]
 [Route("api")]
-public class CmsController(AppDbContext db) : ControllerBase
+public class CmsController(AppDbContext db, ContentStore content) : ControllerBase
 {
     [HttpGet("cms")]
     public async Task<ActionResult<CmsStateDto>> GetCms()
     {
-        var setting = await db.CmsSiteSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Id == 1);
-        var categories = await db.CmsCategories.AsNoTracking().OrderBy(c => c.SortOrder).ToListAsync();
-        var products = await db.CmsProducts.AsNoTracking().OrderBy(p => p.SortOrder).ToListAsync();
-        var sections = await db.CmsSections.AsNoTracking().OrderBy(s => s.PageKey).ThenBy(s => s.SortOrder).ToListAsync();
-        var media = await db.CmsMediaAssets.AsNoTracking().OrderByDescending(m => m.CreatedAtUtc).ToListAsync();
-
-        var theme = setting is not null
-            ? JsonDocument.Parse(setting.ThemeJson).RootElement.Clone()
-            : JsonDocument.Parse("{}").RootElement.Clone();
-
-        var siteTexts = setting is not null
-            ? JsonDocument.Parse(setting.SiteTextsJson).RootElement.Clone()
-            : JsonDocument.Parse("{}").RootElement.Clone();
-
-        return Ok(new CmsStateDto(
-            Version: setting?.Version ?? 1,
-            UpdatedAtIso: setting?.UpdatedAtUtc ?? DateTimeOffset.UtcNow,
-            Theme: theme,
-            SiteTexts: siteTexts,
-            Categories: categories.Select(c => JsonDocument.Parse(c.PayloadJson).RootElement.Clone()).ToList(),
-            Products: products.Select(p => JsonDocument.Parse(p.PayloadJson).RootElement.Clone()).ToList(),
-            Sections: sections.Select(s => JsonDocument.Parse(s.PayloadJson).RootElement.Clone()).ToList(),
-            Media: media.Select(m => new MediaAssetDto(m.Id, m.Title, m.Url, m.Category, m.CreatedAtUtc)).ToList()
-        ));
+        return Ok(await content.ReadAsync());
     }
 
     [HttpPost("orders")]

@@ -11,107 +11,10 @@ namespace iQibla.Api.Controllers;
 [ApiController]
 [Route("api/admin")]
 [Authorize(Roles = "Admin")]
-public class AdminController(AppDbContext db, IConfiguration config, IWebHostEnvironment env) : ControllerBase
+public partial class AdminController(AppDbContext db, IConfiguration config, IWebHostEnvironment env) : ControllerBase
 {
-    /// <summary>
-    /// Atomically persists the entire CMS snapshot (theme, texts, categories, products, sections, media metadata).
-    /// Matches PUT /api/admin/cms in the React Admin Studio.
-    /// </summary>
-    [HttpPut("cms")]
-    public async Task<ActionResult<CmsStateDto>> SaveFullCms([FromBody] CmsStateDto dto)
-    {
-        await using var tx = await db.Database.BeginTransactionAsync();
-
-        // 1. Site settings (Theme + SiteTexts)
-        var setting = await db.CmsSiteSettings.FirstOrDefaultAsync(s => s.Id == 1);
-        if (setting is null)
-        {
-            setting = new CmsSiteSetting { Id = 1 };
-            db.CmsSiteSettings.Add(setting);
-        }
-        setting.Version = dto.Version + 1;
-        setting.ThemeJson = dto.Theme.GetRawText();
-        setting.SiteTextsJson = dto.SiteTexts.GetRawText();
-        setting.UpdatedAtUtc = DateTimeOffset.UtcNow;
-
-        // 2. Replace Categories
-        await db.CmsCategories.ExecuteDeleteAsync();
-        for (var i = 0; i < dto.Categories.Count; i++)
-        {
-            var el = dto.Categories[i];
-            var id = GetString(el, "id") ?? $"cat-{i}";
-            var slug = GetString(el, "slug") ?? id;
-            db.CmsCategories.Add(new CmsCategoryEntity
-            {
-                Id = id,
-                Slug = slug,
-                SortOrder = GetInt(el, "sortOrder", i),
-                Visible = GetBool(el, "visible", true),
-                PayloadJson = el.GetRawText(),
-                UpdatedAtUtc = DateTimeOffset.UtcNow
-            });
-        }
-
-        // 3. Replace Products
-        await db.CmsProducts.ExecuteDeleteAsync();
-        for (var i = 0; i < dto.Products.Count; i++)
-        {
-            var el = dto.Products[i];
-            var id = GetString(el, "id") ?? $"prod-{i}";
-            var slug = GetString(el, "slug") ?? id;
-            db.CmsProducts.Add(new CmsProductEntity
-            {
-                Id = id,
-                Slug = slug,
-                Category = GetString(el, "category") ?? "qwatch",
-                Featured = GetBool(el, "featured", false),
-                Visible = GetBool(el, "visible", true),
-                SortOrder = GetInt(el, "sortOrder", i),
-                PayloadJson = el.GetRawText(),
-                UpdatedAtUtc = DateTimeOffset.UtcNow
-            });
-        }
-
-        // 4. Replace Sections
-        await db.CmsSections.ExecuteDeleteAsync();
-        for (var i = 0; i < dto.Sections.Count; i++)
-        {
-            var el = dto.Sections[i];
-            var id = GetString(el, "id") ?? $"sec-{i}";
-            db.CmsSections.Add(new CmsSectionEntity
-            {
-                Id = id,
-                PageKey = GetString(el, "pageKey") ?? "home",
-                Layout = GetString(el, "layout") ?? "split-showcase",
-                SortOrder = GetInt(el, "sortOrder", i),
-                Visible = GetBool(el, "visible", true),
-                PayloadJson = el.GetRawText(),
-                UpdatedAtUtc = DateTimeOffset.UtcNow
-            });
-        }
-
-        // 5. Sync Media metadata (validate URLs)
-        await db.CmsMediaAssets.ExecuteDeleteAsync();
-        foreach (var m in dto.Media)
-        {
-            if (!UrlValidation.IsSafeUrl(m.Url)) continue;
-            db.CmsMediaAssets.Add(new CmsMediaAsset
-            {
-                Id = m.Id,
-                Title = m.Title,
-                Url = m.Url,
-                Category = m.Category,
-                CreatedAtUtc = m.CreatedAtIso
-            });
-        }
-
-        await db.SaveChangesAsync();
-        await tx.CommitAsync();
-
-        return Ok(dto with { Version = setting.Version, UpdatedAtIso = setting.UpdatedAtUtc });
-    }
-
     [HttpPost("media/upload")]
+    [HttpPost("media")]
     [RequestSizeLimit(5 * 1024 * 1024)]
     public async Task<ActionResult<MediaAssetDto>> UploadMedia(
         IFormFile file,
@@ -125,8 +28,7 @@ public class AdminController(AppDbContext db, IConfiguration config, IWebHostEnv
             return BadRequest(new { message = validationError });
         }
 
-        var folderName = config["Media:UploadsFolder"] ?? "uploads";
-        var uploadsRoot = Path.GetFullPath(Path.Combine(env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot"), folderName));
+        var uploadsRoot = ContentMediaPaths.Root(config, env);
         Directory.CreateDirectory(uploadsRoot);
 
         var safeExt = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -144,22 +46,23 @@ public class AdminController(AppDbContext db, IConfiguration config, IWebHostEnv
             await file.CopyToAsync(stream);
         }
 
-        var publicUrl = $"/{folderName.Trim('/')}/{storedFileName}";
-        var asset = new CmsMediaAsset
+        var publicUrl = $"/uploads/{storedFileName}";
+        var asset = new MediaAsset
         {
-            Id = $"media-{Guid.NewGuid():N}",
+            Key = $"media-{Guid.NewGuid():N}",
+            FileName = storedFileName,
             Title = string.IsNullOrWhiteSpace(title) ? Path.GetFileNameWithoutExtension(file.FileName) : title.Trim(),
             Url = publicUrl,
             Category = string.IsNullOrWhiteSpace(category) ? "uploaded" : category.Trim(),
             ContentType = file.ContentType,
-            FileSizeBytes = file.Length,
-            CreatedAtUtc = DateTimeOffset.UtcNow
+            Size = file.Length,
+            CreatedAt = DateTime.UtcNow
         };
 
-        db.CmsMediaAssets.Add(asset);
+        db.MediaAssets.Add(asset);
         await db.SaveChangesAsync();
 
-        return Ok(new MediaAssetDto(asset.Id, asset.Title, asset.Url, asset.Category, asset.CreatedAtUtc));
+        return Ok(new MediaAssetDto(asset.Key, asset.Title, asset.Url, asset.Category, new DateTimeOffset(asset.CreatedAt)));
     }
 
     [HttpGet("orders")]

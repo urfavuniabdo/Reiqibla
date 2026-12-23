@@ -2,6 +2,7 @@ import { MediaCycle } from './MediaCycle';
 import { mediaListFrom } from '../utils/media';
 
 interface AmbientFilmProps {
+  sectionKey?: string;
   src?: string;
   /** Optional list of images/videos. They show one after another. */
   sources?: string[];
@@ -20,6 +21,7 @@ interface AmbientFilmProps {
  * Supports one or many images/videos.
  */
 export function AmbientFilm({
+  sectionKey,
   src,
   sources,
   alt,
@@ -39,6 +41,7 @@ export function AmbientFilm({
 
   return (
     <div
+      data-cms-section={sectionKey}
       className={`relative w-full overflow-hidden ${
         tone === 'dark' ? 'bg-[#05090D] text-white' : 'bg-[#FFFFFF] text-[#0C141C]'
       } ${className}`}

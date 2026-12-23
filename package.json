@@ -5,8 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host=127.0.0.1",
+    "dev:api": "vite --mode api --host=127.0.0.1",
+    "api": "node tools/run-dotnet.mjs run --project backend/iQibla.Api.csproj",
     "build": "vite build",
     "preview": "vite preview",
+    "start": "node tools/serve.mjs",
+    "publish:split": "npm run build && node tools/run-dotnet.mjs publish backend/iQibla.Api.csproj -c Release -p:PublishStorefront=false -o artifacts/api",
+    "publish:server": "npm run build && node tools/run-dotnet.mjs publish backend/iQibla.Api.csproj -c Release -o artifacts/server",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },

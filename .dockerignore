@@ -1,0 +1,12 @@
+node_modules
+dist
+artifacts
+.git
+.dotnet-home
+**/bin
+**/obj
+**/uploads
+backend/wwwroot
+.env*
+!.env.api
+**/.env*

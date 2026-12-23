@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { CmsSection, CmsSectionLayout, CmsSectionPageKey } from '../../types/cms';
 import { MediaListField } from './MediaListField';
+import { CmsSectionList } from '../CmsSectionList';
 import { mediaListFrom } from '../../utils/media';
 
 interface SectionEditorProps {
@@ -72,6 +73,33 @@ export function SectionEditor({
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  const buildSection = (): CmsSection => {
+    const cleanMedia = media.map((item) => item.trim()).filter(Boolean);
+    return {
+      id: initial?.id ?? `sec-${pageKey}-preview`,
+      pageKey, layout, sortOrder: initial?.sortOrder ?? nextSortOrder, visible, tone,
+      bgColor: tone === 'custom' ? bgColor : undefined,
+      textColor: tone === 'custom' ? textColor : undefined,
+      accentColor, span, imagePosition,
+      eyebrow: { ar: eyebrowAr.trim(), en: eyebrowEn.trim() },
+      headline: { ar: headlineAr.trim(), en: headlineEn.trim() },
+      body: { ar: bodyAr.trim(), en: bodyEn.trim() },
+      navLabel: navLabelAr.trim() || navLabelEn.trim() ? { ar: navLabelAr.trim(), en: navLabelEn.trim() } : undefined,
+      image: cleanMedia[0],
+      media: cleanMedia.length ? cleanMedia : undefined,
+      imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
+      filmCaption: filmCaptionAr.trim() || filmCaptionEn.trim() ? { ar: filmCaptionAr.trim(), en: filmCaptionEn.trim() } : undefined,
+      primaryCta: hasPrimaryCta ? {
+        label: { ar: primaryLabelAr.trim(), en: primaryLabelEn.trim() },
+        targetRoute: primaryTarget.trim() || '/shop', style: 'primary',
+      } : undefined,
+      secondaryCta: hasSecondaryCta ? {
+        label: { ar: secondaryLabelAr.trim(), en: secondaryLabelEn.trim() },
+        targetRoute: secondaryTarget.trim() || '/shop', style: 'link',
+      } : undefined,
+    };
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!headlineAr.trim() && !headlineEn.trim()) {
@@ -81,48 +109,7 @@ export function SectionEditor({
     setError(null);
     setSubmitting(true);
     try {
-      const cleanMedia = media.map((item) => item.trim()).filter(Boolean);
-      const next: CmsSection = {
-        id: initial?.id ?? `sec-${pageKey}-${Date.now()}`,
-        pageKey,
-        layout,
-        sortOrder: initial?.sortOrder ?? nextSortOrder,
-        visible,
-        tone,
-        bgColor: tone === 'custom' ? bgColor : undefined,
-        textColor: tone === 'custom' ? textColor : undefined,
-        accentColor,
-        span,
-        imagePosition,
-        eyebrow: { ar: eyebrowAr.trim(), en: eyebrowEn.trim() },
-        headline: { ar: headlineAr.trim(), en: headlineEn.trim() },
-        body: { ar: bodyAr.trim(), en: bodyEn.trim() },
-        navLabel:
-          navLabelAr.trim() || navLabelEn.trim()
-            ? { ar: navLabelAr.trim(), en: navLabelEn.trim() }
-            : undefined,
-        image: cleanMedia[0],
-        media: cleanMedia.length > 0 ? cleanMedia : undefined,
-        imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
-        filmCaption:
-          filmCaptionAr.trim() || filmCaptionEn.trim()
-            ? { ar: filmCaptionAr.trim(), en: filmCaptionEn.trim() }
-            : undefined,
-        primaryCta: hasPrimaryCta
-          ? {
-              label: { ar: primaryLabelAr.trim(), en: primaryLabelEn.trim() },
-              targetRoute: primaryTarget.trim() || '/shop',
-              style: 'primary',
-            }
-          : undefined,
-        secondaryCta: hasSecondaryCta
-          ? {
-              label: { ar: secondaryLabelAr.trim(), en: secondaryLabelEn.trim() },
-              targetRoute: secondaryTarget.trim() || '/shop',
-              style: 'link',
-            }
-          : undefined,
-      };
+      const next = { ...buildSection(), id: initial?.id ?? `sec-${pageKey}-${Date.now()}` };
       await onSave(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : isRtl ? 'حدث خطأ أثناء الحفظ' : 'Failed to save section.');
@@ -171,6 +158,17 @@ export function SectionEditor({
               {error}
             </div>
           )}
+
+          <details open className="rounded-xl border border-[#0C141C]/10 overflow-hidden">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#0C141C]">
+              {isRtl ? 'معاينة مباشرة للقسم' : 'Live section preview'}
+            </summary>
+            <div className="h-[280px] overflow-hidden border-t border-[#0C141C]/10 bg-white" inert>
+              <div style={{ zoom: 0.45, width: '222.22%' }}>
+                <CmsSectionList sections={[buildSection()]} />
+              </div>
+            </div>
+          </details>
 
           {/* Layout & Colors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">

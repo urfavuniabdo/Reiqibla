@@ -39,6 +39,7 @@ interface CmsContextValue {
   authMode: CmsAuthMode;
   session: CmsSession | null;
   loading: boolean;
+  ready: boolean;
   saving: boolean;
   lastError: string | null;
   clearError: () => void;
@@ -279,6 +280,10 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const authMode: CmsAuthMode = isRemoteApiConfigured() ? 'api' : 'local-preview';
 
   const [cms, setCms] = useState<CmsState>(() => {
+    if (authMode === 'api') {
+      const initial = createDefaultCmsState();
+      return { ...initial, categories: [], products: [], sections: [], media: [] };
+    }
     if (typeof window === 'undefined') return createDefaultCmsState();
     const stored = readStoredCmsState();
     if (!stored) return createDefaultCmsState();
@@ -292,6 +297,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   });
 
   const [loading, setLoading] = useState<boolean>(authMode === 'api');
+  const [ready, setReady] = useState(authMode !== 'api');
   const [saving, setSaving] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
 
@@ -326,11 +332,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     fetchCmsFromApi()
       .then((remote) => {
         if (!active) return;
-        const migrated = migrateEnsureEcosystemSections(migrateRemoveDuoBundle(migrateHomeHeroCta(remote)));
-        setCms(migrated);
-        void writeStoredCmsState(migrated).catch(() => {
-          // Cache write is best-effort here; the remote API remains the source of truth.
-        });
+        setCms(remote);
+        setReady(true);
       })
       .catch((err) => {
         if (!active) return;
@@ -359,11 +362,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           if (!session?.token) {
             throw new Error('Admin authentication required.');
           }
-          const saved = await saveCmsStateApi(stamped, session.token);
+          const saved = await saveCmsStateApi(cms, stamped, session.token);
           setCms(saved);
-          await writeStoredCmsState(saved).catch(() => {
-            // Cache write is best-effort; the remote API already saved the state.
-          });
           return saved;
         }
         setCms(stamped);
@@ -377,7 +377,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         setSaving(false);
       }
     },
-    [authMode, session]
+    [authMode, session, cms]
   );
 
   const loginAdmin = useCallback(async (email: string, password: string) => {
@@ -687,6 +687,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       authMode,
       session,
       loading,
+      ready,
       saving,
       lastError,
       clearError,
@@ -724,6 +725,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       authMode,
       session,
       loading,
+      ready,
       saving,
       lastError,
       clearError,
