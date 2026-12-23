@@ -28,6 +28,8 @@ import { ProductEditor } from '../components/admin/ProductEditor';
 import { SectionEditor } from '../components/admin/SectionEditor';
 import { CategoryEditor } from '../components/admin/CategoryEditor';
 import { formatCurrency, t } from '../utils/format';
+import { MediaThumb } from '../components/MediaThumb';
+import { firstImageUrl, isVideoUrl, mediaListFrom } from '../utils/media';
 
 type AdminTab = 'overview' | 'sections' | 'products' | 'categories' | 'brand' | 'media' | 'backup';
 
@@ -502,8 +504,12 @@ export function AdminPage() {
                       className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col sm:flex-row sm:items-center gap-4"
                     >
                       <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden bg-[#F2F2F2] shrink-0">
-                        {sec.image ? (
-                          <img src={sec.image} alt={t(sec.headline, locale)} className="w-full h-full object-cover" />
+                        {sec.image || sec.media?.length ? (
+                          <MediaThumb
+                            src={firstImageUrl(mediaListFrom(sec.image, sec.media), sec.image ?? '')}
+                            alt={t(sec.headline, locale)}
+                            className="w-full h-full object-cover"
+                          />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-xs text-[#6E6A66]">
                             {sec.layout}
@@ -689,7 +695,11 @@ export function AdminPage() {
                 {sortedCategories.map((cat) => (
                   <div key={cat.id} className="rounded-2xl overflow-hidden bg-white border border-[#0C141C]/[0.08] flex flex-col">
                     <div className="aspect-[16/9] bg-[#F2F2F2] overflow-hidden">
-                      <img src={cat.heroImage} alt={t(cat.name, locale)} className="w-full h-full object-cover" />
+                      <MediaThumb
+                        src={firstImageUrl(mediaListFrom(cat.heroImage, cat.heroMedia), cat.heroImage)}
+                        alt={t(cat.name, locale)}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
@@ -888,7 +898,7 @@ export function AdminPage() {
             <div className="space-y-6">
               <div className="p-5 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col md:flex-row gap-3 items-stretch md:items-center">
                 <input
-                  placeholder={isRtl ? 'اسم الصورة' : 'Image title'}
+                  placeholder={isRtl ? 'اسم الصورة أو الفيديو' : 'Image or video title'}
                   value={newMediaTitle}
                   onChange={(e) => setNewMediaTitle(e.target.value)}
                   className={inputCls}
@@ -925,22 +935,35 @@ export function AdminPage() {
                   className="h-10 px-5 rounded-lg bg-[#0C141C] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <Upload className="w-3.5 h-3.5" />
-                  <span>{isRtl ? 'رفع صورة' : 'Upload File'}</span>
+                  <span>{isRtl ? 'رفع صور أو فيديوهات' : 'Upload Files'}</span>
                 </button>
                 <input
                   ref={uploadInputRef}
                   type="file"
-                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  multiple
+                  accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/ogg,video/quicktime"
                   className="hidden"
                   onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
+                    const files = Array.from(e.target.files ?? []);
+                    if (files.length === 0) return;
+                    const errors: string[] = [];
+                    let uploadedCount = 0;
                     try {
-                      await uploadMediaFile(file, newMediaTitle || file.name, 'uploaded');
-                      setNewMediaTitle('');
-                      showToast(isRtl ? 'تم رفع الصورة بنجاح' : 'Image uploaded');
-                    } catch (err) {
-                      showToast(err instanceof Error ? err.message : 'Upload failed');
+                      for (const file of files) {
+                        try {
+                          await uploadMediaFile(file, newMediaTitle || file.name, 'uploaded');
+                          uploadedCount += 1;
+                        } catch (err) {
+                          errors.push(`${file.name}: ${err instanceof Error ? err.message : 'Upload failed'}`);
+                        }
+                      }
+                      if (uploadedCount > 0) {
+                        setNewMediaTitle('');
+                        showToast(
+                          isRtl ? `تم رفع ${uploadedCount} ملف بنجاح` : `${uploadedCount} file(s) uploaded`
+                        );
+                      }
+                      if (errors.length > 0) showToast(errors.join(' | '));
                     } finally {
                       e.target.value = '';
                     }
@@ -951,8 +974,13 @@ export function AdminPage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 {cms.media.map((item) => (
                   <div key={item.id} className="rounded-2xl overflow-hidden bg-white border border-[#0C141C]/[0.08] flex flex-col">
-                    <div className="aspect-[4/3] bg-[#F2F2F2] overflow-hidden">
-                      <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                    <div className="relative aspect-[4/3] bg-[#F2F2F2] overflow-hidden">
+                      <MediaThumb src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                      {isVideoUrl(item.url) && (
+                        <span className="absolute bottom-1.5 start-1.5 px-1.5 py-0.5 rounded bg-[#05090D]/75 text-white text-[9px] font-semibold">
+                          {isRtl ? 'فيديو' : 'Video'}
+                        </span>
+                      )}
                     </div>
                     <div className="p-3 flex items-center justify-between gap-2">
                       <p className="text-xs font-medium text-[#0C141C] truncate">{item.title}</p>

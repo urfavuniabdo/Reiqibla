@@ -2,6 +2,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { t } from '../utils/format';
+import { MediaThumb } from './MediaThumb';
+import { firstImageUrl, mediaListFrom } from '../utils/media';
 
 interface MegaMenuProps {
   onClose: () => void;
@@ -54,8 +56,8 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                   onClick={() => go({ name: 'category', slug: category.slug })}
                   className="aspect-[16/9] w-full rounded-xl overflow-hidden mb-3.5 text-start border border-[#0C141C]/[0.06] bg-[#F2F2F2]"
                 >
-                  <img
-                    src={category.heroImage}
+                  <MediaThumb
+                    src={firstImageUrl(mediaListFrom(category.heroImage, category.heroMedia), category.heroImage)}
                     alt={t(category.name, locale)}
                     className={`w-full h-full object-cover ${
                       category.heroObjectPosition ?? 'object-center'

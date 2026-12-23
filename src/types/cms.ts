@@ -54,6 +54,8 @@ export interface CmsSection {
   headline: LocalizedText;
   body: LocalizedText;
   image?: string;
+  /** Section media list (images/videos). They show one after another. `image` keeps the first item. */
+  media?: string[];
   imageAlt?: LocalizedText;
   filmCaption?: LocalizedText;
   primaryCta?: CmsSectionCta;

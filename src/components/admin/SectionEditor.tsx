@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { CmsSection, CmsSectionLayout, CmsSectionPageKey } from '../../types/cms';
-import { MediaPickerField } from './MediaPickerField';
+import { MediaListField } from './MediaListField';
+import { mediaListFrom } from '../../utils/media';
 
 interface SectionEditorProps {
   initial?: CmsSection;
@@ -53,7 +54,9 @@ export function SectionEditor({
   const [headlineEn, setHeadlineEn] = useState(initial?.headline.en ?? '');
   const [bodyAr, setBodyAr] = useState(initial?.body.ar ?? '');
   const [bodyEn, setBodyEn] = useState(initial?.body.en ?? '');
-  const [image, setImage] = useState(initial?.image ?? '/src/assets/images/concept_sanctuary_light_1797930260418.jpg');
+  const [media, setMedia] = useState<string[]>(() =>
+    mediaListFrom(initial?.image ?? '/src/assets/images/concept_sanctuary_light_1797930260418.jpg', initial?.media)
+  );
   const [filmCaptionAr, setFilmCaptionAr] = useState(initial?.filmCaption?.ar ?? '');
   const [filmCaptionEn, setFilmCaptionEn] = useState(initial?.filmCaption?.en ?? '');
   const [hasPrimaryCta, setHasPrimaryCta] = useState(Boolean(initial?.primaryCta));
@@ -76,6 +79,7 @@ export function SectionEditor({
     setError(null);
     setSubmitting(true);
     try {
+      const cleanMedia = media.map((item) => item.trim()).filter(Boolean);
       const next: CmsSection = {
         id: initial?.id ?? `sec-${pageKey}-${Date.now()}`,
         pageKey,
@@ -91,7 +95,8 @@ export function SectionEditor({
         eyebrow: { ar: eyebrowAr.trim(), en: eyebrowEn.trim() },
         headline: { ar: headlineAr.trim(), en: headlineEn.trim() },
         body: { ar: bodyAr.trim(), en: bodyEn.trim() },
-        image: image.trim() || undefined,
+        image: cleanMedia[0],
+        media: cleanMedia.length > 0 ? cleanMedia : undefined,
         imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
         filmCaption:
           filmCaptionAr.trim() || filmCaptionEn.trim()
@@ -287,11 +292,12 @@ export function SectionEditor({
           </div>
 
           {layout !== 'editorial-text' && (
-            <MediaPickerField
-              label={isRtl ? 'صورة السيكشن' : 'Section Image'}
-              value={image}
-              onChange={setImage}
+            <MediaListField
+              label={isRtl ? 'صور وفيديوهات السيكشن' : 'Section Images & Videos'}
+              values={media}
+              onChange={setMedia}
               isRtl={isRtl}
+              category="hero"
             />
           )}
 

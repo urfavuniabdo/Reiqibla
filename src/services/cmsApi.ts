@@ -21,6 +21,9 @@ export function isSafeMediaUrl(url: string): boolean {
   if (trimmed.startsWith('data:image/')) {
     return /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/i.test(trimmed);
   }
+  if (trimmed.startsWith('data:video/')) {
+    return /^data:video\/(mp4|webm|ogg|quicktime|x-m4v);base64,[A-Za-z0-9+/=]+$/i.test(trimmed);
+  }
   return false;
 }
 

@@ -4,7 +4,9 @@ import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { formatCurrency, t } from '../utils/format';
 import { AmbientFilm } from '../components/AmbientFilm';
+import { MediaCycle } from '../components/MediaCycle';
 import { Reveal } from '../components/Reveal';
+import { mediaListFrom } from '../utils/media';
 
 interface CategoryPageProps {
   slug: CategorySlug;
@@ -54,6 +56,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       {isDark ? (
         <AmbientFilm
           src={category.heroImage}
+          sources={category.heroMedia}
           alt={t(category.name, locale)}
           tone="dark"
           objectPosition={category.heroObjectPosition ?? 'object-center'}
@@ -90,6 +93,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
             <div className="md:rounded-[28px] overflow-hidden border border-[#0C141C]/[0.06]">
               <AmbientFilm
                 src={category.heroImage}
+                sources={category.heroMedia}
                 alt={t(category.name, locale)}
                 tone="light"
                 objectPosition={category.heroObjectPosition ?? 'object-center'}
@@ -158,13 +162,13 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                       <button
                         type="button"
                         onClick={() => openProductStory(product)}
-                        className="group block w-full h-full text-start focus-visible:outline-offset-[-2px]"
+                        className="group relative block w-full h-full text-start focus-visible:outline-offset-[-2px]"
                         aria-label={t(product.name, locale)}
                       >
-                        <img
-                          src={previewImage}
+                        <MediaCycle
+                          sources={[previewImage]}
                           alt={t(product.name, locale)}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                          className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />
                       </button>
                     </div>
@@ -417,11 +421,11 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                     otherIsDark ? 'bg-[#05090D] text-white' : 'bg-[#F2F2F2] text-[#0C141C]'
                   }`}
                 >
-                  <img
-                    src={other.heroImage}
+                  <MediaCycle
+                    sources={mediaListFrom(other.heroImage, other.heroMedia)}
                     alt={t(other.name, locale)}
                     loading="lazy"
-                    className={`absolute inset-0 w-full h-full object-cover ${
+                    className={`${
                       other.heroObjectPosition ?? 'object-center'
                     } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
                   />

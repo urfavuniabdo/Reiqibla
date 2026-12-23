@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { MediaCycle } from './MediaCycle';
+import { mediaListFrom } from '../utils/media';
 
 interface AmbientFilmProps {
-  src: string;
+  src?: string;
+  /** Optional list of images/videos. They show one after another. */
+  sources?: string[];
   alt: string;
   tone?: 'dark' | 'light';
   className?: string;
@@ -17,10 +21,11 @@ interface AmbientFilmProps {
 /**
  * Cinematic ambient motion frame replacing heavy/fragile external videos.
  * Uses GPU-composited slow-motion Ken Burns drift and an understated golden light sweep,
- * with an accessible Play/Pause toggle.
+ * with an accessible Play/Pause toggle. Supports one or many images/videos.
  */
 export function AmbientFilm({
   src,
+  sources,
   alt,
   tone = 'dark',
   className = '',
@@ -32,6 +37,7 @@ export function AmbientFilm({
 }: AmbientFilmProps) {
   const { ui } = useApp();
   const [paused, setPaused] = useState(false);
+  const media = mediaListFrom(src, sources);
 
   const defaultOverlay =
     tone === 'dark'
@@ -44,12 +50,13 @@ export function AmbientFilm({
         tone === 'dark' ? 'bg-[#05090D] text-white' : 'bg-[#FFFFFF] text-[#0C141C]'
       } ${className}`}
     >
-      <img
-        src={src}
+      <MediaCycle
+        sources={media}
         alt={alt}
+        paused={paused}
         loading={loading}
-        data-paused={paused ? 'true' : 'false'}
-        className={`absolute inset-0 w-full h-full object-cover ${objectPosition} ambient-kenburns`}
+        objectPosition={objectPosition}
+        kenburns
       />
 
       {/* Subtle golden atmospheric sweep */}
@@ -69,7 +76,7 @@ export function AmbientFilm({
       <div className="relative z-10 w-full h-full">{children}</div>
 
       {/* Discreet ambient film control */}
-      {showControl && (
+      {showControl && media.length > 0 && (
         <div className="absolute bottom-5 end-5 md:bottom-7 md:end-8 z-20">
           <button
             type="button"

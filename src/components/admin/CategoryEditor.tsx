@@ -4,6 +4,8 @@ import type { CmsCategory, CmsProduct } from '../../types/cms';
 import type { CategorySlug } from '../../types/store';
 import { slugify } from '../../services/cmsApi';
 import { MediaPickerField } from './MediaPickerField';
+import { MediaListField } from './MediaListField';
+import { mediaListFrom } from '../../utils/media';
 
 interface CategoryEditorProps {
   initial?: CmsCategory;
@@ -28,8 +30,11 @@ export function CategoryEditor({
   const [code, setCode] = useState(initial?.code ?? '');
   const [tone, setTone] = useState<CmsCategory['tone']>(initial?.tone ?? 'light');
   const [visible, setVisible] = useState(initial?.visible ?? true);
-  const [heroImage, setHeroImage] = useState(
-    initial?.heroImage ?? '/src/assets/images/category_watches_gallery_1797935635314.jpg'
+  const [heroMedia, setHeroMedia] = useState<string[]>(() =>
+    mediaListFrom(
+      initial?.heroImage ?? '/src/assets/images/category_watches_gallery_1797935635314.jpg',
+      initial?.heroMedia
+    )
   );
   const [secondaryImage, setSecondaryImage] = useState(initial?.secondaryImage ?? '');
   const [eyebrowAr, setEyebrowAr] = useState(initial?.eyebrow.ar ?? '');
@@ -58,6 +63,7 @@ export function CategoryEditor({
     setSubmitting(true);
     try {
       const cleanSlug = (initial?.slug ?? slugify(slug || nameEn)) as CategorySlug;
+      const cleanHeroMedia = heroMedia.map((item) => item.trim()).filter(Boolean);
       const next: CmsCategory = {
         id: (initial?.id ?? cleanSlug) as CategorySlug,
         slug: cleanSlug,
@@ -65,7 +71,8 @@ export function CategoryEditor({
         tone,
         visible,
         sortOrder: initial?.sortOrder ?? nextSortOrder,
-        heroImage,
+        heroImage: cleanHeroMedia[0] ?? '',
+        heroMedia: cleanHeroMedia.length > 0 ? cleanHeroMedia : undefined,
         heroObjectPosition: initial?.heroObjectPosition ?? 'object-center',
         secondaryImage: secondaryImage.trim() || undefined,
         name: { ar: nameAr.trim(), en: nameEn.trim() },
@@ -151,8 +158,14 @@ export function CategoryEditor({
             <textarea dir="ltr" placeholder="Description EN" value={descEn} onChange={(e) => setDescEn(e.target.value)} className={areaCls} />
           </div>
 
-          <MediaPickerField label={isRtl ? 'الصورة الرئيسية للفئة' : 'Category Hero Image'} value={heroImage} onChange={setHeroImage} isRtl={isRtl} />
-          <MediaPickerField label={isRtl ? 'صورة ثانوية للعرض (اختياري)' : 'Secondary Showcase Image (Optional)'} value={secondaryImage} onChange={setSecondaryImage} isRtl={isRtl} />
+          <MediaListField
+            label={isRtl ? 'صور وفيديوهات الفئة الرئيسية' : 'Category Hero Images & Videos'}
+            values={heroMedia}
+            onChange={setHeroMedia}
+            isRtl={isRtl}
+            category="hero"
+          />
+          <MediaPickerField label={isRtl ? 'صورة أو فيديو ثانوي للعرض (اختياري)' : 'Secondary Showcase Image/Video (Optional)'} value={secondaryImage} onChange={setSecondaryImage} isRtl={isRtl} />
 
           <div className="p-4 rounded-xl bg-white border border-[#0C141C]/10 space-y-2">
             <p className="text-xs font-semibold text-[#0C141C]">

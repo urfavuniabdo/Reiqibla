@@ -20,6 +20,7 @@ import type {
   CmsTheme,
 } from '../types/cms';
 import { createDefaultCmsState, DEFAULT_CMS_THEME } from '../data/cmsDefaults';
+import { isVideoFile } from '../utils/media';
 import {
   fetchCmsFromApi,
   isRemoteApiConfigured,
@@ -491,12 +492,30 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       title: string,
       category: CmsMediaItem['category']
     ): Promise<CmsMediaItem> => {
-      const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
-      if (!allowed.includes(file.type)) {
-        throw new Error('Only PNG, JPEG, WEBP, or GIF images are allowed.');
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        throw new Error('Image size must be 5 MB or less.');
+      const allowedImages = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+      const allowedVideos = ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime', 'video/x-m4v'];
+      const isVideo = isVideoFile(file);
+      if (isVideo) {
+        if (file.type && !allowedVideos.includes(file.type)) {
+          throw new Error(
+            'صيغة الفيديو غير مدعومة. استخدم MP4 أو WEBM أو OGG. / Unsupported video format. Use MP4, WEBM, or OGG.'
+          );
+        }
+        const maxVideoMb = authMode === 'api' ? 100 : 25;
+        if (file.size > maxVideoMb * 1024 * 1024) {
+          throw new Error(
+            `حجم الفيديو يجب أن يكون ${maxVideoMb} ميجابايت أو أقل. / Video size must be ${maxVideoMb} MB or less.`
+          );
+        }
+      } else {
+        if (!allowedImages.includes(file.type)) {
+          throw new Error(
+            'مسموح فقط بصور PNG أو JPEG أو WEBP أو GIF، أو فيديو MP4 أو WEBM أو OGG. / Only PNG, JPEG, WEBP, GIF images and MP4, WEBM, OGG videos are allowed.'
+          );
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error('حجم الصورة يجب أن يكون 5 ميجابايت أو أقل. / Image size must be 5 MB or less.');
+        }
       }
       if (authMode === 'api' && session?.token) {
         const uploaded = await uploadMediaApi(file, title, category, session.token);
@@ -510,9 +529,10 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         setCms((prev) => ({ ...prev, media: [item, ...prev.media] }));
         return item;
       }
-      const dataUrl = await readOptimizedImageAsDataUrl(file);
+      // Images are compressed to WebP; videos are stored as they are (base64 data URL).
+      const dataUrl = isVideo ? await readFileAsDataUrl(file) : await readOptimizedImageAsDataUrl(file);
       const item: CmsMediaItem = {
-        id: `media-${Date.now()}`,
+        id: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         title: title.trim() || file.name,
         url: dataUrl,
         category,

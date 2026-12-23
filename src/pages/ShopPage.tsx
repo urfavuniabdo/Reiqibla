@@ -4,6 +4,8 @@ import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { formatCurrency, t } from '../utils/format';
 import { Reveal } from '../components/Reveal';
+import { MediaThumb } from '../components/MediaThumb';
+import { firstImageUrl, mediaListFrom } from '../utils/media';
 
 interface ShopPageProps {
   initialCategory?: ProductCategory | 'all';
@@ -67,8 +69,8 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                   className="block w-full h-full focus-visible:outline-offset-[-2px]"
                   aria-label={t(category.name, locale)}
                 >
-                  <img
-                    src={category.heroImage}
+                  <MediaThumb
+                    src={firstImageUrl(mediaListFrom(category.heroImage, category.heroMedia), category.heroImage)}
                     alt={t(category.name, locale)}
                     className={`w-full h-full object-cover ${
                       category.heroObjectPosition ?? 'object-center'

@@ -22,6 +22,7 @@ import { useCms } from '../context/CmsContext';
 import { CONCEPT_MEDIA } from '../data/products';
 import { formatCurrency, t } from '../utils/format';
 import { AmbientFilm } from '../components/AmbientFilm';
+import { MediaCycle } from '../components/MediaCycle';
 import { ProductSubNav, type SubNavItem } from '../components/ProductSubNav';
 import { GroupedSpecsSection } from '../components/GroupedSpecsSection';
 import { ColorReelStage } from '../components/ColorReelStage';
@@ -44,6 +45,8 @@ interface StoryChapter {
 interface ProductStoryConfig {
   heroTone: 'dark' | 'light';
   heroImage: string;
+  /** Optional hero media list (images/videos) from the product gallery. */
+  heroSources?: string[];
   heroObjectPosition?: string;
   heroCaption: LocalizedText;
   eyebrow: LocalizedText;
@@ -417,9 +420,11 @@ interface ProductExperiencePageProps {
 function buildDynamicStory(product: Product): ProductStoryConfig {
   const firstVariant = product.variants[0];
   const heroImage = product.gallery[0]?.src || firstVariant?.image || CONCEPT_MEDIA.heroMonolith;
+  const heroSources = product.gallery.map((g) => g.src).filter(Boolean);
   return {
     heroTone: product.category === 'qwatch' ? 'light' : 'dark',
     heroImage,
+    heroSources: heroSources.length > 0 ? heroSources : undefined,
     heroCaption: product.tagline,
     eyebrow: { ar: product.code || product.name.en, en: product.code || product.name.en },
     headline: product.tagline,
@@ -562,6 +567,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
         {isDarkHero ? (
           <AmbientFilm
             src={story.heroImage}
+            sources={story.heroSources}
             alt={t(product.name, locale)}
             tone="dark"
             className="min-h-[82vh] md:min-h-[88vh] flex items-center"
@@ -637,6 +643,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               <div className="md:rounded-[28px] overflow-hidden">
                 <AmbientFilm
                   src={story.heroImage}
+                  sources={story.heroSources}
                   alt={t(product.name, locale)}
                   tone="light"
                   objectPosition={story.heroObjectPosition ?? 'object-center'}
@@ -710,12 +717,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               id={chapter.id}
               className="scroll-mt-subnav relative min-h-[72vh] md:min-h-[82vh] bg-[#05090D] text-white flex items-end overflow-hidden"
             >
-              <img
-                src={chapter.image}
-                alt={t(chapter.alt, locale)}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
+              <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#05090D]/92 via-[#05090D]/32 to-[#05090D]/28"
@@ -756,13 +758,8 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                     {t(chapter.body, locale)}
                   </p>
                 </Reveal>
-                <div className="aspect-[16/9] w-full rounded-[28px] overflow-hidden border border-white/[0.08]">
-                  <img
-                    src={chapter.image}
-                    alt={t(chapter.alt, locale)}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center"
-                  />
+                <div className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden border border-white/[0.08]">
+                  <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
                 </div>
               </div>
             </section>
@@ -863,18 +860,13 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
 
               <div className={`lg:col-span-7 ${chapter.reverse ? 'lg:order-1' : ''}`}>
                 <div
-                  className={`aspect-[16/10] w-full rounded-[28px] overflow-hidden ${
+                  className={`relative aspect-[16/10] w-full rounded-[28px] overflow-hidden ${
                     isSplitDark
                       ? 'border border-white/[0.08]'
                       : 'border border-[#0C141C]/[0.07] shadow-[0_24px_60px_rgba(12,20,28,0.08)]'
                   }`}
                 >
-                  <img
-                    src={chapter.image}
-                    alt={t(chapter.alt, locale)}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center"
-                  />
+                  <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
                 </div>
               </div>
             </div>

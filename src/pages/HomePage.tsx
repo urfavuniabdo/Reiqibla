@@ -5,7 +5,9 @@ import { useCms } from '../context/CmsContext';
 import { parseHashToRoute } from '../utils/router';
 import { t } from '../utils/format';
 import { AmbientFilm } from '../components/AmbientFilm';
+import { MediaCycle } from '../components/MediaCycle';
 import { Reveal } from '../components/Reveal';
+import { mediaListFrom } from '../utils/media';
 
 function isExternalUrl(target: string): boolean {
   return target.startsWith('https://') || target.startsWith('http://');
@@ -99,12 +101,12 @@ export function HomePage() {
                           : ''
                       }`}
                     >
-                      {item.image && (
-                        <img
-                          src={item.image}
+                      {mediaListFrom(item.image, item.media).length > 0 && (
+                        <MediaCycle
+                          sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
-                          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                          className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />
                       )}
                       <div
@@ -179,6 +181,7 @@ export function HomePage() {
             <AmbientFilm
               key={section.id}
               src={section.image || ''}
+              sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone="dark"
               className="min-h-[92vh] md:min-h-[96vh] flex items-center"
@@ -251,12 +254,11 @@ export function HomePage() {
             >
               {/* Mobile: text sits over the image */}
               <div className="relative lg:hidden min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden">
-                {section.image && (
-                  <img
-                    src={section.image}
+                {mediaListFrom(section.image, section.media).length > 0 && (
+                  <MediaCycle
+                    sources={mediaListFrom(section.image, section.media)}
                     alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover object-center"
                   />
                 )}
                 <div
@@ -360,12 +362,11 @@ export function HomePage() {
                     reverse ? 'lg:order-1' : ''
                   }`}
                 >
-                  {section.image && (
-                    <img
-                      src={section.image}
+                  {mediaListFrom(section.image, section.media).length > 0 && (
+                    <MediaCycle
+                      sources={mediaListFrom(section.image, section.media)}
                       alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                       loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-center"
                     />
                   )}
                 </div>
@@ -379,6 +380,7 @@ export function HomePage() {
             <AmbientFilm
               key={section.id}
               src={section.image || ''}
+              sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone={isDark ? 'dark' : 'light'}
               loading="lazy"
@@ -509,6 +511,7 @@ export function HomePage() {
           <AmbientFilm
             key={section.id}
             src={section.image || ''}
+            sources={section.media}
             alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
             tone="dark"
             loading="lazy"

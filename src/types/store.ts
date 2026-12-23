@@ -189,6 +189,8 @@ export interface CategoryDefinition {
   code: string;
   tone: 'dark' | 'light' | 'sand';
   heroImage: string;
+  /** Category hero media list (images/videos). They show one after another. `heroImage` keeps the first item. */
+  heroMedia?: string[];
   heroObjectPosition?: string;
   secondaryImage?: string;
   name: LocalizedText;

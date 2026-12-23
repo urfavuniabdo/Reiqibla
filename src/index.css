@@ -149,6 +149,27 @@ html[dir="rtl"] .font-editorial {
   animation-play-state: paused;
 }
 
+/* Media carousel cross-fade */
+@keyframes mediaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.media-fade-in {
+  animation: mediaFadeIn 900ms ease both;
+}
+
+/* Keep the slow Ken Burns drift after the cross-fade ends */
+.ambient-kenburns.media-fade-in {
+  animation:
+    mediaFadeIn 900ms ease both,
+    kenBurnsSlow 26s ease-in-out 900ms infinite;
+}
+
 /* Soft page & overlay entrance animations */
 @keyframes fadeSlideIn {
   from {

@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { Plus, Trash2, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Plus, Trash2, Upload, X } from 'lucide-react';
 import type { CmsProduct } from '../../types/cms';
 import type { AvailabilityStatus, ProductCategory, ProductFaqItem, ProductFeatureStory, ProductSpecItem, ProductVariant } from '../../types/store';
 import { slugify } from '../../services/cmsApi';
-import { MediaPickerField } from './MediaPickerField';
+import { useCms } from '../../context/CmsContext';
+import { MediaPickerField, MEDIA_ACCEPT_IMAGES, MEDIA_ACCEPT_VIDEOS } from './MediaPickerField';
 
 interface ProductEditorProps {
   initial?: CmsProduct;
@@ -75,6 +76,35 @@ export function ProductEditor({
   );
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const { uploadMediaFile } = useCms();
+  const galleryMultiInputRef = useRef<HTMLInputElement>(null);
+  const [galleryUploading, setGalleryUploading] = useState(false);
+  const [galleryError, setGalleryError] = useState<string | null>(null);
+
+  const handleGalleryMultiUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+    setGalleryError(null);
+    setGalleryUploading(true);
+    const added: Array<{ src: string; alt: { ar: string; en: string }; style: 'editorial' }> = [];
+    const errors: string[] = [];
+    try {
+      const mediaCategory = category === 'qwatch' ? 'watch' : category === 'zikr-ring' ? 'ring' : 'accessory';
+      for (const file of files) {
+        try {
+          const uploaded = await uploadMediaFile(file, file.name.replace(/\.[^/.]+$/, ''), mediaCategory);
+          added.push({ src: uploaded.url, alt: { ar: '', en: '' }, style: 'editorial' });
+        } catch (err) {
+          errors.push(`${file.name}: ${err instanceof Error ? err.message : isRtl ? 'فشل الرفع' : 'Upload failed'}`);
+        }
+      }
+      if (added.length > 0) setGallery((prev) => [...prev, ...added]);
+      if (errors.length > 0) setGalleryError(errors.join(' | '));
+    } finally {
+      setGalleryUploading(false);
+      e.target.value = '';
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -415,6 +445,7 @@ export function ProductEditor({
                     }
                     isRtl={isRtl}
                     category={category === 'qwatch' ? 'watch' : category === 'zikr-ring' ? 'ring' : 'accessory'}
+                    allowVideo={false}
                   />
                 </div>
               ))}
@@ -423,25 +454,49 @@ export function ProductEditor({
 
           {/* Gallery */}
           <section className="space-y-3 pt-6 border-t border-[#0C141C]/10">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A9761C]">
-                {isRtl ? '03 · معرض صور المنتج' : '03 · Product Gallery'}
+                {isRtl ? '03 · معرض صور وفيديوهات المنتج' : '03 · Product Gallery (Images & Videos)'}
               </h3>
-              <button
-                type="button"
-                onClick={() =>
-                  setGallery((prev) => [...prev, { src: '', alt: { ar: '', en: '' }, style: 'editorial' }])
-                }
-                className="h-8 px-3 rounded-lg border border-[#0C141C]/15 bg-white text-xs font-medium inline-flex items-center gap-1"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>{isRtl ? 'إضافة صورة' : 'Add Image'}</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGallery((prev) => [...prev, { src: '', alt: { ar: '', en: '' }, style: 'editorial' }])
+                  }
+                  className="h-8 px-3 rounded-lg border border-[#0C141C]/15 bg-white text-xs font-medium inline-flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{isRtl ? 'إضافة ملف' : 'Add Media'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={galleryUploading}
+                  onClick={() => galleryMultiInputRef.current?.click()}
+                  className="h-8 px-3 rounded-lg bg-[#0C141C] text-white text-xs font-medium inline-flex items-center gap-1 disabled:opacity-50"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>
+                    {galleryUploading
+                      ? isRtl ? 'جاري الرفع...' : 'Uploading...'
+                      : isRtl ? 'رفع عدة ملفات' : 'Upload Multiple'}
+                  </span>
+                </button>
+                <input
+                  ref={galleryMultiInputRef}
+                  type="file"
+                  multiple
+                  accept={`${MEDIA_ACCEPT_IMAGES},${MEDIA_ACCEPT_VIDEOS}`}
+                  className="hidden"
+                  onChange={handleGalleryMultiUpload}
+                />
+              </div>
             </div>
+            {galleryError && <p className="text-xs text-[#9E2A2B] whitespace-pre-wrap">{galleryError}</p>}
             {gallery.map((img, idx) => (
               <div key={idx} className="p-3 rounded-xl bg-white border border-[#0C141C]/10 space-y-2">
                 <MediaPickerField
-                  label={isRtl ? `صورة #${idx + 1}` : `Image #${idx + 1}`}
+                  label={isRtl ? `ملف #${idx + 1}` : `Media #${idx + 1}`}
                   value={img.src}
                   onChange={(url) => setGallery((prev) => prev.map((g, i) => (i === idx ? { ...g, src: url } : g)))}
                   isRtl={isRtl}
@@ -534,7 +589,7 @@ export function ProductEditor({
                   <textarea dir="ltr" placeholder="Description EN" value={fs.description.en} onChange={(e) => setFeatureStories((p) => p.map((x, i) => (i === idx ? { ...x, description: { ...x.description, en: e.target.value } } : x)))} className={areaCls} />
                 </div>
                 <MediaPickerField
-                  label={isRtl ? 'صورة الفصل' : 'Chapter Image'}
+                  label={isRtl ? 'صورة أو فيديو الفصل' : 'Chapter Image/Video'}
                   value={fs.image}
                   onChange={(url) => setFeatureStories((p) => p.map((x, i) => (i === idx ? { ...x, image: url } : x)))}
                   isRtl={isRtl}
