@@ -27,6 +27,8 @@ import { BrandMark } from '../components/BrandMark';
 import { ProductEditor } from '../components/admin/ProductEditor';
 import { SectionEditor } from '../components/admin/SectionEditor';
 import { CategoryEditor } from '../components/admin/CategoryEditor';
+import { AboutMediaEditor } from '../components/admin/AboutMediaEditor';
+import { getAboutMedia } from '../data/aboutMedia';
 import { formatCurrency, t } from '../utils/format';
 import { MediaThumb } from '../components/MediaThumb';
 import { firstImageUrl, isVideoUrl, mediaListFrom } from '../utils/media';
@@ -78,6 +80,7 @@ export function AdminPage() {
   const [editingProduct, setEditingProduct] = useState<CmsProduct | 'new' | null>(null);
   const [editingSection, setEditingSection] = useState<CmsSection | 'new' | null>(null);
   const [editingCategory, setEditingCategory] = useState<CmsCategory | 'new' | null>(null);
+  const [editingAboutMedia, setEditingAboutMedia] = useState(false);
 
   // Login state (for live .NET 10 API mode)
   const [email, setEmail] = useState('');
@@ -207,6 +210,8 @@ export function AdminPage() {
 
   const sortedProducts = [...cms.products].sort((a, b) => a.sortOrder - b.sortOrder);
   const sortedCategories = [...cms.categories].sort((a, b) => a.sortOrder - b.sortOrder);
+  const selectedCategory = cms.categories.find((cat) => cat.slug === sectionPageFilter);
+  const aboutMedia = getAboutMedia(cms.siteTexts.aboutMedia);
 
   const moveSection = async (idx: number, dir: -1 | 1) => {
     const targetIdx = idx + dir;
@@ -482,6 +487,36 @@ export function AdminPage() {
                   <span>{isRtl ? 'إضافة سيكشن جديد' : 'Add Section'}</span>
                 </button>
               </div>
+
+              {selectedCategory && (
+                <div className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden bg-[#F2F2F2] shrink-0">
+                    <MediaThumb src={firstImageUrl(mediaListFrom(selectedCategory.heroImage, selectedCategory.heroMedia), selectedCategory.heroImage)} alt={t(selectedCategory.name, locale)} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold text-[#0C141C]">{isRtl ? `صور صفحة ${selectedCategory.name.ar}` : `${selectedCategory.name.en} page media`}</h3>
+                    <p className="text-xs text-[#6E6A66] mt-1">{isRtl ? 'تحكم في صور خلفية الفئة وصور العرض داخلها.' : 'Edit the category hero and its product showcase media.'}</p>
+                  </div>
+                  <button type="button" onClick={() => setEditingCategory(selectedCategory)} className="h-9 px-4 rounded-lg bg-[#0C141C] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5">
+                    <Pencil className="w-3.5 h-3.5" />{isRtl ? 'تعديل صور الفئة' : 'Edit category media'}
+                  </button>
+                </div>
+              )}
+
+              {sectionPageFilter === 'about' && (
+                <div className="p-4 rounded-2xl bg-white border border-[#0C141C]/[0.08] flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden bg-[#F2F2F2] shrink-0">
+                    <MediaThumb src={firstImageUrl(aboutMedia.hero, aboutMedia.hero[0] ?? '')} alt={isRtl ? 'صفحة عن iQibla' : 'About page'} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-semibold text-[#0C141C]">{isRtl ? 'صور صفحة عن iQibla' : 'About page media'}</h3>
+                    <p className="text-xs text-[#6E6A66] mt-1">{isRtl ? 'صور خلفية الصفحة ومعرض فلسفة iQibla.' : 'Page background and iQibla philosophy gallery.'}</p>
+                  </div>
+                  <button type="button" onClick={() => setEditingAboutMedia(true)} className="h-9 px-4 rounded-lg bg-[#0C141C] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5">
+                    <Pencil className="w-3.5 h-3.5" />{isRtl ? 'تعديل الصور' : 'Edit media'}
+                  </button>
+                </div>
+              )}
 
               <div className="space-y-3">
                 {pageSections.length === 0 ? (
@@ -1099,6 +1134,19 @@ export function AdminPage() {
             await upsertCategory(cat);
             setEditingCategory(null);
             showToast(isRtl ? 'تم حفظ الفئة بنجاح' : 'Category saved');
+          }}
+        />
+      )}
+
+      {editingAboutMedia && (
+        <AboutMediaEditor
+          initial={aboutMedia}
+          isRtl={isRtl}
+          onCancel={() => setEditingAboutMedia(false)}
+          onSave={async (media) => {
+            await updateSiteTexts({ ...cms.siteTexts, aboutMedia: media });
+            setEditingAboutMedia(false);
+            showToast(isRtl ? 'تم حفظ صور صفحة عن iQibla' : 'About page media saved');
           }}
         />
       )}

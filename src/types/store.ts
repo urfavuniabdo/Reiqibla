@@ -183,6 +183,8 @@ export interface CategoryDefinition {
   heroMedia?: string[];
   heroObjectPosition?: string;
   secondaryImage?: string;
+  /** Optional showcase media. The first item is also stored in secondaryImage. */
+  secondaryMedia?: string[];
   name: LocalizedText;
   eyebrow: LocalizedText;
   headline: LocalizedText;

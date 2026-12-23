@@ -7,6 +7,7 @@ import { AmbientFilm } from '../components/AmbientFilm';
 import { MediaCycle } from '../components/MediaCycle';
 import { Reveal } from '../components/Reveal';
 import { mediaListFrom } from '../utils/media';
+import { CmsSectionList } from '../components/CmsSectionList';
 
 interface CategoryPageProps {
   slug: CategorySlug;
@@ -14,7 +15,7 @@ interface CategoryPageProps {
 
 export function CategoryPage({ slug }: CategoryPageProps) {
   const { locale, isRtl, ui, navigate } = useApp();
-  const { visibleCategories, getCategoryBySlug, getProductsForCategory } = useCms();
+  const { visibleCategories, getCategoryBySlug, getProductsForCategory, getSectionsForPage } = useCms();
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
   const category = getCategoryBySlug(slug);
 
@@ -34,6 +35,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   }
 
   const products = getProductsForCategory(category);
+  const sections = getSectionsForPage(slug);
   const otherCategories = visibleCategories.filter((c) => c.slug !== category.slug);
   const isDark = category.tone === 'dark';
   const isSand = category.tone === 'sand';
@@ -105,6 +107,8 @@ export function CategoryPage({ slug }: CategoryPageProps) {
         </section>
       )}
 
+      {sections.length > 0 && <CmsSectionList sections={sections} />}
+
       {/* ACT 2 — Products Showcase OR Prepared Empty State */}
       {products.length > 0 ? (
         <section
@@ -144,7 +148,8 @@ export function CategoryPage({ slug }: CategoryPageProps) {
               {products.map((product, idx) => {
                 const firstVariant = product.variants[0];
                 const canBuy = product.variants.some((v) => v.availability !== 'coming-soon');
-                const previewImage = category.secondaryImage ?? firstVariant.image;
+                const showcaseMedia = mediaListFrom(category.secondaryImage, category.secondaryMedia);
+                const previewMedia = showcaseMedia.length ? showcaseMedia : [firstVariant.image];
                 const localCode = `${String(idx + 1).padStart(2, '0')} · ${product.name.en.toUpperCase()}`;
 
                 return (
@@ -165,7 +170,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                         aria-label={t(product.name, locale)}
                       >
                         <MediaCycle
-                          sources={[previewImage]}
+                          sources={previewMedia}
                           alt={t(product.name, locale)}
                           className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />

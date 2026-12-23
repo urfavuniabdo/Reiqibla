@@ -2,6 +2,7 @@ import type { CmsMediaItem, CmsSection, CmsState, CmsTheme } from '../types/cms'
 import { CATEGORIES } from './categories';
 import { CONCEPT_MEDIA, PRODUCTS } from './products';
 import { UI_COPY } from '../i18n/translations';
+import { DEFAULT_ABOUT_MEDIA } from './aboutMedia';
 
 export const DEFAULT_CMS_THEME: CmsTheme = {
   obsidian: '#0C141C',
@@ -51,12 +52,12 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     filmCaption: { ar: UI_COPY.ar.ambientFilm.heroCaption, en: UI_COPY.en.ambientFilm.heroCaption },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
-      targetRoute: '#/shop',
+      targetRoute: '/shop',
       style: 'primary',
     },
     secondaryCta: {
       label: { ar: UI_COPY.ar.actions.buy, en: UI_COPY.en.actions.buy },
-      targetRoute: '#/buy/zikr-ring-jood-lite',
+      targetRoute: '/buy/zikr-ring-jood-lite',
       style: 'secondary',
     },
   },
@@ -75,12 +76,12 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     imageAlt: { ar: 'دراسة معمارية لساعة كيو وتش اس 6', en: 'Qwatch S6 Lite architectural glass study' },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
-      targetRoute: '#/qwatch',
+      targetRoute: '/qwatch',
       style: 'primary',
     },
     secondaryCta: {
       label: { ar: UI_COPY.ar.actions.buy, en: UI_COPY.en.actions.buy },
-      targetRoute: '#/buy/qwatch-s6-lite',
+      targetRoute: '/buy/qwatch-s6-lite',
       style: 'link',
     },
   },
@@ -99,12 +100,12 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     filmCaption: { ar: UI_COPY.ar.ambientFilm.macroCaption, en: UI_COPY.en.ambientFilm.macroCaption },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
-      targetRoute: '#/zikr-ring',
+      targetRoute: '/zikr-ring',
       style: 'primary',
     },
     secondaryCta: {
       label: { ar: UI_COPY.ar.actions.buy, en: UI_COPY.en.actions.buy },
-      targetRoute: '#/buy/zikr-ring-jood-lite',
+      targetRoute: '/buy/zikr-ring-jood-lite',
       style: 'link',
     },
   },
@@ -123,7 +124,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     imageAlt: { ar: UI_COPY.ar.home.ecosystemTitle, en: UI_COPY.en.home.ecosystemTitle },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.exploreEcosystem, en: UI_COPY.en.actions.exploreEcosystem },
-      targetRoute: '#/ecosystem',
+      targetRoute: '/ecosystem',
       style: 'link',
     },
   },
@@ -142,7 +143,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     imageAlt: { ar: UI_COPY.ar.home.philosophyTitle, en: UI_COPY.en.home.philosophyTitle },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
-      targetRoute: '#/about',
+      targetRoute: '/about',
       style: 'link',
     },
   },
@@ -161,12 +162,12 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     filmCaption: { ar: UI_COPY.ar.ambientFilm.sanctuaryCaption, en: UI_COPY.en.ambientFilm.sanctuaryCaption },
     primaryCta: {
       label: { ar: UI_COPY.ar.nav.shop, en: UI_COPY.en.nav.shop },
-      targetRoute: '#/shop',
+      targetRoute: '/shop',
       style: 'primary',
     },
     secondaryCta: {
       label: { ar: UI_COPY.ar.nav.track, en: UI_COPY.en.nav.track },
-      targetRoute: '#/tracking',
+      targetRoute: '/tracking',
       style: 'secondary',
     },
   },
@@ -234,6 +235,10 @@ export function createDefaultCmsState(): CmsState {
     updatedAtIso: new Date().toISOString(),
     theme: { ...DEFAULT_CMS_THEME },
     siteTexts: {
+      aboutMedia: {
+        hero: [...DEFAULT_ABOUT_MEDIA.hero],
+        gallery: [...DEFAULT_ABOUT_MEDIA.gallery],
+      },
       brandName: 'iQIBLA',
       brandTagline: { ar: UI_COPY.ar.brand.tagline, en: UI_COPY.en.brand.tagline },
       brandSubTagline: { ar: UI_COPY.ar.brand.subTagline, en: UI_COPY.en.brand.subTagline },

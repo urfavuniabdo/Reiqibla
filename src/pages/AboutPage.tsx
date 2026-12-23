@@ -1,18 +1,23 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { CONCEPT_MEDIA } from '../data/products';
 import { AmbientFilm } from '../components/AmbientFilm';
-import { SmartImage } from '../components/SmartImage';
+import { MediaThumb } from '../components/MediaThumb';
+import { CmsSectionList } from '../components/CmsSectionList';
+import { useCms } from '../context/CmsContext';
+import { getAboutMedia } from '../data/aboutMedia';
 
 export function AboutPage() {
   const { isRtl, ui, navigate } = useApp();
+  const { cms, getSectionsForPage } = useCms();
+  const media = getAboutMedia(cms.siteTexts.aboutMedia);
+  const sections = getSectionsForPage('about');
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
 
   return (
     <div className="animate-page-enter bg-[#FFFFFF]">
       {/* Dark Architectural Hero */}
       <AmbientFilm
-        src={CONCEPT_MEDIA.sanctuaryLight}
+        sources={media.hero}
         alt={ui.about.title}
         tone="dark"
         className="min-h-[78vh] flex items-center"
@@ -44,24 +49,22 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="max-w-[1160px] mx-auto px-5 md:px-8 mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="aspect-[16/10] rounded-2xl overflow-hidden">
-            <SmartImage
-              src={CONCEPT_MEDIA.zikrMacroGold}
-              alt="Precision matte obsidian and brushed gold macro study"
-              tone="dark"
-              className="w-full h-full"
-            />
+        {media.gallery.length > 0 && (
+          <div className="max-w-[1160px] mx-auto px-5 md:px-8 mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {media.gallery.map((src, index) => (
+              <div key={`${index}-${src}`} className="aspect-[16/10] rounded-2xl overflow-hidden bg-[#F2F2F2]">
+                <MediaThumb
+                  src={src}
+                  alt={isRtl ? `صورة فلسفة iQibla ${index + 1}` : `iQibla philosophy image ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
           </div>
-          <div className="aspect-[16/10] rounded-2xl overflow-hidden">
-            <SmartImage
-              src={CONCEPT_MEDIA.ecosystemWaves}
-              alt="Concentric brushed brass rings on warm limestone"
-              className="w-full h-full"
-            />
-          </div>
-        </div>
+        )}
       </section>
+
+      {sections.length > 0 && <CmsSectionList sections={sections} />}
 
       <section className="max-w-[1160px] mx-auto px-5 md:px-8 py-20 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">

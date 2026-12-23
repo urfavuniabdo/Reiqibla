@@ -14,19 +14,19 @@ interface SectionEditorProps {
 }
 
 const ROUTE_PRESETS = [
-  { labelAr: 'الرئيسية', labelEn: 'Home', value: '#/' },
-  { labelAr: 'كل الفئات / المتجر', labelEn: 'Shop', value: '#/shop' },
-  { labelAr: 'الساعات', labelEn: 'Watches', value: '#/category/watches' },
-  { labelAr: 'خواتم التسبيح', labelEn: 'Tasbih Rings', value: '#/category/tasbih-rings' },
-  { labelAr: 'مستلزمات أخرى', labelEn: 'Other Accessories', value: '#/category/other-accessories' },
-  { labelAr: 'صفحة خاتم جود لايت', labelEn: 'Zikr Ring Page', value: '#/zikr-ring' },
-  { labelAr: 'صفحة ساعة كيو وتش اس 6', labelEn: 'Qwatch Page', value: '#/qwatch' },
-  { labelAr: 'شراء خاتم جود لايت', labelEn: 'Buy Zikr Ring', value: '#/buy/zikr-ring-jood-lite' },
-  { labelAr: 'شراء ساعة كيو وتش اس 6', labelEn: 'Buy Qwatch', value: '#/buy/qwatch-s6-lite' },
-  { labelAr: 'المنظومة', labelEn: 'Ecosystem', value: '#/ecosystem' },
-  { labelAr: 'عن iQibla', labelEn: 'About', value: '#/about' },
-  { labelAr: 'تتبع الطلب', labelEn: 'Track Order', value: '#/tracking' },
-  { labelAr: 'الدعم', labelEn: 'Support', value: '#/support' },
+  { labelAr: 'الرئيسية', labelEn: 'Home', value: '/' },
+  { labelAr: 'كل الفئات / المتجر', labelEn: 'Shop', value: '/shop' },
+  { labelAr: 'الساعات', labelEn: 'Watches', value: '/category/watches' },
+  { labelAr: 'خواتم التسبيح', labelEn: 'Tasbih Rings', value: '/category/tasbih-rings' },
+  { labelAr: 'مستلزمات أخرى', labelEn: 'Other Accessories', value: '/category/other-accessories' },
+  { labelAr: 'صفحة خاتم جود لايت', labelEn: 'Zikr Ring Page', value: '/zikr-ring' },
+  { labelAr: 'صفحة ساعة كيو وتش اس 6', labelEn: 'Qwatch Page', value: '/qwatch' },
+  { labelAr: 'شراء خاتم جود لايت', labelEn: 'Buy Zikr Ring', value: '/buy/zikr-ring-jood-lite' },
+  { labelAr: 'شراء ساعة كيو وتش اس 6', labelEn: 'Buy Qwatch', value: '/buy/qwatch-s6-lite' },
+  { labelAr: 'المنظومة', labelEn: 'Ecosystem', value: '/ecosystem' },
+  { labelAr: 'عن iQibla', labelEn: 'About', value: '/about' },
+  { labelAr: 'تتبع الطلب', labelEn: 'Track Order', value: '/tracking' },
+  { labelAr: 'الدعم', labelEn: 'Support', value: '/support' },
 ];
 
 export function SectionEditor({
@@ -64,11 +64,11 @@ export function SectionEditor({
   const [hasPrimaryCta, setHasPrimaryCta] = useState(Boolean(initial?.primaryCta));
   const [primaryLabelAr, setPrimaryLabelAr] = useState(initial?.primaryCta?.label.ar ?? 'اكتشف المزيد');
   const [primaryLabelEn, setPrimaryLabelEn] = useState(initial?.primaryCta?.label.en ?? 'Learn more');
-  const [primaryTarget, setPrimaryTarget] = useState(initial?.primaryCta?.targetRoute ?? '#/shop');
+  const [primaryTarget, setPrimaryTarget] = useState((initial?.primaryCta?.targetRoute ?? '/shop').replace(/^#\//, '/'));
   const [hasSecondaryCta, setHasSecondaryCta] = useState(Boolean(initial?.secondaryCta));
   const [secondaryLabelAr, setSecondaryLabelAr] = useState(initial?.secondaryCta?.label.ar ?? 'اشترِ الآن');
   const [secondaryLabelEn, setSecondaryLabelEn] = useState(initial?.secondaryCta?.label.en ?? 'Buy');
-  const [secondaryTarget, setSecondaryTarget] = useState(initial?.secondaryCta?.targetRoute ?? '#/category/watches');
+  const [secondaryTarget, setSecondaryTarget] = useState((initial?.secondaryCta?.targetRoute ?? '/category/watches').replace(/^#\//, '/'));
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -111,14 +111,14 @@ export function SectionEditor({
         primaryCta: hasPrimaryCta
           ? {
               label: { ar: primaryLabelAr.trim(), en: primaryLabelEn.trim() },
-              targetRoute: primaryTarget.trim() || '#/shop',
+              targetRoute: primaryTarget.trim() || '/shop',
               style: 'primary',
             }
           : undefined,
         secondaryCta: hasSecondaryCta
           ? {
               label: { ar: secondaryLabelAr.trim(), en: secondaryLabelEn.trim() },
-              targetRoute: secondaryTarget.trim() || '#/shop',
+              targetRoute: secondaryTarget.trim() || '/shop',
               style: 'link',
             }
           : undefined,

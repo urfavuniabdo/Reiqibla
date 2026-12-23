@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isAdminPathname, parseHashToRoute, parseLocationToRoute, routeToHash } from './router';
+import { isAdminPathname, legacyRouteRedirect, parseRoutePath, parseLocationToRoute, routeToPath } from './router';
 import { isSafeMediaUrl, isValidHexColor, slugify } from '../services/cmsApi';
 
 test('routing supports /Admin via both pathname and hash case-insensitively', () => {
@@ -11,9 +11,10 @@ test('routing supports /Admin via both pathname and hash case-insensitively', ()
 
   assert.deepEqual(parseLocationToRoute('/Admin', ''), { name: 'admin' });
   assert.deepEqual(parseLocationToRoute('/admin', '#/shop'), { name: 'admin' });
-  assert.deepEqual(parseHashToRoute('#/Admin'), { name: 'admin' });
-  assert.deepEqual(parseHashToRoute('#/admin'), { name: 'admin' });
-  assert.equal(routeToHash({ name: 'admin' }), '#/Admin');
+  assert.deepEqual(parseRoutePath('#/Admin'), { name: 'admin' });
+  assert.deepEqual(parseRoutePath('/admin'), { name: 'admin' });
+  assert.equal(routeToPath({ name: 'admin' }), '/Admin');
+  assert.equal(legacyRouteRedirect('/', '#/Admin'), '/Admin');
 });
 
 test('CMS media URL validator blocks unsafe schemes and accepts safe images', () => {

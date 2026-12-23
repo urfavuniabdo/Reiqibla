@@ -3,7 +3,6 @@ import { BookOpen, Clock, Compass } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { CONCEPT_MEDIA } from '../data/products';
-import { AmbientFilm } from '../components/AmbientFilm';
 import { t } from '../utils/format';
 import { isVideoUrl, mediaListFrom } from '../utils/media';
 
@@ -23,6 +22,7 @@ export function EcosystemPage() {
   const heroHeadline = heroSection?.headline ?? ui.ecosystemPage.heroTitle;
   const heroBody = heroSection?.body ?? ui.ecosystemPage.heroSubtitle;
   const heroImage = heroSection?.image || CONCEPT_MEDIA.ecosystemWaves;
+  const heroMedia = mediaListFrom(heroImage, heroSection?.media)[0] ?? heroImage;
 
   const [activeTabId, setActiveTabId] = useState<string>(tabSections[0]?.id ?? '');
   const [autoAdvance, setAutoAdvance] = useState(true);
@@ -79,7 +79,7 @@ export function EcosystemPage() {
   }, [autoAdvance, activeTabId, tabIds]);
 
   return (
-    <div className="bg-[#FFFFFF] text-[#0C141C] animate-page-enter">
+    <div className="bg-[#FFFFFF] text-[#0C141C]">
       {/* Act 1: Clean alabaster headline above sunlit orbital brass film */}
       <section className="bg-[#FFFFFF] pt-28 pb-10 md:pt-32 md:pb-12 px-6 text-center">
         <div className="max-w-[820px] mx-auto">
@@ -95,14 +95,24 @@ export function EcosystemPage() {
         </div>
       </section>
 
-      <AmbientFilm
-        src={heroImage}
-        sources={heroSection?.media}
-        alt={t(heroHeadline, locale)}
-        tone="light"
-        className="h-[52vh] md:h-[62vh]"
-        overlayClassName="bg-gradient-to-b from-[#FFFFFF]/65 via-transparent to-transparent"
-      />
+      <div className="w-full bg-white">
+        {isVideoUrl(heroMedia) ? (
+          <video
+            src={heroMedia}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={t(heroHeadline, locale)}
+            className="block w-full max-h-[75vh] object-contain"
+          />
+        ) : (
+          <img
+            src={heroMedia}
+            alt={heroSection?.imageAlt ? t(heroSection.imageAlt, locale) : t(heroHeadline, locale)}
+            className="block w-full h-auto max-h-[75vh] object-contain"
+          />
+        )}
+      </div>
 
       {/* Act 2: Interactive feature showcase built from the ecosystem sections */}
       {tabSections.length > 0 && (

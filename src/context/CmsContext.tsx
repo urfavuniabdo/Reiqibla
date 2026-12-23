@@ -164,8 +164,8 @@ function migrateHomeHeroCta(state: CmsState): CmsState {
   return {
     ...state,
     sections: state.sections.map((section) =>
-      section.id === 'home-hero' && section.primaryCta?.targetRoute === '#/zikr-ring'
-        ? { ...section, primaryCta: { ...section.primaryCta, targetRoute: '#/shop' } }
+      section.id === 'home-hero' && (section.primaryCta?.targetRoute === '#/zikr-ring' || section.primaryCta?.targetRoute === '/zikr-ring')
+        ? { ...section, primaryCta: { ...section.primaryCta, targetRoute: '/shop' } }
         : section
     ),
   };

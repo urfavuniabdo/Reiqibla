@@ -3,7 +3,6 @@ import { X } from 'lucide-react';
 import type { CmsCategory, CmsProduct } from '../../types/cms';
 import type { CategorySlug } from '../../types/store';
 import { slugify } from '../../services/cmsApi';
-import { MediaPickerField } from './MediaPickerField';
 import { MediaListField } from './MediaListField';
 import { mediaListFrom } from '../../utils/media';
 
@@ -36,7 +35,9 @@ export function CategoryEditor({
       initial?.heroMedia
     )
   );
-  const [secondaryImage, setSecondaryImage] = useState(initial?.secondaryImage ?? '');
+  const [secondaryMedia, setSecondaryMedia] = useState<string[]>(() =>
+    mediaListFrom(initial?.secondaryImage, initial?.secondaryMedia)
+  );
   const [eyebrowAr, setEyebrowAr] = useState(initial?.eyebrow.ar ?? '');
   const [eyebrowEn, setEyebrowEn] = useState(initial?.eyebrow.en ?? '');
   const [headlineAr, setHeadlineAr] = useState(initial?.headline.ar ?? '');
@@ -64,6 +65,7 @@ export function CategoryEditor({
     try {
       const cleanSlug = (initial?.slug ?? slugify(slug || nameEn)) as CategorySlug;
       const cleanHeroMedia = heroMedia.map((item) => item.trim()).filter(Boolean);
+      const cleanSecondaryMedia = secondaryMedia.map((item) => item.trim()).filter(Boolean);
       const next: CmsCategory = {
         id: (initial?.id ?? cleanSlug) as CategorySlug,
         slug: cleanSlug,
@@ -74,7 +76,8 @@ export function CategoryEditor({
         heroImage: cleanHeroMedia[0] ?? '',
         heroMedia: cleanHeroMedia.length > 0 ? cleanHeroMedia : undefined,
         heroObjectPosition: initial?.heroObjectPosition ?? 'object-center',
-        secondaryImage: secondaryImage.trim() || undefined,
+        secondaryImage: cleanSecondaryMedia[0],
+        secondaryMedia: cleanSecondaryMedia.length ? cleanSecondaryMedia : undefined,
         name: { ar: nameAr.trim(), en: nameEn.trim() },
         eyebrow: { ar: eyebrowAr.trim(), en: eyebrowEn.trim() },
         headline: { ar: headlineAr.trim(), en: headlineEn.trim() },
@@ -165,7 +168,12 @@ export function CategoryEditor({
             isRtl={isRtl}
             category="hero"
           />
-          <MediaPickerField label={isRtl ? 'صورة أو فيديو ثانوي للعرض (اختياري)' : 'Secondary Showcase Image/Video (Optional)'} value={secondaryImage} onChange={setSecondaryImage} isRtl={isRtl} />
+          <MediaListField
+            label={isRtl ? 'صور وفيديوهات العرض داخل الفئة (اختياري)' : 'Category showcase images & videos (optional)'}
+            values={secondaryMedia}
+            onChange={setSecondaryMedia}
+            isRtl={isRtl}
+          />
 
           <div className="p-4 rounded-xl bg-white border border-[#0C141C]/10 space-y-2">
             <p className="text-xs font-semibold text-[#0C141C]">

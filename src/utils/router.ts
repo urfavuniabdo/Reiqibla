@@ -1,43 +1,43 @@
 import type { CategorySlug, ProductCategory, RoutePath } from '../types/store';
 
-export function routeToHash(route: RoutePath): string {
+export function routeToPath(route: RoutePath): string {
   switch (route.name) {
     case 'home':
-      return '#/';
+      return '/';
     case 'category':
-      return `#/category/${route.slug}`;
+      return `/category/${route.slug}`;
     case 'zikr-ring':
-      return '#/zikr-ring';
+      return '/zikr-ring';
     case 'qwatch':
-      return '#/qwatch';
+      return '/qwatch';
     case 'ecosystem':
-      return '#/ecosystem';
+      return '/ecosystem';
     case 'shop':
-      return route.category && route.category !== 'all' ? `#/shop/${route.category}` : '#/shop';
+      return route.category && route.category !== 'all' ? `/shop?category=${route.category}` : '/shop';
     case 'buy':
-      return `#/buy/${encodeURIComponent(route.slug)}`;
+      return `/buy/${encodeURIComponent(route.slug)}`;
     case 'product':
-      return `#/product/${encodeURIComponent(route.slug)}`;
+      return `/product/${encodeURIComponent(route.slug)}`;
     case 'compare':
-      return '#/compare';
+      return '/compare';
     case 'cart':
-      return '#/cart';
+      return '/cart';
     case 'checkout':
-      return '#/checkout';
+      return '/checkout';
     case 'confirmation':
-      return `#/confirmation/${encodeURIComponent(route.orderNumber)}`;
+      return `/confirmation/${encodeURIComponent(route.orderNumber)}`;
     case 'tracking':
-      return route.orderNumber ? `#/tracking/${encodeURIComponent(route.orderNumber)}` : '#/tracking';
+      return route.orderNumber ? `/tracking/${encodeURIComponent(route.orderNumber)}` : '/tracking';
     case 'about':
-      return '#/about';
+      return '/about';
     case 'support':
-      return route.section ? `#/support/${route.section}` : '#/support';
+      return route.section ? `/support/${route.section}` : '/support';
     case 'search':
-      return route.query ? `#/search?q=${encodeURIComponent(route.query)}` : '#/search';
+      return route.query ? `/search?q=${encodeURIComponent(route.query)}` : '/search';
     case 'policy':
-      return `#/policy/${route.type}`;
+      return `/policy/${route.type}`;
     case 'admin':
-      return '#/Admin';
+      return '/Admin';
   }
 }
 
@@ -46,15 +46,26 @@ export function isAdminPathname(pathname: string): boolean {
   return cleaned === '/admin' || cleaned.startsWith('/admin/');
 }
 
-export function parseLocationToRoute(pathname: string, hash: string): RoutePath {
+/** Convert old shared hash URLs to their clean equivalent on first load. */
+export function legacyRouteRedirect(pathname: string, hash: string): string | undefined {
+  if (!hash.startsWith('#/')) return undefined;
+  if (isAdminPathname(pathname)) return '/Admin';
+  if (pathname !== '/') return undefined;
+  return routeToPath(parseRoutePath(hash));
+}
+
+export function parseLocationToRoute(pathname: string, hash = '', search = ''): RoutePath {
   if (isAdminPathname(pathname)) {
     return { name: 'admin' };
   }
-  return parseHashToRoute(hash);
+  // Existing shared hash links still open the intended page.
+  if (pathname === '/' && hash.startsWith('#/')) return parseRoutePath(hash);
+  return parseRoutePath(`${pathname}${search}`);
 }
 
-export function parseHashToRoute(hash: string): RoutePath {
-  const cleaned = hash.replace(/^#/, '') || '/';
+/** Accepts both current paths and legacy CMS targets beginning with #/. */
+export function parseRoutePath(path: string): RoutePath {
+  const cleaned = path.trim().replace(/^#/, '') || '/';
   const [pathPart, queryPart] = cleaned.split('?');
   const segments = pathPart.split('/').filter(Boolean);
 
@@ -79,6 +90,11 @@ export function parseHashToRoute(hash: string): RoutePath {
   if (first === 'ecosystem') return { name: 'ecosystem' };
 
   if (first === 'shop') {
+    const validCategories: ProductCategory[] = ['zikr-ring', 'qwatch', 'accessory'];
+    const category = new URLSearchParams(queryPart || '').get('category');
+    if (category && validCategories.includes(category as ProductCategory)) {
+      return { name: 'shop', category: category as ProductCategory };
+    }
     if (second === 'qwatch' || second === 'watches') {
       return { name: 'category', slug: 'watches' };
     }
@@ -88,26 +104,25 @@ export function parseHashToRoute(hash: string): RoutePath {
     if (second === 'accessory' || second === 'other-accessories') {
       return { name: 'category', slug: 'other-accessories' };
     }
-    const validCategories: ProductCategory[] = ['zikr-ring', 'qwatch', 'accessory'];
     if (second && validCategories.includes(second as ProductCategory)) {
       return { name: 'shop', category: second as ProductCategory };
     }
     return { name: 'shop', category: 'all' };
   }
   if (first === 'buy' && second) {
-    return { name: 'buy', slug: decodeURIComponent(second) };
+    return { name: 'buy', slug: decodeSegment(second) };
   }
   if (first === 'product' && second) {
-    return { name: 'product', slug: decodeURIComponent(second) };
+    return { name: 'product', slug: decodeSegment(second) };
   }
   if (first === 'compare') return { name: 'compare' };
   if (first === 'cart') return { name: 'cart' };
   if (first === 'checkout') return { name: 'checkout' };
   if (first === 'confirmation' && second) {
-    return { name: 'confirmation', orderNumber: decodeURIComponent(second) };
+    return { name: 'confirmation', orderNumber: decodeSegment(second) };
   }
   if (first === 'tracking') {
-    return { name: 'tracking', orderNumber: second ? decodeURIComponent(second) : undefined };
+    return { name: 'tracking', orderNumber: second ? decodeSegment(second) : undefined };
   }
   if (first === 'about') return { name: 'about' };
   if (first === 'support') {
@@ -128,4 +143,12 @@ export function parseHashToRoute(hash: string): RoutePath {
   }
 
   return { name: 'home' };
+}
+
+function decodeSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
 }

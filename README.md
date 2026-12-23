@@ -110,26 +110,26 @@
 
 ## المسارات (Routes)
 
-التوجيه يعتمد على الـ hash بعد `#`، مع دعم فتح `/Admin` مباشرة من المسار.
+التوجيه يستخدم مسارات المتصفح العادية. الروابط القديمة التي تبدأ بـ `/#/` تتحول تلقائياً إلى المسار المقابل. عند النشر على استضافة ثابتة، يجب توجيه مسارات التطبيق إلى `index.html` عند إعادة التحميل. إعداد Render في `render.yaml` يتضمن هذا التوجيه.
 
 | المسار | الصفحة |
 | --- | --- |
-| `#/` | الرئيسية |
-| `#/category/watches` \| `#/category/tasbih-rings` \| `#/category/other-accessories` | صفحات الأقسام |
-| `#/zikr-ring`، `#/qwatch` | صفحات تجربة المنتج |
-| `#/product/:slug` | صفحة أي منتج |
-| `#/buy/:slug` | صفحة الشراء المباشر |
-| `#/shop`، `#/shop/:category` | المتجر مع الفلاتر |
-| `#/compare` | مقارنة المنتجات |
-| `#/ecosystem` | مميزات المنظومة |
-| `#/cart`، `#/checkout` | السلة والدفع |
-| `#/confirmation/:orderNumber` | تأكيد الطلب |
-| `#/tracking`، `#/tracking/:orderNumber` | تتبع الطلب |
-| `#/about` | من نحن |
-| `#/support`، `#/support/faq` \| `contact` \| `shipping` | الدعم |
-| `#/policy/privacy` \| `terms` \| `shipping-returns` | السياسات |
-| `#/search?q=` | نتائج البحث |
-| `/Admin` أو `#/Admin` | لوحة الإدارة |
+| `/` | الرئيسية |
+| `/category/watches` \| `/category/tasbih-rings` \| `/category/other-accessories` | صفحات الأقسام |
+| `/zikr-ring`، `/qwatch` | صفحات تجربة المنتج |
+| `/product/:slug` | صفحة أي منتج |
+| `/buy/:slug` | صفحة الشراء المباشر |
+| `/shop`، `/shop?category=:category` | المتجر مع الفلاتر |
+| `/compare` | مقارنة المنتجات |
+| `/ecosystem` | مميزات المنظومة |
+| `/cart`، `/checkout` | السلة والدفع |
+| `/confirmation/:orderNumber` | تأكيد الطلب |
+| `/tracking`، `/tracking/:orderNumber` | تتبع الطلب |
+| `/about` | من نحن |
+| `/support`، `/support/faq` \| `contact` \| `shipping` | الدعم |
+| `/policy/privacy` \| `terms` \| `shipping-returns` | السياسات |
+| `/search?q=` | نتائج البحث |
+| `/Admin` | لوحة الإدارة |
 
 ---
 

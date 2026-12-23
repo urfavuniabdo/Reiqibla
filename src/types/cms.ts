@@ -65,6 +65,8 @@ export interface CmsSection {
 }
 
 export interface CmsSiteTexts {
+  /** Media used by the About page. An empty list intentionally hides that media. */
+  aboutMedia?: CmsAboutMedia;
   brandName: string;
   brandTagline: LocalizedText;
   brandSubTagline: LocalizedText;
@@ -93,6 +95,11 @@ export interface CmsSiteTexts {
     exploreFinish: LocalizedText;
     codLine: LocalizedText;
   };
+}
+
+export interface CmsAboutMedia {
+  hero: string[];
+  gallery: string[];
 }
 
 export interface CmsMediaItem {

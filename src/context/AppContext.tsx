@@ -29,7 +29,7 @@ import {
   normalizeEgyptianPhone,
   updateCartItemQuantity,
 } from '../utils/commerce';
-import { isAdminPathname, parseLocationToRoute, routeToHash } from '../utils/router';
+import { legacyRouteRedirect, parseLocationToRoute, routeToPath } from '../utils/router';
 
 interface AddToCartInput {
   productId: string;
@@ -94,7 +94,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const [route, setRoute] = useState<RoutePath>(() => {
     if (typeof window === 'undefined') return { name: 'home' };
-    return parseLocationToRoute(window.location.pathname, window.location.hash);
+    return parseLocationToRoute(window.location.pathname, window.location.hash, window.location.search);
   });
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -143,15 +143,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [orders]);
 
-  // Listen to browser hash & popstate navigation (supports direct /Admin pathname)
+  // Restore routes on Back/Forward and replace legacy hash links on arrival.
   useEffect(() => {
     const handleNavChange = () => {
-      setRoute(parseLocationToRoute(window.location.pathname, window.location.hash));
+      const redirect = legacyRouteRedirect(window.location.pathname, window.location.hash);
+      if (redirect) window.history.replaceState({}, '', redirect);
+      setRoute(parseLocationToRoute(window.location.pathname, window.location.hash, window.location.search));
       setCartDrawerOpen(false);
       setSearchOpen(false);
       setQuickViewProductId(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
+    if (legacyRouteRedirect(window.location.pathname, window.location.hash)) handleNavChange();
     window.addEventListener('hashchange', handleNavChange);
     window.addEventListener('popstate', handleNavChange);
     return () => {
@@ -179,32 +182,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigate = useCallback((nextRoute: RoutePath) => {
-    const nextHash = routeToHash(nextRoute);
+    const nextPath = routeToPath(nextRoute);
     setCartDrawerOpen(false);
     setSearchOpen(false);
     setQuickViewProductId(null);
 
-    if (nextRoute.name === 'admin') {
-      if (!isAdminPathname(window.location.pathname)) {
-        window.history.pushState({}, '', '/Admin');
-      }
-      setRoute(nextRoute);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
+    const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (currentPath !== nextPath) {
+      window.history.pushState({}, '', nextPath);
     }
-
-    if (isAdminPathname(window.location.pathname)) {
-      window.history.pushState({}, '', `/${nextHash}`);
-      setRoute(nextRoute);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    } else {
-      setRoute(nextRoute);
-    }
+    setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
