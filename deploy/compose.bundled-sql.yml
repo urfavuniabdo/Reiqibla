@@ -1,0 +1,19 @@
+# Optional SQL Server instance for installations without an existing server.
+services:
+  iqibla-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA in deploy/.env}"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in deploy/.env}"
+      MSSQL_MEMORY_LIMIT_MB: "1536"
+    volumes:
+      - iqibla_sql_data:/var/opt/mssql
+
+  iqibla-app:
+    depends_on:
+      - iqibla-sql
+
+volumes:
+  iqibla_sql_data:

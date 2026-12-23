@@ -1,25 +1,12 @@
 name: iqibla
 
 services:
-  iqibla-sql:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    restart: unless-stopped
-    environment:
-      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA in deploy/.env}"
-      MSSQL_PID: Express
-      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in deploy/.env}"
-      MSSQL_MEMORY_LIMIT_MB: "1536"
-    volumes:
-      - iqibla_sql_data:/var/opt/mssql
-
   iqibla-app:
     build:
       context: ..
       dockerfile: Dockerfile
     image: iqibla-app:latest
     restart: unless-stopped
-    depends_on:
-      - iqibla-sql
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: "http://+:8103"
@@ -42,5 +29,4 @@ networks:
     name: "${IQIBLA_ENTRY_NETWORK:-uniask_default}"
 
 volumes:
-  iqibla_sql_data:
   iqibla_media:
