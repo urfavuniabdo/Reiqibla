@@ -52,7 +52,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     filmCaption: { ar: UI_COPY.ar.ambientFilm.heroCaption, en: UI_COPY.en.ambientFilm.heroCaption },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
-      targetRoute: '#/zikr-ring',
+      targetRoute: '#/shop',
       style: 'primary',
     },
     secondaryCta: {

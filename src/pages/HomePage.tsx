@@ -35,6 +35,20 @@ export function HomePage() {
     return 'transparent';
   };
   const ctaBorderStyle = (labelText: string) => {
+    const clean = labelText.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    // Transparent glass button with a soft border and glow so these two buttons stay visible on any background.
+    if (clean === 'تتبع طلبك' || clean === 'استكشف المنظومة') {
+      return {
+        backgroundColor: 'transparent',
+        color: '#FFFFFF',
+        borderColor: 'rgba(255,255,255,0.45)',
+        borderWidth: 1,
+        borderStyle: 'solid',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        boxShadow: '0 0 14px rgba(255,255,255,0.3), inset 0 0 6px rgba(255,255,255,0.14)',
+      };
+    }
     const borderColor = ctaBorder(labelText);
     return { borderColor, borderWidth: borderColor === 'transparent' ? 0 : 1 };
   };

@@ -157,6 +157,18 @@ function migrateLegacyPalette(state: CmsState): CmsState {
   return base;
 }
 
+// The home hero "learn more" CTA pointed to the ring page; it must open the products page.
+function migrateHomeHeroCta(state: CmsState): CmsState {
+  return {
+    ...state,
+    sections: state.sections.map((section) =>
+      section.id === 'home-hero' && section.primaryCta?.targetRoute === '#/zikr-ring'
+        ? { ...section, primaryCta: { ...section.primaryCta, targetRoute: '#/shop' } }
+        : section
+    ),
+  };
+}
+
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -173,7 +185,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     if (typeof window === 'undefined') return createDefaultCmsState();
     const stored = readStoredCmsState();
     if (!stored) return createDefaultCmsState();
-    return migrateLegacyPalette(stored);
+    return migrateHomeHeroCta(migrateLegacyPalette(stored));
   });
 
   const [session, setSession] = useState<CmsSession | null>(() => {
@@ -199,8 +211,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     fetchCmsFromApi()
       .then((remote) => {
         if (!active) return;
-        setCms(remote);
-        writeStoredCmsState(remote);
+        const migrated = migrateHomeHeroCta(remote);
+        setCms(migrated);
+        writeStoredCmsState(migrated);
       })
       .catch((err) => {
         if (!active) return;
