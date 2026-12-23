@@ -91,8 +91,8 @@ export function HomePage() {
                       style={{ backgroundColor: cardBg, color: cardText }}
                       className={`group relative overflow-hidden flex flex-col ${
                         isFullSpan
-                          ? 'md:col-span-2 min-h-[100svh] justify-end'
-                          : 'min-h-[100svh] justify-start'
+                          ? 'md:col-span-2 min-h-[420px] md:min-h-[480px] justify-end'
+                          : 'min-h-[520px] md:min-h-[580px] justify-start'
                       } ${
                         !cardBg
                           ? isDark
