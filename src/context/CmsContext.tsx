@@ -25,6 +25,7 @@ import {
   isRemoteApiConfigured,
   loginAdminApi,
   readStoredCmsState,
+  readStoredCmsStateAsync,
   readStoredSession,
   saveCmsStateApi,
   uploadMediaApi,
@@ -169,13 +170,44 @@ function migrateHomeHeroCta(state: CmsState): CmsState {
   };
 }
 
-function readFileAsDataUrl(file: File): Promise<string> {
+function readFileAsDataUrl(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.onerror = () => reject(new Error('Failed to read image file.'));
     reader.readAsDataURL(file);
   });
+}
+
+// Uploaded images are stored inline in the CMS state (base64), so shrink them first
+// to keep the browser storage small.
+const IMAGE_MAX_EDGE = 1600;
+const IMAGE_QUALITY = 0.8;
+
+async function readOptimizedImageAsDataUrl(file: File): Promise<string> {
+  const raw = await readFileAsDataUrl(file);
+  if (file.type === 'image/gif') return raw;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, IMAGE_MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return raw;
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/webp', IMAGE_QUALITY)
+    );
+    if (!blob) return raw;
+    const compressed = await readFileAsDataUrl(blob);
+    return compressed.length < raw.length ? compressed : raw;
+  } catch {
+    return raw;
+  }
 }
 
 export function CmsProvider({ children }: { children: ReactNode }) {
@@ -203,6 +235,24 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     applyThemeCssVariables(cms.theme);
   }, [cms.theme]);
 
+  // Large states are kept in IndexedDB (see writeStoredCmsState); load them when localStorage is empty.
+  useEffect(() => {
+    if (authMode !== 'local-preview') return;
+    if (readStoredCmsState()) return;
+    let active = true;
+    readStoredCmsStateAsync()
+      .then((stored) => {
+        if (!active || !stored) return;
+        setCms(migrateHomeHeroCta(migrateLegacyPalette(stored)));
+      })
+      .catch(() => {
+        // Ignore fallback read errors
+      });
+    return () => {
+      active = false;
+    };
+  }, [authMode]);
+
   // Load initial state from remote .NET 10 API when configured
   useEffect(() => {
     if (authMode !== 'api') return;
@@ -213,7 +263,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         const migrated = migrateHomeHeroCta(remote);
         setCms(migrated);
-        writeStoredCmsState(migrated);
+        void writeStoredCmsState(migrated).catch(() => {
+          // Cache write is best-effort here; the remote API remains the source of truth.
+        });
       })
       .catch((err) => {
         if (!active) return;
@@ -244,11 +296,13 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           }
           const saved = await saveCmsStateApi(stamped, session.token);
           setCms(saved);
-          writeStoredCmsState(saved);
+          await writeStoredCmsState(saved).catch(() => {
+            // Cache write is best-effort; the remote API already saved the state.
+          });
           return saved;
         }
         setCms(stamped);
-        writeStoredCmsState(stamped);
+        await writeStoredCmsState(stamped);
         return stamped;
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Failed to save changes.';
@@ -456,7 +510,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         setCms((prev) => ({ ...prev, media: [item, ...prev.media] }));
         return item;
       }
-      const dataUrl = await readFileAsDataUrl(file);
+      const dataUrl = await readOptimizedImageAsDataUrl(file);
       const item: CmsMediaItem = {
         id: `media-${Date.now()}`,
         title: title.trim() || file.name,

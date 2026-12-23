@@ -52,8 +52,113 @@ export function readStoredCmsState(): CmsState | null {
   }
 }
 
-export function writeStoredCmsState(state: CmsState): void {
-  window.localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(state));
+const CMS_IDB_NAME = 'iqibla_cms_store';
+const CMS_IDB_STORE = 'state';
+const CMS_IDB_KEY = 'cms_state';
+
+function openCmsDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('IndexedDB is not available.'));
+      return;
+    }
+    const request = indexedDB.open(CMS_IDB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(CMS_IDB_STORE)) {
+        db.createObjectStore(CMS_IDB_STORE);
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error('Unable to open IndexedDB.'));
+  });
+}
+
+async function writeIdbCmsState(state: CmsState): Promise<void> {
+  const db = await openCmsDb();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(CMS_IDB_STORE, 'readwrite');
+      tx.objectStore(CMS_IDB_STORE).put(state, CMS_IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error('Unable to save to IndexedDB.'));
+      tx.onabort = () => reject(tx.error ?? new Error('Unable to save to IndexedDB.'));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function readIdbCmsState(): Promise<CmsState | null> {
+  try {
+    const db = await openCmsDb();
+    try {
+      return await new Promise<CmsState | null>((resolve, reject) => {
+        const tx = db.transaction(CMS_IDB_STORE, 'readonly');
+        const request = tx.objectStore(CMS_IDB_STORE).get(CMS_IDB_KEY);
+        request.onsuccess = () => {
+          const value = request.result as CmsState | undefined;
+          if (!value || typeof value !== 'object' || !value.theme || !Array.isArray(value.products)) {
+            resolve(null);
+            return;
+          }
+          resolve(value);
+        };
+        request.onerror = () => reject(request.error ?? new Error('Unable to read IndexedDB.'));
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    return null;
+  }
+}
+
+async function clearIdbCmsState(): Promise<void> {
+  try {
+    const db = await openCmsDb();
+    try {
+      await new Promise<void>((resolve) => {
+        const tx = db.transaction(CMS_IDB_STORE, 'readwrite');
+        tx.objectStore(CMS_IDB_STORE).delete(CMS_IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+        tx.onabort = () => resolve();
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    // Ignore cleanup errors
+  }
+}
+
+// Keeps the full CMS state even when localStorage is full (large uploaded images):
+// falls back to IndexedDB, which has a much larger quota.
+export async function writeStoredCmsState(state: CmsState): Promise<void> {
+  const serialized = JSON.stringify(state);
+  try {
+    window.localStorage.setItem(CMS_STORAGE_KEY, serialized);
+    void clearIdbCmsState();
+    return;
+  } catch {
+    // localStorage quota reached; try IndexedDB below.
+  }
+  try {
+    await writeIdbCmsState(state);
+    window.localStorage.removeItem(CMS_STORAGE_KEY);
+  } catch {
+    throw new Error(
+      'مساحة التخزين ممتلئة. احذف بعض الصور المرفوعة ثم حاول مرة أخرى. / Storage is full. Delete some uploaded images and try again.'
+    );
+  }
+}
+
+// Reads the state from localStorage first, then from the IndexedDB fallback.
+export async function readStoredCmsStateAsync(): Promise<CmsState | null> {
+  const fromLocal = readStoredCmsState();
+  if (fromLocal) return fromLocal;
+  return readIdbCmsState();
 }
 
 export function readStoredSession(): CmsSession | null {
