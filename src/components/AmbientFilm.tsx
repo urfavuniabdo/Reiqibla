@@ -87,7 +87,10 @@ export function AmbientFilm({
       {/* Editorial readability scrim */}
       <div
         aria-hidden="true"
-        style={overlayOpacity !== 1 ? { opacity: Math.max(0.35, clampNumber(overlayOpacity, 0, 1)) } : undefined}
+        style={{
+          backgroundColor: 'rgba(5,9,13,0.10)',
+          opacity: overlayOpacity !== 1 ? Math.max(0.35, clampNumber(overlayOpacity, 0, 1)) : undefined,
+        }}
         className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
       />
 

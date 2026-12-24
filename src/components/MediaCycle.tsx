@@ -76,9 +76,18 @@ export function MediaCycle({
   useEffect(() => {
     setVideoDuration(0);
     if (!current || !isVideo || paused || count < 2) return;
-    const timer = window.setTimeout(beginTransition, videoDuration > 0 ? videoDuration * 1000 + 4000 : 30000);
+    const timer = window.setTimeout(beginTransition, videoDuration > 0 ? videoDuration * 1000 + 1500 : 30000);
     return () => window.clearTimeout(timer);
   }, [current, isVideo, paused, count, videoDuration, beginTransition]);
+
+  // Some mobile browsers miss `ended` when a clip finishes during the crossfade.
+  // Once the incoming clip becomes active, immediately continue if it already ended.
+  useEffect(() => {
+    if (!isVideo || paused || count < 2 || incomingIndex !== null) return;
+    const el = videoRef.current;
+    if (!el || !el.ended) return;
+    beginTransition();
+  }, [current, isVideo, paused, count, incomingIndex, beginTransition]);
 
   useEffect(() => {
     const listeners: Array<[HTMLVideoElement, () => void]> = [];

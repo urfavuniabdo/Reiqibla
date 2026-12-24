@@ -176,10 +176,12 @@ html[dir="rtl"] .font-editorial {
   animation: mediaFadeOut 900ms ease both;
 }
 
-/* Show the complete video frame on phones instead of cropping its edges. */
+/* Slightly widen the mobile framing without changing the desktop video crop. */
 @media (max-width: 767px) {
   video {
-    object-fit: contain !important;
+    object-fit: cover !important;
+    transform: scale(0.94);
+    transform-origin: center;
   }
 }
 
