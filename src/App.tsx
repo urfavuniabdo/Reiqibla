@@ -30,7 +30,19 @@ function AppShell() {
   if (!ready) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center" dir="rtl">
-        <p role="status">{loading ? 'جاري تحميل محتوى الموقع...' : 'تعذر تحميل محتوى الموقع من الخادم.'}</p>
+        {loading ? (
+          <img
+            src="/brand/icon-192.png"
+            alt="iQibla"
+            role="status"
+            aria-label="جاري تحميل محتوى الموقع..."
+            width={96}
+            height={96}
+            className="w-24 h-24 rounded-2xl animate-pulse"
+          />
+        ) : (
+          <p role="status">تعذر تحميل محتوى الموقع من الخادم.</p>
+        )}
         {!loading && (
           <>
             {lastError && <p className="text-sm text-[#6E6A66]">{lastError}</p>}

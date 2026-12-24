@@ -6,6 +6,7 @@ import { formatCurrency, t } from '../utils/format';
 import { Reveal } from '../components/Reveal';
 import { MediaThumb } from '../components/MediaThumb';
 import { firstImageUrl, mediaListFrom } from '../utils/media';
+import { categoryFrame, frameStyle } from '../utils/imageFrame';
 
 interface ShopPageProps {
   initialCategory?: ProductCategory | 'all';
@@ -72,9 +73,8 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
                   <MediaThumb
                     src={firstImageUrl(mediaListFrom(category.heroImage, category.heroMedia), category.heroImage)}
                     alt={t(category.name, locale)}
-                    className={`w-full h-full object-cover ${
-                      category.heroObjectPosition ?? 'object-center'
-                    } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
+                    style={frameStyle(categoryFrame(category))}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 </button>
               </div>

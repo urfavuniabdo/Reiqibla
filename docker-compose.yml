@@ -1,0 +1,55 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: iqibla-sql
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}"
+      MSSQL_MEMORY_LIMIT_MB: "1536"
+    volumes:
+      - iqibla_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 25s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: iqibla-app:latest
+    container_name: iqibla-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ASPNETCORE_URLS: "http://+:8103"
+      Media__Root: /data/uploads
+    depends_on:
+      sql:
+        condition: service_healthy
+    volumes:
+      - iqibla_media:/data/uploads
+    expose:
+      - "8103"
+
+  proxy:
+    image: caddy:2-alpine
+    container_name: iqibla-proxy
+    restart: unless-stopped
+    ports:
+      - "8103:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - app
+
+volumes:
+  iqibla_sql_data:
+  iqibla_media:

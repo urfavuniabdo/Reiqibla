@@ -7,6 +7,7 @@ import { AmbientFilm } from './AmbientFilm';
 import { MediaCycle } from './MediaCycle';
 import { Reveal } from './Reveal';
 import { mediaListFrom } from '../utils/media';
+import { clampNumber, frameStyle } from '../utils/imageFrame';
 
 function isExternalUrl(target: string): boolean {
   return target.startsWith('https://') || target.startsWith('http://');
@@ -104,11 +105,21 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
+                          style={frameStyle({
+                            focusX: item.imageFocusX,
+                            focusY: item.imageFocusY,
+                            zoom: item.imageZoom,
+                          })}
                           className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />
                       )}
                       <div
                         aria-hidden="true"
+                        style={
+                          item.overlayOpacity !== undefined
+                            ? { opacity: clampNumber(item.overlayOpacity, 0, 100) / 100 }
+                            : undefined
+                        }
                         className={`absolute inset-0 ${
                           isFullSpan
                             ? isDark
@@ -173,6 +184,12 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
         const accent =
           section.accentColor ||
           (isDark ? 'var(--color-gold-light,#E3B657)' : 'var(--color-gold-ink,#A9761C)');
+        const sectionFrame = frameStyle(
+          { focusX: section.imageFocusX, focusY: section.imageFocusY, zoom: section.imageZoom },
+          section.layout === 'split-showcase' ? { x: 50, y: 100 } : undefined
+        );
+        const overlayOpacity =
+          section.overlayOpacity !== undefined ? clampNumber(section.overlayOpacity, 0, 100) / 100 : 1;
 
         if (section.layout === 'hero-dark') {
           return (
@@ -183,6 +200,10 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone="dark"
+              focusX={section.imageFocusX}
+              focusY={section.imageFocusY}
+              zoom={section.imageZoom}
+              overlayOpacity={overlayOpacity}
               className="min-h-[100svh] flex items-center"
               overlayClassName="bg-gradient-to-b from-[#05090D]/62 via-[#05090D]/16 to-[#05090D]/86"
             >
@@ -253,52 +274,64 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       : 'bg-[var(--color-alabaster,#FFFFFF)] text-[var(--color-obsidian,#0C141C)]'
               }`}
             >
-              {/* Mobile: text sits over the image */}
-              <div className="relative lg:hidden min-h-[560px] sm:min-h-[620px] flex items-center overflow-hidden bg-[#05090D]">
-                {mediaListFrom(section.image, section.media).length > 0 && (
-                  <MediaCycle
-                    sources={mediaListFrom(section.image, section.media)}
-                    alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
-                    loading="lazy"
-                    fit="contain"
-                    objectPosition="object-bottom"
-                  />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/48 to-[#05090D]/88"
-                />
-                <Reveal className="relative z-10 w-full px-6 py-16 flex flex-col items-start text-start text-white">
+              {/* Mobile: text on top with a clean white (or dark) background, image below */}
+              <div className="lg:hidden">
+                <Reveal
+                  className={`w-full px-6 pt-14 pb-10 flex flex-col items-center text-center ${
+                    isDark ? 'bg-[#0C141C] text-white' : 'bg-[#FFFFFF] text-[#0C141C]'
+                  }`}
+                >
                   {isProductShowcase ? (
                     <>
-                      <h2 dir="auto" style={{ color: section.accentColor || 'var(--color-gold-light,#E3B657)' }} className={`self-stretch font-editorial text-[clamp(2.4rem,9vw,3.4rem)] font-semibold leading-[1.08] text-balance ${isRtl ? 'text-right' : 'text-left'}`}>
+                      <h2
+                        dir="auto"
+                        style={{ color: isDark ? accent : section.accentColor || 'var(--color-gold-ink,#A9761C)' }}
+                        className="font-editorial text-[clamp(2.4rem,9vw,3.4rem)] font-semibold leading-[1.08] text-balance"
+                      >
                         {t(section.eyebrow, locale)}
                       </h2>
-                      <p className="mt-3 text-xl font-medium leading-snug text-white/85">
+                      <p
+                        className={`mt-3 text-xl font-medium leading-snug ${
+                          isDark ? 'text-white/85' : 'text-[#39434A]'
+                        }`}
+                      >
                         {t(section.headline, locale)}
                       </p>
                     </>
                   ) : (
                     <>
-                      <p dir="ltr" className="text-xs font-semibold tracking-[0.2em] uppercase mb-3 text-[#E3B657]">
+                      <p
+                        dir="ltr"
+                        className={`text-xs font-semibold tracking-[0.2em] uppercase mb-3 ${
+                          isDark ? 'text-[#E3B657]' : 'text-[#A9761C]'
+                        }`}
+                      >
                         {t(section.eyebrow, locale)}
                       </p>
-                      <h2 className="font-editorial text-[clamp(2.1rem,8vw,3rem)] leading-[1.08] text-white text-balance">
+                      <h2 className="font-editorial text-[clamp(2.1rem,8vw,3rem)] leading-[1.08] text-balance">
                         {t(section.headline, locale)}
                       </h2>
                     </>
                   )}
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-white/80">
+                  <p
+                    className={`mt-4 max-w-md text-base leading-relaxed text-pretty ${
+                      isDark ? 'text-white/80' : 'text-[#6E6A66]'
+                    }`}
+                  >
                     {t(section.body, locale)}
                   </p>
                   {(section.primaryCta || section.secondaryCta) && (
-                    <div className="mt-8 flex flex-wrap items-center gap-5">
+                    <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
                       {section.primaryCta && (
                         <button
                           type="button"
                           onClick={() => handleCtaClick(section.primaryCta!.targetRoute)}
-                          style={{ ...ctaBorderStyle(t(section.primaryCta.label, locale)) }}
-                          className="h-11 px-7 rounded-full border bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors whitespace-nowrap"
+                          style={{
+                            backgroundColor: '#0C141C',
+                            ...ctaBorderStyle(t(section.primaryCta.label, locale)),
+                            color: '#FFFFFF',
+                          }}
+                          className="h-11 px-7 rounded-full border text-sm font-semibold transition-colors whitespace-nowrap hover:bg-[#1E2B38]"
                         >
                           {t(section.primaryCta.label, locale)}
                         </button>
@@ -307,7 +340,11 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         <button
                           type="button"
                           onClick={() => handleCtaClick(section.secondaryCta!.targetRoute)}
-                          style={{ backgroundColor: '#E0AC3E', ...ctaBorderStyle(t(section.secondaryCta.label, locale)), color: '#05090D' }}
+                          style={{
+                            backgroundColor: '#E0AC3E',
+                            ...ctaBorderStyle(t(section.secondaryCta.label, locale)),
+                            color: '#05090D',
+                          }}
                           className="apple-link h-11 px-2 text-sm font-semibold whitespace-nowrap"
                         >
                           <span>{t(section.secondaryCta.label, locale)}</span>
@@ -317,6 +354,24 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                     </div>
                   )}
                 </Reveal>
+                {mediaListFrom(section.image, section.media).length > 0 && (
+                  <div
+                    className={`relative w-full overflow-hidden ${
+                      isDark ? 'bg-[#05090D]' : 'bg-[#FFFFFF]'
+                    }`}
+                  >
+                    <div className="relative w-full aspect-[16/9]">
+                      <MediaCycle
+                        sources={mediaListFrom(section.image, section.media)}
+                        alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
+                        loading="lazy"
+                        fit="contain"
+                        objectPosition="object-center"
+                        style={sectionFrame}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Desktop: text beside the image */}
@@ -395,6 +450,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       loading="lazy"
                       fit="contain"
                       objectPosition="object-bottom"
+                      style={sectionFrame}
                     />
                   )}
                 </div>
@@ -413,6 +469,10 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone={isDark ? 'dark' : 'light'}
+              focusX={section.imageFocusX}
+              focusY={section.imageFocusY}
+              zoom={section.imageZoom}
+              overlayOpacity={overlayOpacity}
               loading="lazy"
               className={isRingShowcase ? 'min-h-[100dvh] flex items-center' : 'min-h-[76vh] md:min-h-[84vh] flex items-center border-t-4 border-white'}
               overlayClassName={
@@ -551,6 +611,10 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
             sources={section.media}
             alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
             tone="dark"
+            focusX={section.imageFocusX}
+            focusY={section.imageFocusY}
+            zoom={section.imageZoom}
+            overlayOpacity={overlayOpacity}
             loading="lazy"
             className="min-h-[62vh] flex items-center"
             overlayClassName="bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/40 to-[#05090D]/86"

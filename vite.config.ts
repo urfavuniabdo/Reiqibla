@@ -54,6 +54,7 @@ export default defineConfig(({mode}) => {
       port: mode === 'api' ? webPort : 3000,
       strictPort: mode === 'api',
       watch: { ignored: ['**/backend/**', '**/.dotnet-home/**', '**/artifacts/**', '**/server/**'] },
+      allowedHosts: true,
       proxy,
     },
     preview: { port: webPort, strictPort: true, proxy },

@@ -58,6 +58,14 @@ export interface CmsSection {
   image?: string;
   /** Section media list (images/videos). They show one after another. `image` keeps the first item. */
   media?: string[];
+  /** Image framing: horizontal focus 0-100 (0 = left, 100 = right). */
+  imageFocusX?: number;
+  /** Image framing: vertical focus 0-100 (0 = top, 100 = bottom). */
+  imageFocusY?: number;
+  /** Image zoom scale (1 = normal, up to 4). */
+  imageZoom?: number;
+  /** Opacity of the color scrim over the image, 0-100 (100 = current look, 0 = clear image). */
+  overlayOpacity?: number;
   imageAlt?: LocalizedText;
   filmCaption?: LocalizedText;
   primaryCta?: CmsSectionCta;

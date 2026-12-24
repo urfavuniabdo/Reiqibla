@@ -7,6 +7,7 @@ import { AmbientFilm } from '../components/AmbientFilm';
 import { MediaCycle } from '../components/MediaCycle';
 import { Reveal } from '../components/Reveal';
 import { mediaListFrom } from '../utils/media';
+import { categoryFrame, frameStyle } from '../utils/imageFrame';
 import { CmsSectionList } from '../components/CmsSectionList';
 
 interface CategoryPageProps {
@@ -39,6 +40,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   const otherCategories = visibleCategories.filter((c) => c.slug !== category.slug);
   const isDark = category.tone === 'dark';
   const isSand = category.tone === 'sand';
+  const heroFrame = categoryFrame(category);
 
   const openProductStory = (product: Product) => {
     navigate(product.storyRoute ?? { name: 'product', slug: product.slug });
@@ -61,7 +63,9 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           sources={category.heroMedia}
           alt={t(category.name, locale)}
           tone="dark"
-          objectPosition={category.heroObjectPosition ?? 'object-center'}
+          focusX={heroFrame.focusX}
+          focusY={heroFrame.focusY}
+          zoom={heroFrame.zoom}
           className="min-h-[78vh] md:min-h-[84vh] flex items-center"
           overlayClassName="bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/36 to-[#05090D]/92"
         >
@@ -98,7 +102,9 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                 sources={category.heroMedia}
                 alt={t(category.name, locale)}
                 tone="light"
-                objectPosition={category.heroObjectPosition ?? 'object-center'}
+                focusX={heroFrame.focusX}
+                focusY={heroFrame.focusY}
+                zoom={heroFrame.zoom}
                 className="aspect-[16/9] md:aspect-[16/7.2] md:max-h-[54vh]"
                 overlayClassName="bg-gradient-to-b from-transparent via-transparent to-[#05090D]/16"
               />
@@ -429,9 +435,8 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                     sources={mediaListFrom(other.heroImage, other.heroMedia)}
                     alt={t(other.name, locale)}
                     loading="lazy"
-                    className={`${
-                      other.heroObjectPosition ?? 'object-center'
-                    } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
+                    style={frameStyle(categoryFrame(other))}
+                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                   <div
                     aria-hidden="true"

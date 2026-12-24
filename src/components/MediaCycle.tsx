@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { isVideoUrl } from '../utils/media';
 
 interface MediaCycleProps {
@@ -12,6 +13,8 @@ interface MediaCycleProps {
   className?: string;
   /** cover fills the frame and may crop; contain shows the whole image/video. */
   fit?: 'cover' | 'contain';
+  /** Inline framing styles (object-position and zoom scale). */
+  style?: CSSProperties;
 }
 
 /**
@@ -29,6 +32,7 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
+  style,
 }: MediaCycleProps) {
   const list = sources.map((item) => item.trim()).filter(Boolean);
   const listKey = list.join('|');
@@ -116,6 +120,7 @@ export function MediaCycle({
         }}
         onEnded={count > 1 ? advance : undefined}
         onError={count > 1 ? advance : undefined}
+        style={style}
         className={`media-fade-in absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className}`}
       />
     );
@@ -129,6 +134,7 @@ export function MediaCycle({
       loading={loading}
       data-paused={paused ? 'true' : 'false'}
       onError={count > 1 ? advance : undefined}
+      style={style}
       className={`media-fade-in absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${
         kenburns ? 'ambient-kenburns' : ''
       } ${className}`}

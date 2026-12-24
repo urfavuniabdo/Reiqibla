@@ -90,6 +90,29 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
     };
   }, [product]);
 
+  const colorReel = product ? COLOR_REELS[product.slug] : undefined;
+  // Colour buttons follow the reel order when one is set (watch: grey, black, pink).
+  const variants = useMemo(() => {
+    const list = product?.variants ?? [];
+    const order = colorReel?.order;
+    if (!order || order.length === 0) return list;
+    const rank = new Map(order.map((id, i) => [id, i]));
+    return [...list].sort(
+      (a, b) => (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length)
+    );
+  }, [product?.variants, colorReel]);
+
+  // Still colours in the reel use the variant image from the CMS when the admin sets one.
+  const colorReelWithStills = useMemo(() => {
+    if (!colorReel?.stills) return colorReel;
+    const stills: Record<string, string> = {};
+    for (const id of Object.keys(colorReel.stills)) {
+      const variant = product?.variants.find((v) => v.id === id);
+      stills[id] = variant?.image?.trim() || colorReel.stills[id];
+    }
+    return { ...colorReel, stills };
+  }, [colorReel, product?.variants]);
+
   const subNavItems = useMemo<SubNavItem[]>(() => {
     if (!product || !story) return [];
     const items: SubNavItem[] = [
@@ -157,9 +180,8 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
     );
   }
 
-  const activeVariant = product.variants[selectedFinishIdx] ?? product.variants[0];
-  const colorReel = COLOR_REELS[product.slug];
-  const canBuy = product.variants.some((v) => v.availability !== 'coming-soon');
+  const activeVariant = variants[selectedFinishIdx] ?? variants[0] ?? product.variants[0];
+  const canBuy = variants.some((v) => v.availability !== 'coming-soon');
   const isDarkHero = story.heroTone === 'dark';
 
   const specGroups: SpecCategoryGroup[] =
@@ -501,7 +523,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
       })}
 
       {/* ACT 4 — Interactive Finish & Color Explorer (Architectural Swatch Monolith — Zero Image Duplication!) */}
-      {product.variants.length > 1 && (
+      {variants.length > 1 && (
         <section
           id="finishes"
           className="scroll-mt-subnav bg-[#F2F2F2] text-[#0C141C] py-28 md:py-36 border-t border-[#0C141C]/[0.07]"
@@ -513,7 +535,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 {colorReel ? (
                   <ColorReelStage
                     key={product.slug}
-                    reel={colorReel}
+                    reel={colorReelWithStills ?? colorReel}
                     colorId={activeVariant.id}
                     colorHex={activeVariant.colorHex}
                     alt={`${t(product.name, locale)} — ${t(activeVariant.colorName, locale)}`}
@@ -555,10 +577,14 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   </span>
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  {product.variants.map((variant, idx) => {
+                  {variants.map((variant, idx) => {
                     const selected = idx === selectedFinishIdx;
-                    // Finishes outside the colour reel (for example the grey watch) stay visible but do nothing.
-                    const inert = Boolean(colorReel && colorReel.stops[variant.id] === undefined);
+                    // Finishes outside the colour reel (with no film frame and no still) stay visible but do nothing.
+                    const inert = Boolean(
+                      colorReel &&
+                        colorReel.stops[variant.id] === undefined &&
+                        colorReel.stills?.[variant.id] === undefined
+                    );
                     return (
                       <button
                         key={variant.id}
@@ -641,7 +667,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             <div className="lg:col-span-7">
               <div className="aspect-[4/3] w-full rounded-[28px] overflow-hidden border border-[#0C141C]/[0.06]">
                 <img
-                  src={CONCEPT_MEDIA.accessoryStudioStill}
+                  src={product.inTheBoxImage?.trim() || CONCEPT_MEDIA.accessoryStudioStill}
                   alt={ui.productExp.boxTitle}
                   loading="lazy"
                   className="w-full h-full object-cover object-center"

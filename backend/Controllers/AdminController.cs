@@ -15,15 +15,17 @@ public partial class AdminController(AppDbContext db, IConfiguration config, IWe
 {
     [HttpPost("media/upload")]
     [HttpPost("media")]
-    [RequestSizeLimit(5 * 1024 * 1024)]
+    [RequestSizeLimit(105 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 105 * 1024 * 1024)]
     public async Task<ActionResult<MediaAssetDto>> UploadMedia(
         IFormFile file,
         [FromForm] string? title,
         [FromForm] string? category
     )
     {
-        var maxBytes = config.GetValue<long>("Media:MaxFileSizeBytes", 5 * 1024 * 1024);
-        if (!UrlValidation.IsAllowedUpload(file, maxBytes, out var validationError))
+        var maxImageBytes = config.GetValue<long>("Media:MaxFileSizeBytes", 5 * 1024 * 1024);
+        var maxVideoBytes = config.GetValue<long>("Media:MaxVideoSizeBytes", 100L * 1024 * 1024);
+        if (!UrlValidation.IsAllowedUpload(file, maxImageBytes, maxVideoBytes, out var validationError))
         {
             return BadRequest(new { message = validationError });
         }

@@ -104,6 +104,8 @@ export interface Product {
   specs: ProductSpecItem[];
   specGroups?: SpecCategoryGroup[];
   inTheBox: LocalizedText[];
+  /** Image shown beside the "In the Box" list on the product page. */
+  inTheBoxImage?: string;
   compatibleAccessoryIds: string[];
   relatedProductIds: string[];
   faqs: ProductFaqItem[];
@@ -198,6 +200,12 @@ export interface CategoryDefinition {
   /** Category hero media list (images/videos). They show one after another. `heroImage` keeps the first item. */
   heroMedia?: string[];
   heroObjectPosition?: string;
+  /** Image framing: horizontal focus 0-100 (0 = left, 100 = right). */
+  heroFocusX?: number;
+  /** Image framing: vertical focus 0-100 (0 = top, 100 = bottom). */
+  heroFocusY?: number;
+  /** Image zoom scale (1 = normal, up to 4). */
+  heroZoom?: number;
   secondaryImage?: string;
   /** Optional showcase media. The first item is also stored in secondaryImage. */
   secondaryMedia?: string[];

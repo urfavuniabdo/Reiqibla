@@ -78,6 +78,7 @@ export function ProductEditor({
   const [inTheBox, setInTheBox] = useState(
     initial?.inTheBox.length ? initial.inTheBox.map((b) => ({ ...b })) : [{ ar: '', en: '' }]
   );
+  const [inTheBoxImage, setInTheBoxImage] = useState(initial?.inTheBoxImage ?? '');
   const [faqs, setFaqs] = useState<ProductFaqItem[]>(
     initial?.faqs.map((f) => ({ ...f })) ?? []
   );
@@ -161,6 +162,7 @@ export function ProductEditor({
         specs: (specGroups ? specGroups.flatMap((group) => group.items) : specs).filter((s) => s.label.ar.trim() || s.label.en.trim()),
         specGroups,
         inTheBox: inTheBox.filter((b) => b.ar.trim() || b.en.trim()),
+        inTheBoxImage: inTheBoxImage.trim() || undefined,
         compatibleAccessoryIds: initial?.compatibleAccessoryIds ?? [],
         relatedProductIds: initial?.relatedProductIds ?? [],
         faqs: faqs.filter((f) => f.question.ar.trim() || f.question.en.trim()),
@@ -662,6 +664,14 @@ export function ProductEditor({
                 <span>{isRtl ? 'إضافة عنصر' : 'Add Item'}</span>
               </button>
             </div>
+            <MediaPickerField
+              label={isRtl ? 'صورة قسم «ماذا يوجد داخل العلبة»' : 'In the Box section image'}
+              value={inTheBoxImage}
+              onChange={setInTheBoxImage}
+              isRtl={isRtl}
+              category="accessory"
+              allowVideo={false}
+            />
             {inTheBox.map((item, idx) => (
               <div key={idx} className="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center">
                 <input className={`${inputCls} sm:col-span-2`} placeholder={isRtl ? 'العنصر (عربي)' : 'Item AR'} value={item.ar} onChange={(e) => setInTheBox((p) => p.map((x, i) => (i === idx ? { ...x, ar: e.target.value } : x)))} />

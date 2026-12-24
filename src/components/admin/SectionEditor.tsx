@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { CmsSection, CmsSectionLayout, CmsSectionPageKey } from '../../types/cms';
 import { MediaListField } from './MediaListField';
+import { ImageFrameFields } from './ImageFrameFields';
 import { CmsSectionList } from '../CmsSectionList';
 import { mediaListFrom } from '../../utils/media';
 
@@ -60,6 +61,12 @@ export function SectionEditor({
   const [media, setMedia] = useState<string[]>(() =>
     mediaListFrom(initial?.image ?? '/src/assets/images/concept_sanctuary_light_1797930260418.jpg', initial?.media)
   );
+  const [focusX, setFocusX] = useState(initial?.imageFocusX ?? 50);
+  const [focusY, setFocusY] = useState(
+    initial?.imageFocusY ?? ((initial?.layout ?? 'split-showcase') === 'split-showcase' ? 100 : 50)
+  );
+  const [zoom, setZoom] = useState(initial?.imageZoom ?? 1);
+  const [overlayOpacity, setOverlayOpacity] = useState(initial?.overlayOpacity ?? 100);
   const [filmCaptionAr, setFilmCaptionAr] = useState(initial?.filmCaption?.ar ?? '');
   const [filmCaptionEn, setFilmCaptionEn] = useState(initial?.filmCaption?.en ?? '');
   const [hasPrimaryCta, setHasPrimaryCta] = useState(Boolean(initial?.primaryCta));
@@ -87,6 +94,10 @@ export function SectionEditor({
       navLabel: navLabelAr.trim() || navLabelEn.trim() ? { ar: navLabelAr.trim(), en: navLabelEn.trim() } : undefined,
       image: cleanMedia[0],
       media: cleanMedia.length ? cleanMedia : undefined,
+      imageFocusX: focusX,
+      imageFocusY: focusY,
+      imageZoom: zoom,
+      overlayOpacity,
       imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
       filmCaption: filmCaptionAr.trim() || filmCaptionEn.trim() ? { ar: filmCaptionAr.trim(), en: filmCaptionEn.trim() } : undefined,
       primaryCta: hasPrimaryCta ? {
@@ -314,6 +325,26 @@ export function SectionEditor({
               onChange={setMedia}
               isRtl={isRtl}
               category="hero"
+            />
+          )}
+
+          {layout !== 'editorial-text' && (
+            <ImageFrameFields
+              isRtl={isRtl}
+              focusX={focusX}
+              focusY={focusY}
+              zoom={zoom}
+              overlayOpacity={layout === 'split-showcase' ? undefined : overlayOpacity}
+              onFocusXChange={setFocusX}
+              onFocusYChange={setFocusY}
+              onZoomChange={setZoom}
+              onOverlayChange={layout === 'split-showcase' ? undefined : setOverlayOpacity}
+              onReset={() => {
+                setFocusX(50);
+                setFocusY(layout === 'split-showcase' ? 100 : 50);
+                setZoom(1);
+                setOverlayOpacity(100);
+              }}
             />
           )}
 

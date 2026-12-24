@@ -20,14 +20,19 @@ interface ColorReelStageProps {
  * Canvas player for a colour reel. Instead of scroll scrubbing, each colour click
  * plays the film from the current frame to that colour's resting frame (the last
  * frame of the colour's product) and holds there. Camel rests on the first frame.
+ * Colours without film frames (the grey watch) show a still image instead.
  */
 export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageProps) {
   const stopFor = (id: string) => reel.stops[id] ?? reel.from;
+  const stillFor = (id: string) => reel.stills?.[id];
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<Array<HTMLImageElement | null>>([]);
   const pendingRef = useRef<Map<number, Promise<HTMLImageElement | null>>>(new Map());
+  const stillsRef = useRef<Map<string, HTMLImageElement>>(new Map());
+  const pendingStillsRef = useRef<Map<string, Promise<HTMLImageElement | null>>>(new Map());
   const playheadRef = useRef<number>(stopFor(colorId));
   const shownRef = useRef<number>(stopFor(colorId));
+  const stillShownRef = useRef<string | null>(stillFor(colorId) ? colorId : null);
   const startedRef = useRef(false);
   const runRef = useRef(0);
   const drawnRef = useRef<{ index: number; image: HTMLImageElement } | null>(null);
@@ -45,13 +50,35 @@ export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageP
       img.decoding = 'async';
       img.onload = () => {
         framesRef.current[n] = img;
-        if (Math.round(shownRef.current) === n) paint(n);
+        if (stillShownRef.current === null && Math.round(shownRef.current) === n) paint(n);
         resolve(img);
       };
       img.onerror = () => resolve(null);
       img.src = frameSrc(n);
     });
     pendingRef.current.set(n, promise);
+    return promise;
+  };
+
+  const loadStill = (id: string): Promise<HTMLImageElement | null> => {
+    const url = stillFor(id);
+    if (!url) return Promise.resolve(null);
+    const cached = stillsRef.current.get(id);
+    if (cached) return Promise.resolve(cached);
+    const pending = pendingStillsRef.current.get(id);
+    if (pending) return pending;
+
+    const promise = new Promise<HTMLImageElement | null>((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        stillsRef.current.set(id, img);
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+    pendingStillsRef.current.set(id, promise);
     return promise;
   };
 
@@ -88,6 +115,27 @@ export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageP
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(picked.image, 0, 0, canvas.width, canvas.height);
     drawnRef.current = picked;
+    stillShownRef.current = null;
+    setHasImage(true);
+  }
+
+  function paintStill(img: HTMLImageElement, id: string) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const width = img.naturalWidth || canvas.width;
+    const height = img.naturalHeight || canvas.height;
+    const scale = Math.min(canvas.width / width, canvas.height / height);
+    const drawWidth = width * scale;
+    const drawHeight = height * scale;
+    ctx.drawImage(img, (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+    drawnRef.current = null;
+    stillShownRef.current = id;
     setHasImage(true);
   }
 
@@ -95,11 +143,15 @@ export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageP
   useEffect(() => {
     framesRef.current = new Array(reel.count + 1).fill(null);
     pendingRef.current = new Map();
+    stillsRef.current = new Map();
+    pendingStillsRef.current = new Map();
     drawnRef.current = null;
+    stillShownRef.current = stillFor(colorId) ? colorId : null;
     setHasImage(false);
     let cancelled = false;
 
-    const first = stopFor(colorId);
+    // Start from the first film stop when the page opens on a still colour.
+    const first = stillFor(colorId) ? (Object.values(reel.stops)[0] ?? reel.from) : stopFor(colorId);
     const queue: number[] = [first];
     for (let d = 1; d <= reel.to - reel.from; d += 1) {
       if (first - d >= reel.from) queue.push(first - d);
@@ -113,6 +165,8 @@ export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageP
       }
     });
     void Promise.all(workers);
+    // Warm the still images too, so the colour answers at once.
+    Object.keys(reel.stills ?? {}).forEach((id) => void loadStill(id));
 
     return () => {
       cancelled = true;
@@ -120,14 +174,38 @@ export function ColorReelStage({ reel, colorId, colorHex, alt }: ColorReelStageP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reel]);
 
-  // Play from the shown frame to the clicked colour's resting frame.
+  // Show the clicked colour: a still for colours outside the film, otherwise play
+  // the film from the shown frame to the clicked colour's resting frame.
   useEffect(() => {
-    const target = stopFor(colorId);
     const run = ++runRef.current;
     cancelAnimationFrame(rafRef.current);
 
+    const still = stillFor(colorId);
+    if (still) {
+      void loadStill(colorId).then((img) => {
+        if (!img || run !== runRef.current) return;
+        paintStill(img, colorId);
+      });
+      return;
+    }
+
+    const target = stopFor(colorId);
+
     if (!startedRef.current) {
       startedRef.current = true;
+      stillShownRef.current = null;
+      playheadRef.current = target;
+      shownRef.current = target;
+      void loadFrame(target).then((img) => {
+        if (img && run === runRef.current) paint(target);
+      });
+      return;
+    }
+
+    // Coming from a still image (or another colour with no film frames):
+    // cut straight to the resting frame of the clicked colour.
+    if (stillShownRef.current !== null) {
+      stillShownRef.current = null;
       playheadRef.current = target;
       shownRef.current = target;
       void loadFrame(target).then((img) => {

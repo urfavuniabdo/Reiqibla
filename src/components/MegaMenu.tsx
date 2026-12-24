@@ -4,6 +4,7 @@ import { useCms } from '../context/CmsContext';
 import { t } from '../utils/format';
 import { MediaThumb } from './MediaThumb';
 import { firstImageUrl, mediaListFrom } from '../utils/media';
+import { categoryFrame, frameStyle } from '../utils/imageFrame';
 
 interface MegaMenuProps {
   onClose: () => void;
@@ -54,14 +55,13 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
                 <button
                   type="button"
                   onClick={() => go({ name: 'category', slug: category.slug })}
-                  className="aspect-[16/9] w-full rounded-xl overflow-hidden mb-3.5 text-start border border-[#0C141C]/[0.06] bg-[#F2F2F2]"
+                  className="aspect-[4/3] w-full rounded-xl overflow-hidden mb-3.5 text-start border border-[#0C141C]/[0.06] bg-[#FFFFFF]"
                 >
                   <MediaThumb
                     src={firstImageUrl(mediaListFrom(category.heroImage, category.heroMedia), category.heroImage)}
                     alt={t(category.name, locale)}
-                    className={`w-full h-full object-cover ${
-                      category.heroObjectPosition ?? 'object-center'
-                    } transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
+                    style={frameStyle(categoryFrame(category))}
+                    className="w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
                 </button>
 

@@ -4,7 +4,9 @@ import type { CmsCategory, CmsProduct } from '../../types/cms';
 import type { CategorySlug } from '../../types/store';
 import { slugify } from '../../services/cmsApi';
 import { MediaListField } from './MediaListField';
+import { ImageFrameFields } from './ImageFrameFields';
 import { mediaListFrom } from '../../utils/media';
+import { categoryFrame } from '../../utils/imageFrame';
 
 interface CategoryEditorProps {
   initial?: CmsCategory;
@@ -45,6 +47,15 @@ export function CategoryEditor({
   const [descAr, setDescAr] = useState(initial?.description.ar ?? '');
   const [descEn, setDescEn] = useState(initial?.description.en ?? '');
   const [productSlugs, setProductSlugs] = useState<string[]>(initial?.productSlugs ?? []);
+  const initialFrame = categoryFrame({
+    heroObjectPosition: initial?.heroObjectPosition,
+    heroFocusX: initial?.heroFocusX,
+    heroFocusY: initial?.heroFocusY,
+    heroZoom: initial?.heroZoom,
+  });
+  const [heroFocusX, setHeroFocusX] = useState(initialFrame.focusX ?? 50);
+  const [heroFocusY, setHeroFocusY] = useState(initialFrame.focusY ?? 50);
+  const [heroZoom, setHeroZoom] = useState(initialFrame.zoom ?? 1);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -76,6 +87,9 @@ export function CategoryEditor({
         heroImage: cleanHeroMedia[0] ?? '',
         heroMedia: cleanHeroMedia.length > 0 ? cleanHeroMedia : undefined,
         heroObjectPosition: initial?.heroObjectPosition ?? 'object-center',
+        heroFocusX,
+        heroFocusY,
+        heroZoom,
         secondaryImage: cleanSecondaryMedia[0],
         secondaryMedia: cleanSecondaryMedia.length ? cleanSecondaryMedia : undefined,
         name: { ar: nameAr.trim(), en: nameEn.trim() },
@@ -167,6 +181,20 @@ export function CategoryEditor({
             onChange={setHeroMedia}
             isRtl={isRtl}
             category="hero"
+          />
+          <ImageFrameFields
+            isRtl={isRtl}
+            focusX={heroFocusX}
+            focusY={heroFocusY}
+            zoom={heroZoom}
+            onFocusXChange={setHeroFocusX}
+            onFocusYChange={setHeroFocusY}
+            onZoomChange={setHeroZoom}
+            onReset={() => {
+              setHeroFocusX(50);
+              setHeroFocusY(50);
+              setHeroZoom(1);
+            }}
           />
           <MediaListField
             label={isRtl ? 'صور وفيديوهات العرض داخل الفئة (اختياري)' : 'Category showcase images & videos (optional)'}

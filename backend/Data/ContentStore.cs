@@ -265,7 +265,8 @@ public sealed class ContentStore(AppDbContext db)
         row.ContentType = Path.GetExtension(row.FileName).ToLowerInvariant() switch
         {
             ".jpg" or ".jpeg" => "image/jpeg", ".png" => "image/png", ".webp" => "image/webp",
-            ".gif" => "image/gif", ".mp4" => "video/mp4", ".webm" => "video/webm", _ => row.ContentType
+            ".gif" => "image/gif", ".mp4" => "video/mp4", ".webm" => "video/webm",
+            ".ogg" or ".ogv" => "video/ogg", _ => row.ContentType
         };
         if (DateTime.TryParse(Text(input["createdAtIso"]), out var created)) row.CreatedAt = created.ToUniversalTime();
     }
