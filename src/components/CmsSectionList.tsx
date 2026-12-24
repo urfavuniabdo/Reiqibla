@@ -78,7 +78,9 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                 {block.items.map((item) => {
                   const isDark = item.tone === 'dark';
                   const isCustom = item.tone === 'custom';
-                  const isFullSpan = item.span === 'full';
+                  // A lone promo card should use the full row; this also keeps hidden neighbors
+                  // from leaving the visible card stranded in one half of the grid.
+                  const isFullSpan = item.span === 'full' || block.items.length === 1 || item.id === 'home-promo-ecosystem';
                   const cardBg = isCustom && item.bgColor ? item.bgColor : undefined;
                   const cardText = isCustom && item.textColor ? item.textColor : undefined;
                   const accent = item.accentColor || (isDark ? 'var(--color-gold-light,#E3B657)' : 'var(--color-gold-ink,#A9761C)');
