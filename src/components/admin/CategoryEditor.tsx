@@ -7,6 +7,7 @@ import { MediaListField } from './MediaListField';
 import { ImageFrameFields } from './ImageFrameFields';
 import { mediaListFrom } from '../../utils/media';
 import { categoryFrame } from '../../utils/imageFrame';
+import { categoryHeroDim, defaultCategoryHeroDim } from '../../utils/dimming';
 
 interface CategoryEditorProps {
   initial?: CmsCategory;
@@ -56,6 +57,9 @@ export function CategoryEditor({
   const [heroFocusX, setHeroFocusX] = useState(initialFrame.focusX ?? 50);
   const [heroFocusY, setHeroFocusY] = useState(initialFrame.focusY ?? 50);
   const [heroZoom, setHeroZoom] = useState(initialFrame.zoom ?? 1);
+  const [heroDimOpacity, setHeroDimOpacity] = useState(() =>
+    initial ? categoryHeroDim(initial) : defaultCategoryHeroDim('light')
+  );
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -90,6 +94,7 @@ export function CategoryEditor({
         heroFocusX,
         heroFocusY,
         heroZoom,
+        heroDimOpacity,
         secondaryImage: cleanSecondaryMedia[0],
         secondaryMedia: cleanSecondaryMedia.length ? cleanSecondaryMedia : undefined,
         name: { ar: nameAr.trim(), en: nameEn.trim() },
@@ -152,7 +157,18 @@ export function CategoryEditor({
             </div>
             <div>
               <label className="block text-xs font-medium mb-1">{isRtl ? 'الطابع اللوني' : 'Theme Tone'}</label>
-              <select value={tone} onChange={(e) => setTone(e.target.value as CmsCategory['tone'])} className={inputCls}>
+              <select
+                value={tone}
+                onChange={(e) => {
+                  const nextTone = e.target.value as CmsCategory['tone'];
+                  // Follow the new tone's default dimming while the slider is still untouched.
+                  if (heroDimOpacity === defaultCategoryHeroDim(tone)) {
+                    setHeroDimOpacity(defaultCategoryHeroDim(nextTone));
+                  }
+                  setTone(nextTone);
+                }}
+                className={inputCls}
+              >
                 <option value="light">{isRtl ? 'فاتح (Alabaster)' : 'Light'}</option>
                 <option value="dark">{isRtl ? 'داكن (Obsidian)' : 'Dark'}</option>
                 <option value="sand">{isRtl ? 'رملي دافئ (Sand)' : 'Sand'}</option>
@@ -187,13 +203,16 @@ export function CategoryEditor({
             focusX={heroFocusX}
             focusY={heroFocusY}
             zoom={heroZoom}
+            dimOpacity={heroDimOpacity}
             onFocusXChange={setHeroFocusX}
             onFocusYChange={setHeroFocusY}
             onZoomChange={setHeroZoom}
+            onDimChange={setHeroDimOpacity}
             onReset={() => {
               setHeroFocusX(50);
               setHeroFocusY(50);
               setHeroZoom(1);
+              setHeroDimOpacity(defaultCategoryHeroDim(tone));
             }}
           />
           <MediaListField

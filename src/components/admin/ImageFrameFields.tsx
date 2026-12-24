@@ -3,12 +3,12 @@ interface ImageFrameFieldsProps {
   focusX: number;
   focusY: number;
   zoom: number;
-  /** Optional scrim opacity, 0-100. Shown only when the caller passes onOverlayChange. */
-  overlayOpacity?: number;
+  /** Darkening layer over the image/video, 0-100 (0 = clear, 100 = solid black). Shown only when onDimChange is passed. */
+  dimOpacity?: number;
   onFocusXChange: (value: number) => void;
   onFocusYChange: (value: number) => void;
   onZoomChange: (value: number) => void;
-  onOverlayChange?: (value: number) => void;
+  onDimChange?: (value: number) => void;
   onReset?: () => void;
 }
 
@@ -21,11 +21,11 @@ export function ImageFrameFields({
   focusX,
   focusY,
   zoom,
-  overlayOpacity,
+  dimOpacity,
   onFocusXChange,
   onFocusYChange,
   onZoomChange,
-  onOverlayChange,
+  onDimChange,
   onReset,
 }: ImageFrameFieldsProps) {
   const sliderCls = 'w-full accent-[#E0AC3E]';
@@ -35,7 +35,7 @@ export function ImageFrameFields({
     <div className="p-4 rounded-xl bg-white border border-[#0C141C]/10 space-y-4" dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold text-[#0C141C]">
-          {isRtl ? 'تحكم الصورة: المكان والزوم والإضاءة' : 'Image controls: position, zoom and clarity'}
+          {isRtl ? 'تحكم الصورة: المكان والزوم والتعتيم' : 'Image controls: position, zoom and dimming'}
         </p>
         {onReset && (
           <button
@@ -97,26 +97,26 @@ export function ImageFrameFields({
             aria-label={isRtl ? 'زوم الصورة' : 'Image zoom'}
           />
         </div>
-        {onOverlayChange && typeof overlayOpacity === 'number' && (
+        {onDimChange && typeof dimOpacity === 'number' && (
           <div>
             <label className={labelCls}>
-              <span>{isRtl ? 'تعتيم / تغطية الصورة' : 'Image scrim (dimming)'}</span>
-              <span className="tabular-nums text-[#6E6A66]">{Math.round(overlayOpacity)}%</span>
+              <span>{isRtl ? 'تعتيم الصورة / الفيديو' : 'Image / video dimming'}</span>
+              <span className="tabular-nums text-[#6E6A66]">{Math.round(dimOpacity)}%</span>
             </label>
             <input
               type="range"
               min={0}
               max={100}
               step={1}
-              value={overlayOpacity}
-              onChange={(e) => onOverlayChange(Number(e.target.value))}
+              value={dimOpacity}
+              onChange={(e) => onDimChange(Number(e.target.value))}
               className={sliderCls}
-              aria-label={isRtl ? 'تعتيم الصورة' : 'Image scrim opacity'}
+              aria-label={isRtl ? 'تعتيم الصورة أو الفيديو' : 'Image or video dimming'}
             />
             <p className="mt-1 text-[10.5px] text-[#6E6A66] leading-relaxed">
               {isRtl
-                ? '0% = الصورة صافية بدون تغطية، 100% = التغطية الحالية.'
-                : '0% = clear image with no scrim, 100% = current scrim.'}
+                ? '0% = بدون تعتيم، 100% = تعتيم كامل (أسود).'
+                : '0% = clear media, 100% = fully dark (black).'}
             </p>
           </div>
         )}

@@ -7,7 +7,8 @@ import { AmbientFilm } from './AmbientFilm';
 import { MediaCycle } from './MediaCycle';
 import { Reveal } from './Reveal';
 import { mediaListFrom } from '../utils/media';
-import { clampNumber, frameStyle } from '../utils/imageFrame';
+import { frameStyle } from '../utils/imageFrame';
+import { dimStyle, sectionDim } from '../utils/dimming';
 
 function isExternalUrl(target: string): boolean {
   return target.startsWith('https://') || target.startsWith('http://');
@@ -78,6 +79,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                 {block.items.map((item) => {
                   const isDark = item.tone === 'dark';
                   const isCustom = item.tone === 'custom';
+                  const dim = sectionDim(item);
                   // A lone promo card should use the full row; this also keeps hidden neighbors
                   // from leaving the visible card stranded in one half of the grid.
                   const isFullSpan = item.span === 'full' || block.items.length === 1 || item.id === 'home-promo-ecosystem';
@@ -115,23 +117,23 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />
                       )}
-                      <div
-                        aria-hidden="true"
-                        style={
-                          item.overlayOpacity !== undefined
-                            ? { opacity: clampNumber(item.overlayOpacity, 0, 100) / 100 }
-                            : undefined
-                        }
-                        className={`absolute inset-0 ${
-                          isFullSpan
-                            ? isDark
-                              ? 'bg-gradient-to-t from-[#05090D]/90 via-[#05090D]/32 to-transparent'
-                              : 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
-                            : isDark
-                              ? 'bg-gradient-to-b from-[#05090D]/90 via-[#05090D]/28 to-[#05090D]/45'
+                      {!isDark && (
+                        <div
+                          aria-hidden="true"
+                          className={`absolute inset-0 pointer-events-none ${
+                            isFullSpan
+                              ? 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                               : 'bg-gradient-to-b from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
-                        }`}
-                      />
+                          }`}
+                        />
+                      )}
+                      {dim > 0 && (
+                        <div
+                          aria-hidden="true"
+                          style={dimStyle(dim)}
+                          className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                        />
+                      )}
                       <div className="relative z-10 p-8 md:p-12 text-center max-w-md mx-auto">
                         <p
                           style={{ color: accent }}
@@ -190,10 +192,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           { focusX: section.imageFocusX, focusY: section.imageFocusY, zoom: section.imageZoom },
           section.layout === 'split-showcase' ? { x: 50, y: 100 } : undefined
         );
-        const overlayOpacity =
-          section.overlayOpacity !== undefined
-            ? clampNumber(section.overlayOpacity, 0, 100) / 100
-            : 1;
+        const dim = sectionDim(section);
 
         if (section.layout === 'hero-dark') {
           return (
@@ -208,9 +207,8 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               focusX={section.imageFocusX}
               focusY={section.imageFocusY}
               zoom={section.imageZoom}
-              overlayOpacity={overlayOpacity}
+              dim={dim}
               className="min-h-[100svh] flex items-center"
-              overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/62 to-[#05090D]/90"
             >
               <div className="max-w-[920px] mx-auto px-6 pt-28 pb-24 text-center flex flex-col items-center justify-center min-h-[100svh]">
                 <p
@@ -374,6 +372,13 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         objectPosition="object-center"
                         style={sectionFrame}
                       />
+                      {dim > 0 && (
+                        <div
+                          aria-hidden="true"
+                          style={dimStyle(dim)}
+                          className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                        />
+                      )}
                     </div>
                   </div>
                 )}
@@ -458,6 +463,13 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       style={sectionFrame}
                     />
                   )}
+                  {dim > 0 && (
+                    <div
+                      aria-hidden="true"
+                      style={dimStyle(dim)}
+                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                    />
+                  )}
                 </div>
               </div>
             </section>
@@ -478,10 +490,9 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               focusX={section.imageFocusX}
               focusY={section.imageFocusY}
               zoom={section.imageZoom}
-              overlayOpacity={overlayOpacity}
+              dim={dim}
               loading="lazy"
               className={isRingShowcase ? 'min-h-[100dvh] flex items-center' : 'min-h-[76vh] md:min-h-[84vh] flex items-center border-t-4 border-white'}
-              overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/64 to-[#05090D]/90"
             >
               <div className={`max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center ${isRingShowcase ? 'min-h-[100dvh]' : 'min-h-[76vh] md:min-h-[84vh]'}`}>
                 {isRingShowcase ? (
@@ -614,10 +625,9 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
             focusX={section.imageFocusX}
             focusY={section.imageFocusY}
             zoom={section.imageZoom}
-            overlayOpacity={overlayOpacity}
+            dim={dim}
             loading="lazy"
             className="min-h-[62vh] flex items-center"
-            overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/60 to-[#05090D]/88"
           >
             <div className="max-w-[760px] mx-auto px-6 py-24 text-center">
               <p

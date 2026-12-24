@@ -5,6 +5,7 @@ import { MediaListField } from './MediaListField';
 import { ImageFrameFields } from './ImageFrameFields';
 import { CmsSectionList } from '../CmsSectionList';
 import { mediaListFrom } from '../../utils/media';
+import { defaultSectionDim, sectionDim } from '../../utils/dimming';
 
 interface SectionEditorProps {
   initial?: CmsSection;
@@ -66,7 +67,9 @@ export function SectionEditor({
     initial?.imageFocusY ?? ((initial?.layout ?? 'split-showcase') === 'split-showcase' ? 100 : 50)
   );
   const [zoom, setZoom] = useState(initial?.imageZoom ?? 1);
-  const [overlayOpacity, setOverlayOpacity] = useState(initial?.overlayOpacity ?? 100);
+  const [dimOpacity, setDimOpacity] = useState(() =>
+    initial ? sectionDim(initial) : defaultSectionDim('split-showcase', 'light')
+  );
   const [filmCaptionAr, setFilmCaptionAr] = useState(initial?.filmCaption?.ar ?? '');
   const [filmCaptionEn, setFilmCaptionEn] = useState(initial?.filmCaption?.en ?? '');
   const [hasPrimaryCta, setHasPrimaryCta] = useState(Boolean(initial?.primaryCta));
@@ -97,7 +100,7 @@ export function SectionEditor({
       imageFocusX: focusX,
       imageFocusY: focusY,
       imageZoom: zoom,
-      overlayOpacity,
+      dimOpacity,
       imageAlt: { ar: headlineAr.trim(), en: headlineEn.trim() },
       filmCaption: filmCaptionAr.trim() || filmCaptionEn.trim() ? { ar: filmCaptionAr.trim(), en: filmCaptionEn.trim() } : undefined,
       primaryCta: hasPrimaryCta ? {
@@ -196,7 +199,18 @@ export function SectionEditor({
             </div>
             <div>
               <label className="block text-xs font-medium mb-1">{isRtl ? 'شكل السيكشن' : 'Layout Style'}</label>
-              <select value={layout} onChange={(e) => setLayout(e.target.value as CmsSectionLayout)} className={inputCls}>
+              <select
+                value={layout}
+                onChange={(e) => {
+                  const nextLayout = e.target.value as CmsSectionLayout;
+                  // Follow the new layout's default dimming while the slider is still untouched.
+                  if (dimOpacity === defaultSectionDim(layout, tone)) {
+                    setDimOpacity(defaultSectionDim(nextLayout, tone));
+                  }
+                  setLayout(nextLayout);
+                }}
+                className={inputCls}
+              >
                 <option value="hero-dark">{isRtl ? 'هيرو سينمائي كامل' : 'Full-bleed Hero'}</option>
                 <option value="split-showcase">{isRtl ? 'نص بجانب صورة (Split)' : 'Split Showcase'}</option>
                 <option value="ambient-band">{isRtl ? 'خلفية كاملة بحركة هادئة' : 'Ambient Full Band'}</option>
@@ -207,7 +221,17 @@ export function SectionEditor({
             </div>
             <div>
               <label className="block text-xs font-medium mb-1">{isRtl ? 'طابع الألوان' : 'Color Theme'}</label>
-              <select value={tone} onChange={(e) => setTone(e.target.value as CmsSection['tone'])} className={inputCls}>
+              <select
+                value={tone}
+                onChange={(e) => {
+                  const nextTone = e.target.value as CmsSection['tone'];
+                  if (dimOpacity === defaultSectionDim(layout, tone)) {
+                    setDimOpacity(defaultSectionDim(layout, nextTone));
+                  }
+                  setTone(nextTone);
+                }}
+                className={inputCls}
+              >
                 <option value="dark">{isRtl ? 'داكن (Obsidian)' : 'Dark (Obsidian)'}</option>
                 <option value="light">{isRtl ? 'فاتح (Alabaster)' : 'Light (Alabaster)'}</option>
                 <option value="sand">{isRtl ? 'رملي دافئ (Sand)' : 'Warm Sand'}</option>
@@ -334,16 +358,16 @@ export function SectionEditor({
               focusX={focusX}
               focusY={focusY}
               zoom={zoom}
-              overlayOpacity={layout === 'split-showcase' ? undefined : overlayOpacity}
+              dimOpacity={dimOpacity}
               onFocusXChange={setFocusX}
               onFocusYChange={setFocusY}
               onZoomChange={setZoom}
-              onOverlayChange={layout === 'split-showcase' ? undefined : setOverlayOpacity}
+              onDimChange={setDimOpacity}
               onReset={() => {
                 setFocusX(50);
                 setFocusY(layout === 'split-showcase' ? 100 : 50);
                 setZoom(1);
-                setOverlayOpacity(100);
+                setDimOpacity(defaultSectionDim(layout, tone));
               }}
             />
           )}

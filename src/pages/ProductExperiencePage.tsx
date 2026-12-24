@@ -25,6 +25,7 @@ import { GroupedSpecsSection } from '../components/GroupedSpecsSection';
 import { ColorReelStage } from '../components/ColorReelStage';
 import { COLOR_REELS } from '../config/colorReels';
 import { Reveal } from '../components/Reveal';
+import { chapterDim, dimStyle, productHeroDim } from '../utils/dimming';
 
 interface ProductExperiencePageProps {
   slug: string;
@@ -183,6 +184,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
   const activeVariant = variants[selectedFinishIdx] ?? variants[0] ?? product.variants[0];
   const canBuy = variants.some((v) => v.availability !== 'coming-soon');
   const isDarkHero = story.heroTone === 'dark';
+  const heroDim = productHeroDim(product, story.heroTone);
 
   const specGroups: SpecCategoryGroup[] =
     product.specGroups && product.specGroups.length > 0
@@ -218,8 +220,8 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             sources={story.heroSources}
             alt={t(product.name, locale)}
             tone="dark"
+            dim={heroDim}
             className="min-h-[82vh] md:min-h-[88vh] flex items-center"
-            overlayClassName="bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/64 to-[#05090D]/94"
           >
             <div className="max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[82vh] md:min-h-[88vh]">
               <p
@@ -294,6 +296,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   sources={story.heroSources}
                   alt={t(product.name, locale)}
                   tone="light"
+                  dim={heroDim}
                   objectPosition={story.heroObjectPosition ?? 'object-center'}
                   className="aspect-[16/9] md:aspect-[16/7.2] md:max-h-[54vh]"
                   overlayClassName="bg-gradient-to-b from-[#FFFFFF]/16 via-transparent to-[#05090D]/26"
@@ -358,6 +361,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
 
       {/* ACT 3 — Alternating Art-Directed Storytelling Chapters (Zero Repeated Images!) */}
       {story.chapters.map((chapter) => {
+        const dim = chapterDim(chapter);
         if (chapter.layout === 'full-dark') {
           return (
             <section
@@ -366,10 +370,13 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               className="scroll-mt-subnav relative min-h-[72vh] md:min-h-[82vh] bg-[#05090D] text-white flex items-end overflow-hidden"
             >
               <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#05090D]/94 via-[#05090D]/68 to-[#05090D]/60"
-              />
+              {dim > 0 && (
+                <div
+                  aria-hidden="true"
+                  style={dimStyle(dim)}
+                  className="absolute inset-0 bg-[#05090D]"
+                />
+              )}
               <div className="relative z-10 max-w-[1160px] mx-auto w-full px-6 md:px-8 pb-16 pt-28 md:pb-24">
                 <Reveal className="max-w-2xl">
                   <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-3">
@@ -408,6 +415,13 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 </Reveal>
                 <div className="relative aspect-[16/9] w-full rounded-[28px] overflow-hidden border border-white/[0.08]">
                   <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
+                  {dim > 0 && (
+                    <div
+                      aria-hidden="true"
+                      style={dimStyle(dim)}
+                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                    />
+                  )}
                 </div>
               </div>
             </section>
@@ -421,9 +435,9 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 src={chapter.image}
                 alt={t(chapter.alt, locale)}
                 tone="dark"
+                dim={dim}
                 loading="lazy"
                 className="min-h-[68vh] md:min-h-[76vh] flex items-center"
-                overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/66 to-[#05090D]/90"
               >
                 <div className="max-w-[820px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[68vh] md:min-h-[76vh]">
                   <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3 text-[#E3B657]">
@@ -498,6 +512,13 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   }`}
                 >
                   <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
+                  {dim > 0 && (
+                    <div
+                      aria-hidden="true"
+                      style={dimStyle(dim)}
+                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                    />
+                  )}
                 </div>
               </div>
             </div>

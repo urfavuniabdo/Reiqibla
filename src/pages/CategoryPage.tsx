@@ -8,6 +8,7 @@ import { MediaCycle } from '../components/MediaCycle';
 import { Reveal } from '../components/Reveal';
 import { mediaListFrom } from '../utils/media';
 import { categoryFrame, frameStyle } from '../utils/imageFrame';
+import { categoryHeroDim, dimStyle } from '../utils/dimming';
 import { CmsSectionList } from '../components/CmsSectionList';
 
 interface CategoryPageProps {
@@ -41,6 +42,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   const isDark = category.tone === 'dark';
   const isSand = category.tone === 'sand';
   const heroFrame = categoryFrame(category);
+  const heroDim = categoryHeroDim(category);
 
   const openProductStory = (product: Product) => {
     navigate(product.storyRoute ?? { name: 'product', slug: product.slug });
@@ -66,8 +68,8 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           focusX={heroFrame.focusX}
           focusY={heroFrame.focusY}
           zoom={heroFrame.zoom}
+          dim={heroDim}
           className="min-h-[78vh] md:min-h-[84vh] flex items-center"
-          overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/64 to-[#05090D]/94"
         >
           <div className="max-w-[900px] mx-auto px-6 pt-28 pb-20 text-center flex flex-col items-center justify-center min-h-[78vh] md:min-h-[84vh]">
             <p className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#E3B657] mb-4">
@@ -105,6 +107,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                 focusX={heroFrame.focusX}
                 focusY={heroFrame.focusY}
                 zoom={heroFrame.zoom}
+                dim={heroDim}
                 className="aspect-[16/9] md:aspect-[16/7.2] md:max-h-[54vh]"
                 overlayClassName="bg-gradient-to-b from-transparent via-transparent to-[#05090D]/16"
               />
@@ -422,6 +425,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {otherCategories.map((other) => {
               const otherIsDark = other.tone === 'dark';
+              const otherDim = categoryHeroDim(other);
               return (
                 <button
                   key={other.id}
@@ -438,14 +442,19 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                     style={frameStyle(categoryFrame(other))}
                     className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-0 ${
-                      otherIsDark
-                        ? 'bg-gradient-to-t from-[#05090D]/92 via-[#05090D]/42 to-transparent'
-                        : 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/58 to-transparent'
-                    }`}
-                  />
+                  {!otherIsDark && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/58 to-transparent"
+                    />
+                  )}
+                  {otherDim > 0 && (
+                    <div
+                      aria-hidden="true"
+                      style={dimStyle(otherDim)}
+                      className="absolute inset-0 bg-[#05090D]"
+                    />
+                  )}
                   <div className="relative z-10 flex items-end justify-between gap-4">
                     <div>
                       <p

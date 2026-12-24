@@ -64,7 +64,9 @@ export interface CmsSection {
   imageFocusY?: number;
   /** Image zoom scale (1 = normal, up to 4). */
   imageZoom?: number;
-  /** Opacity of the color scrim over the image, 0-100 (100 = current look, 0 = clear image). */
+  /** Darkening layer over the section image/video, 0-100 (0 = clear media, 100 = solid black). */
+  dimOpacity?: number;
+  /** Legacy scrim multiplier, 0-100 (100 = default look). Used only when `dimOpacity` is not set. */
   overlayOpacity?: number;
   imageAlt?: LocalizedText;
   filmCaption?: LocalizedText;
@@ -77,6 +79,8 @@ export interface CmsSiteTexts {
   copyOverrides?: Record<string, LocalizedText>;
   /** Media used by the About page. An empty list intentionally hides that media. */
   aboutMedia?: CmsAboutMedia;
+  /** Darkening layer over the About page hero, 0-100 (100 = solid black). */
+  aboutHeroDimOpacity?: number;
   brandName: string;
   brandTagline: LocalizedText;
   brandSubTagline: LocalizedText;

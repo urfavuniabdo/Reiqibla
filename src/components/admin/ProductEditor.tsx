@@ -8,6 +8,8 @@ import { MediaPickerField, MEDIA_ACCEPT_IMAGES, MEDIA_ACCEPT_VIDEOS } from './Me
 import { PRODUCT_STORIES } from '../../data/productStories';
 import { ExperienceChaptersEditor } from './ExperienceChaptersEditor';
 import { SpecGroupsEditor } from './SpecGroupsEditor';
+import { DimControl } from './DimControl';
+import { defaultProductHeroDim, productHeroDim } from '../../utils/dimming';
 
 interface ProductEditorProps {
   initial?: CmsProduct;
@@ -64,6 +66,10 @@ export function ProductEditor({
   );
   const baseStory = initial ? PRODUCT_STORIES[initial.slug] : undefined;
   const hasChapterEditor = Boolean(baseStory || initial?.experienceChapters);
+  const heroTone: 'dark' | 'light' = baseStory?.heroTone ?? (category === 'qwatch' ? 'light' : 'dark');
+  const [heroDimOpacity, setHeroDimOpacity] = useState(() =>
+    initial ? productHeroDim(initial, heroTone) : defaultProductHeroDim(heroTone)
+  );
   const [experienceChapters, setExperienceChapters] = useState<ProductExperienceChapter[]>(
     initial?.experienceChapters ?? baseStory?.chapters ?? []
   );
@@ -163,6 +169,7 @@ export function ProductEditor({
         specGroups,
         inTheBox: inTheBox.filter((b) => b.ar.trim() || b.en.trim()),
         inTheBoxImage: inTheBoxImage.trim() || undefined,
+        heroDimOpacity,
         compatibleAccessoryIds: initial?.compatibleAccessoryIds ?? [],
         relatedProductIds: initial?.relatedProductIds ?? [],
         faqs: faqs.filter((f) => f.question.ar.trim() || f.question.en.trim()),
@@ -522,6 +529,14 @@ export function ProductEditor({
                 )}
               </div>
             ))}
+            <div className="p-4 rounded-xl bg-white border border-[#0C141C]/10">
+              <DimControl
+                isRtl={isRtl}
+                value={heroDimOpacity}
+                onChange={setHeroDimOpacity}
+                label={isRtl ? 'تعتيم خلفية الهيرو (صورة/فيديو)' : 'Hero background dimming (image/video)'}
+              />
+            </div>
           </section>
 
           {/* Highlights & Specs */}

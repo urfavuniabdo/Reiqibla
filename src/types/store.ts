@@ -51,6 +51,8 @@ export interface ProductExperienceChapter {
   metric?: LocalizedText;
   reverse?: boolean;
   filmCaption?: LocalizedText;
+  /** Darkening layer over the chapter image/video, 0-100 (100 = solid black). */
+  dimOpacity?: number;
 }
 
 export interface ProductFaqItem {
@@ -106,6 +108,8 @@ export interface Product {
   inTheBox: LocalizedText[];
   /** Image shown beside the "In the Box" list on the product page. */
   inTheBoxImage?: string;
+  /** Darkening layer over the product hero image/video, 0-100 (100 = solid black). */
+  heroDimOpacity?: number;
   compatibleAccessoryIds: string[];
   relatedProductIds: string[];
   faqs: ProductFaqItem[];
@@ -206,6 +210,8 @@ export interface CategoryDefinition {
   heroFocusY?: number;
   /** Image zoom scale (1 = normal, up to 4). */
   heroZoom?: number;
+  /** Darkening layer over the category hero image/video, 0-100 (100 = solid black). */
+  heroDimOpacity?: number;
   secondaryImage?: string;
   /** Optional showcase media. The first item is also stored in secondaryImage. */
   secondaryMedia?: string[];

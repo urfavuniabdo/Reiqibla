@@ -1,5 +1,7 @@
 import type { LocalizedText, ProductExperienceChapter } from '../../types/store';
 import { MediaPickerField } from './MediaPickerField';
+import { DimControl } from './DimControl';
+import { chapterDim } from '../../utils/dimming';
 
 interface Props {
   isRtl: boolean;
@@ -49,6 +51,12 @@ export function ExperienceChaptersEditor({ isRtl, chapters, onChange, closingTit
           ))}
           <MediaPickerField label={isRtl ? 'صورة أو فيديو الفصل' : 'Chapter media'} value={chapter.image} isRtl={isRtl}
             onChange={(image) => update(index, { image })} />
+          <DimControl
+            isRtl={isRtl}
+            value={chapterDim(chapter)}
+            onChange={(value) => update(index, { dimOpacity: value })}
+            label={isRtl ? 'تعتيم صورة/فيديو الفصل' : 'Chapter image/video dimming'}
+          />
         </div>
       ))}
       <div className="grid gap-2 md:grid-cols-2">

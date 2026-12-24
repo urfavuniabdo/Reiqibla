@@ -5,6 +5,7 @@ import { MediaThumb } from '../components/MediaThumb';
 import { CmsSectionList } from '../components/CmsSectionList';
 import { useCms } from '../context/CmsContext';
 import { getAboutMedia } from '../data/aboutMedia';
+import { DEFAULT_ABOUT_HERO_DIM, clampDim } from '../utils/dimming';
 
 export function AboutPage() {
   const { isRtl, ui, navigate } = useApp();
@@ -20,8 +21,8 @@ export function AboutPage() {
         sources={media.hero}
         alt={ui.about.title}
         tone="dark"
+        dim={clampDim(cms.siteTexts.aboutHeroDimOpacity, DEFAULT_ABOUT_HERO_DIM)}
         className="min-h-[78vh] flex items-center"
-        overlayClassName="bg-gradient-to-b from-[#05090D]/68 via-[#05090D]/28 to-[#05090D]/86"
       >
         <div className="max-w-[840px] mx-auto px-6 pt-28 pb-20 text-center">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E3B657] mb-4">

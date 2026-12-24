@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { MediaCycle } from './MediaCycle';
 import { mediaListFrom } from '../utils/media';
 import { clampNumber } from '../utils/imageFrame';
+import { dimStyle } from '../utils/dimming';
 
 interface AmbientFilmProps {
   sectionKey?: string;
@@ -23,6 +24,8 @@ interface AmbientFilmProps {
   zoom?: number;
   /** Opacity of the readability scrim, 0-1. */
   overlayOpacity?: number;
+  /** Darkening layer over the image/video, 0-100 (0 = clear, 100 = solid black). Replaces the default dark scrim. */
+  dim?: number;
   loading?: 'eager' | 'lazy';
 }
 
@@ -46,6 +49,7 @@ export function AmbientFilm({
   focusY,
   zoom,
   overlayOpacity = 1,
+  dim,
   loading = 'eager',
 }: AmbientFilmProps) {
   const media = mediaListFrom(src, sources);
@@ -88,11 +92,29 @@ export function AmbientFilm({
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none ambient-light-sweep" />
 
       {/* Editorial readability scrim */}
-      <div
-        aria-hidden="true"
-        style={overlayOpacity !== 1 ? { opacity: clampNumber(overlayOpacity, 0, 1) } : undefined}
-        className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
-      />
+      {typeof dim === 'number' ? (
+        <>
+          {overlayClassName && (
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 pointer-events-none ${overlayClassName}`}
+            />
+          )}
+          {dim > 0 && (
+            <div
+              aria-hidden="true"
+              style={dimStyle(dim)}
+              className="absolute inset-0 pointer-events-none bg-[#05090D]"
+            />
+          )}
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          style={overlayOpacity !== 1 ? { opacity: clampNumber(overlayOpacity, 0, 1) } : undefined}
+          className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
+        />
+      )}
 
       {/* Slot for real HTML typography & CTAs */}
       <div className="relative z-10 w-full h-full">{children}</div>

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
+  Contrast,
   Database,
   FileText,
   Download,
@@ -31,13 +32,14 @@ import { CategoryEditor } from '../components/admin/CategoryEditor';
 import { AboutMediaEditor } from '../components/admin/AboutMediaEditor';
 import { LocalPreviewBackup } from '../components/admin/LocalPreviewBackup';
 import { CopyEditor } from '../components/admin/CopyEditor';
+import { DimmingEditor } from '../components/admin/DimmingEditor';
 import { getAboutMedia } from '../data/aboutMedia';
 import { formatCurrency, t } from '../utils/format';
 import { MediaThumb } from '../components/MediaThumb';
 import { CmsSectionList } from '../components/CmsSectionList';
 import { firstImageUrl, isVideoUrl, mediaListFrom } from '../utils/media';
 
-type AdminTab = 'overview' | 'sections' | 'products' | 'categories' | 'brand' | 'copy' | 'media' | 'backup';
+type AdminTab = 'overview' | 'sections' | 'dimming' | 'products' | 'categories' | 'brand' | 'copy' | 'media' | 'backup';
 
 const THEME_FIELDS: Array<{ key: keyof CmsTheme; labelAr: string; labelEn: string }> = [
   { key: 'obsidian', labelAr: 'الأسود الأساسي (Obsidian)', labelEn: 'Primary Obsidian' },
@@ -262,6 +264,7 @@ export function AdminPage() {
   const navItems: Array<{ id: AdminTab; labelAr: string; labelEn: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: 'overview', labelAr: 'نظرة عامة', labelEn: 'Overview', icon: LayoutDashboard },
     { id: 'sections', labelAr: 'الأقسام والصفحات', labelEn: 'Sections', icon: Layers },
+    { id: 'dimming', labelAr: 'التعتيم', labelEn: 'Dimming', icon: Contrast },
     { id: 'products', labelAr: 'المنتجات', labelEn: 'Products', icon: Package },
     { id: 'categories', labelAr: 'الفئات', labelEn: 'Categories', icon: FolderKanban },
     { id: 'brand', labelAr: 'الألوان والنصوص', labelEn: 'Brand & Copy', icon: Palette },
@@ -460,6 +463,9 @@ export function AdminPage() {
               </div>
             </div>
           )}
+
+          {/* DIMMING */}
+          {tab === 'dimming' && <DimmingEditor isRtl={isRtl} />}
 
           {/* SECTIONS */}
           {tab === 'sections' && (
