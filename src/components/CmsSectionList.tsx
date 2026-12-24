@@ -120,7 +120,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       {!isDark && (
                         <div
                           aria-hidden="true"
-                          className={`absolute inset-0 pointer-events-none ${
+                          className={`absolute inset-0 z-[5] pointer-events-none ${
                             isFullSpan
                               ? 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                               : 'bg-gradient-to-b from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
@@ -131,7 +131,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         <div
                           aria-hidden="true"
                           style={dimStyle(dim)}
-                          className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                          className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
                         />
                       )}
                       <div className="relative z-10 p-8 md:p-12 text-center max-w-md mx-auto">
@@ -376,7 +376,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         <div
                           aria-hidden="true"
                           style={dimStyle(dim)}
-                          className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                          className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
                         />
                       )}
                     </div>
@@ -467,7 +467,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                     <div
                       aria-hidden="true"
                       style={dimStyle(dim)}
-                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                      className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
                     />
                   )}
                 </div>

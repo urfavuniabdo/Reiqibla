@@ -97,14 +97,14 @@ export function AmbientFilm({
           {overlayClassName && (
             <div
               aria-hidden="true"
-              className={`absolute inset-0 pointer-events-none ${overlayClassName}`}
+              className={`absolute inset-0 z-[5] pointer-events-none ${overlayClassName}`}
             />
           )}
           {dim > 0 && (
             <div
               aria-hidden="true"
               style={dimStyle(dim)}
-              className="absolute inset-0 pointer-events-none bg-[#05090D]"
+              className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
             />
           )}
         </>
@@ -112,7 +112,7 @@ export function AmbientFilm({
         <div
           aria-hidden="true"
           style={overlayOpacity !== 1 ? { opacity: clampNumber(overlayOpacity, 0, 1) } : undefined}
-          className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
+          className={`absolute inset-0 z-[5] pointer-events-none ${overlayClassName ?? defaultOverlay}`}
         />
       )}
 

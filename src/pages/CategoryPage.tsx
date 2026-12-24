@@ -445,14 +445,14 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                   {!otherIsDark && (
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/58 to-transparent"
+                      className="absolute inset-0 z-[5] bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/58 to-transparent"
                     />
                   )}
                   {otherDim > 0 && (
                     <div
                       aria-hidden="true"
                       style={dimStyle(otherDim)}
-                      className="absolute inset-0 bg-[#05090D]"
+                      className="absolute inset-0 z-[6] bg-[#05090D]"
                     />
                   )}
                   <div className="relative z-10 flex items-end justify-between gap-4">

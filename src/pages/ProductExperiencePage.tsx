@@ -374,7 +374,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                 <div
                   aria-hidden="true"
                   style={dimStyle(dim)}
-                  className="absolute inset-0 bg-[#05090D]"
+                  className="absolute inset-0 z-[6] bg-[#05090D]"
                 />
               )}
               <div className="relative z-10 max-w-[1160px] mx-auto w-full px-6 md:px-8 pb-16 pt-28 md:pb-24">
@@ -419,7 +419,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                     <div
                       aria-hidden="true"
                       style={dimStyle(dim)}
-                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                      className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
                     />
                   )}
                 </div>
@@ -516,7 +516,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                     <div
                       aria-hidden="true"
                       style={dimStyle(dim)}
-                      className="absolute inset-0 pointer-events-none bg-[#05090D]"
+                      className="absolute inset-0 z-[6] pointer-events-none bg-[#05090D]"
                     />
                   )}
                 </div>
