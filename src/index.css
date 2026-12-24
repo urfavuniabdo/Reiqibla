@@ -159,8 +159,28 @@ html[dir="rtl"] .font-editorial {
   }
 }
 
+@keyframes mediaFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 .media-fade-in {
   animation: mediaFadeIn 900ms ease both;
+}
+
+.media-fade-out {
+  animation: mediaFadeOut 900ms ease both;
+}
+
+/* Show the complete video frame on phones instead of cropping its edges. */
+@media (max-width: 767px) {
+  video {
+    object-fit: contain !important;
+  }
 }
 
 /* Keep the slow Ken Burns drift after the cross-fade ends */
