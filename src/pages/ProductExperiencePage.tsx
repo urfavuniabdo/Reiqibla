@@ -26,6 +26,7 @@ import { ColorReelStage } from '../components/ColorReelStage';
 import { COLOR_REELS } from '../config/colorReels';
 import { Reveal } from '../components/Reveal';
 import { chapterDim, dimStyle, productHeroDim } from '../utils/dimming';
+import { openPurchase } from '../config/purchase';
 
 interface ProductExperiencePageProps {
   slug: string;
@@ -239,7 +240,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
-                  onClick={() => navigate({ name: 'buy', slug: product.slug })}
+                  onClick={() => openPurchase(product)}
                   className="h-11 px-7 rounded-full border border-transparent bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] transition-colors"
                 >
                   {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
@@ -273,7 +274,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
-                  onClick={() => navigate({ name: 'buy', slug: product.slug })}
+                  onClick={() => openPurchase(product)}
                   className="h-11 px-7 rounded-full border border-transparent bg-[#0C141C] text-white text-sm font-semibold hover:bg-[#1E2B38] transition-colors"
                 >
                   {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
@@ -627,7 +628,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               <div className="pt-3">
                 <button
                   type="button"
-                  onClick={() => navigate({ name: 'buy', slug: product.slug })}
+                  onClick={() => openPurchase(product)}
                   className="h-12 px-8 rounded-full bg-[#0C141C] text-white text-base font-semibold hover:bg-[#1E2B38] transition-colors inline-flex items-center gap-2"
                 >
                   <span>{canBuy ? ui.actions.buy : ui.pdp.viewDetails}</span>
@@ -708,7 +709,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
-              onClick={() => navigate({ name: 'buy', slug: product.slug })}
+              onClick={() => openPurchase(product)}
               className="h-11 px-7 rounded-full border border-transparent bg-[#E0AC3E] text-[#05090D] text-sm font-semibold hover:bg-[#E3B657] transition-colors"
             >
               {canBuy ? ui.actions.buy : ui.pdp.viewDetails}
@@ -770,7 +771,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                         </button>
                         <button
                           type="button"
-                          onClick={() => navigate({ name: 'buy', slug: rel.slug })}
+                          onClick={() => openPurchase(rel)}
                           className="apple-link text-[#E3B657]"
                         >
                           <span>{ui.actions.buy}</span>

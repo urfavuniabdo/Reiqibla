@@ -4,8 +4,7 @@ import type { OrderRecord } from '../types/store';
  * BACKEND INTEGRATION BOUNDARY
  * ----------------------------
  * No live backend API endpoints are assumed or fabricated.
- * The frontend persists cart items and submitted demo orders in browser localStorage
- * so shoppers can test the full checkout → confirmation → tracking journey locally.
+ * Orders are kept in browser localStorage so the tracking page can show demo records.
  * Replace these helpers with real API calls when backend documentation is available.
  */
 export const INTEGRATION_FLAGS = {
@@ -15,7 +14,6 @@ export const INTEGRATION_FLAGS = {
   contactBackendConnected: false,
   storageKeys: {
     locale: 'iqibla_eg_locale_v1',
-    cart: 'iqibla_eg_cart_v1',
     orders: 'iqibla_eg_orders_v1',
     newsletter: 'iqibla_eg_newsletter_v1',
   },

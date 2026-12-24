@@ -1,4 +1,5 @@
 import { useApp } from '../context/AppContext';
+import { openPurchase } from '../config/purchase';
 
 export interface SubNavItem {
   id: string;
@@ -29,7 +30,7 @@ export function ProductSubNav({
   canBuy = true,
   priceLabel,
 }: ProductSubNavProps) {
-  const { ui, navigate } = useApp();
+  const { ui } = useApp();
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -101,7 +102,7 @@ export function ProductSubNav({
 
         <button
           type="button"
-          onClick={() => navigate({ name: 'buy', slug: buySlug })}
+          onClick={() => openPurchase(buySlug)}
           className={`h-9 px-4 sm:px-5 rounded-full text-[12px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
             canBuy
               ? isDark

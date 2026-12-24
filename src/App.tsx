@@ -1,27 +1,32 @@
+import { useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { CmsProvider, useCms } from './context/CmsContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { CartDrawer } from './components/CartDrawer';
 import { SearchOverlay } from './components/SearchOverlay';
 import { QuickViewModal } from './components/QuickViewModal';
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ProductExperiencePage } from './pages/ProductExperiencePage';
 import { EcosystemPage } from './pages/EcosystemPage';
-import { BuyPage } from './pages/BuyPage';
 import { ShopPage } from './pages/ShopPage';
 import { ComparePage } from './pages/ComparePage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { ConfirmationPage } from './pages/ConfirmationPage';
 import { TrackingPage } from './pages/TrackingPage';
+import { purchaseUrlFor } from './config/purchase';
 import { AboutPage } from './pages/AboutPage';
 import { SupportPage } from './pages/SupportPage';
 import { SearchPage } from './pages/SearchPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { AdminPage } from './pages/AdminPage';
 import { LocalPreviewBackup } from './components/admin/LocalPreviewBackup';
+
+/** Old /buy/<slug> links open the official external store. */
+function BuyRedirect({ slug }: { slug: string }) {
+  useEffect(() => {
+    window.location.replace(purchaseUrlFor(slug));
+  }, [slug]);
+  return <div className="min-h-[60vh]" aria-hidden="true" />;
+}
 
 function AppShell() {
   const { route, toastMessage, isRtl } = useApp();
@@ -88,17 +93,11 @@ function AppShell() {
       case 'product':
         return <ProductExperiencePage slug={route.slug} />;
       case 'buy':
-        return <BuyPage slug={route.slug} />;
+        return <BuyRedirect slug={route.slug} />;
       case 'shop':
         return <ShopPage initialCategory={route.category} />;
       case 'compare':
         return <ComparePage />;
-      case 'cart':
-        return <CartPage />;
-      case 'checkout':
-        return <CheckoutPage />;
-      case 'confirmation':
-        return <ConfirmationPage orderNumber={route.orderNumber} />;
       case 'tracking':
         return <TrackingPage initialOrderNumber={route.orderNumber} />;
       case 'about':
@@ -118,7 +117,6 @@ function AppShell() {
       <main className="flex-1">{renderPage()}</main>
       <Footer />
 
-      <CartDrawer />
       <SearchOverlay />
       <QuickViewModal />
 

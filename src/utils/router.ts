@@ -20,12 +20,6 @@ export function routeToPath(route: RoutePath): string {
       return `/product/${encodeURIComponent(route.slug)}`;
     case 'compare':
       return '/compare';
-    case 'cart':
-      return '/cart';
-    case 'checkout':
-      return '/checkout';
-    case 'confirmation':
-      return `/confirmation/${encodeURIComponent(route.orderNumber)}`;
     case 'tracking':
       return route.orderNumber ? `/tracking/${encodeURIComponent(route.orderNumber)}` : '/tracking';
     case 'about':
@@ -116,11 +110,6 @@ export function parseRoutePath(path: string): RoutePath {
     return { name: 'product', slug: decodeSegment(second) };
   }
   if (first === 'compare') return { name: 'compare' };
-  if (first === 'cart') return { name: 'cart' };
-  if (first === 'checkout') return { name: 'checkout' };
-  if (first === 'confirmation' && second) {
-    return { name: 'confirmation', orderNumber: decodeSegment(second) };
-  }
   if (first === 'tracking') {
     return { name: 'tracking', orderNumber: second ? decodeSegment(second) : undefined };
   }

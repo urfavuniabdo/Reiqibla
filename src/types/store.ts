@@ -127,15 +127,6 @@ export interface Product {
   isDemoPricing?: boolean;
 }
 
-export interface CartItem {
-  key: string;
-  productId: string;
-  variantId: string;
-  quantity: number;
-  ringSize?: number;
-  unitPriceEgp: number;
-}
-
 export interface GovernorateRate {
   id: string;
   name: LocalizedText;
@@ -244,9 +235,6 @@ export type RoutePath =
   | { name: 'buy'; slug: string }
   | { name: 'product'; slug: string }
   | { name: 'compare' }
-  | { name: 'cart' }
-  | { name: 'checkout' }
-  | { name: 'confirmation'; orderNumber: string }
   | { name: 'tracking'; orderNumber?: string }
   | { name: 'about' }
   | { name: 'support'; section?: 'faq' | 'contact' | 'shipping' }

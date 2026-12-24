@@ -9,9 +9,21 @@ import { Reveal } from './Reveal';
 import { mediaListFrom } from '../utils/media';
 import { frameStyle } from '../utils/imageFrame';
 import { dimStyle, sectionDim } from '../utils/dimming';
+import { openPurchase } from '../config/purchase';
 
 function isExternalUrl(target: string): boolean {
   return target.startsWith('https://') || target.startsWith('http://');
+}
+
+// Old "buy now" section buttons point to /buy/<slug>. They open the external store instead.
+function purchaseSlugFromTarget(target: string): string | null {
+  const match = target.match(/^(?:#\/|\/)?buy\/(.+)$/i);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
 }
 
 export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
@@ -23,6 +35,11 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
     if (!trimmed) return;
     if (isExternalUrl(trimmed)) {
       window.open(trimmed, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const purchaseSlug = purchaseSlugFromTarget(trimmed);
+    if (purchaseSlug) {
+      openPurchase(purchaseSlug);
       return;
     }
     navigate(parseRoutePath(trimmed));

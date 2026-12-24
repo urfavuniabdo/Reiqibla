@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { formatCurrency, t } from '../utils/format';
 import { SmartImage } from '../components/SmartImage';
+import { openPurchase } from '../config/purchase';
 
 export function ComparePage() {
   const { locale, isRtl, ui, navigate } = useApp();
@@ -103,7 +104,7 @@ export function ComparePage() {
                     <div className="mt-5 flex flex-wrap items-center gap-3">
                       <button
                         type="button"
-                        onClick={() => navigate({ name: 'buy', slug: product.slug })}
+                        onClick={() => openPurchase(product)}
                         className="h-9 px-5 rounded-full bg-[#0C141C] text-white text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#1E2B38] transition-colors whitespace-nowrap"
                       >
                         <span>{ui.actions.buy}</span>

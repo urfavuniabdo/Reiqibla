@@ -10,6 +10,7 @@ import { mediaListFrom } from '../utils/media';
 import { categoryFrame, frameStyle } from '../utils/imageFrame';
 import { categoryHeroDim, dimStyle } from '../utils/dimming';
 import { CmsSectionList } from '../components/CmsSectionList';
+import { openPurchase } from '../config/purchase';
 
 interface CategoryPageProps {
   slug: CategorySlug;
@@ -282,7 +283,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
                           {canBuy && (
                             <button
                               type="button"
-                              onClick={() => navigate({ name: 'buy', slug: product.slug })}
+                              onClick={() => openPurchase(product)}
                               className={`h-9 px-4 rounded-full border text-xs font-medium transition-colors whitespace-nowrap ${
                                 isDark
                                   ? 'border-white/55 text-white hover:bg-white/10'

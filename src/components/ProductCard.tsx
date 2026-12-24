@@ -4,6 +4,7 @@ import type { Product } from '../types/store';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, t } from '../utils/format';
 import { SmartImage } from './SmartImage';
+import { openPurchase } from '../config/purchase';
 
 interface ProductCardProps {
   product: Product;
@@ -24,7 +25,7 @@ export function ProductCard({ product, onOpen }: ProductCardProps) {
   };
 
   const handleBuy = () => {
-    navigate({ name: 'buy', slug: product.slug });
+    openPurchase(product);
   };
 
   const availabilityText =

@@ -16,8 +16,7 @@ test('public routes round-trip through clean paths', () => {
     { name: 'shop', category: 'accessory' },
     { name: 'buy', slug: 'qwatch-s6-lite' },
     { name: 'product', slug: 'خاتم جود' },
-    { name: 'compare' }, { name: 'cart' }, { name: 'checkout' },
-    { name: 'confirmation', orderNumber: 'IQB-123' },
+    { name: 'compare' },
     { name: 'tracking', orderNumber: 'IQB-123' },
     { name: 'about' }, { name: 'support', section: 'contact' },
     { name: 'search', query: 'خاتم & ساعة' },
@@ -39,6 +38,11 @@ test('direct visits and old shared links resolve to the same page', () => {
   assert.equal(legacyRouteRedirect('/', '#/search?q=watch'), '/search?q=watch');
   assert.equal(legacyRouteRedirect('/about', '#details'), undefined);
   assert.deepEqual(parseRoutePath('#/category/watches'), { name: 'category', slug: 'watches' });
+});
+
+test('removed cart and checkout paths fall back to the home page', () => {
+  assert.deepEqual(parseRoutePath('/cart'), { name: 'home' });
+  assert.deepEqual(parseRoutePath('/checkout'), { name: 'home' });
 });
 
 test('malformed encoded segments do not break route parsing', () => {

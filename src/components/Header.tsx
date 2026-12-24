@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { t } from '../utils/format';
@@ -13,8 +13,6 @@ export function Header() {
     route,
     navigate,
     toggleLocale,
-    cartCount,
-    setCartDrawerOpen,
     setSearchOpen,
   } = useApp();
   const { cms } = useCms();
@@ -275,18 +273,6 @@ export function Header() {
               className={`h-8 px-2.5 rounded-full text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 ${iconBtnClass}`}
             >
               {ui.nav.languageSwitch}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCartDrawerOpen(true)}
-              aria-label={`${ui.nav.bag} (${cartCount})`}
-              className={`relative h-8 px-2.5 rounded-full inline-flex items-center gap-1 transition-colors shrink-0 ${iconBtnClass}`}
-            >
-              <ShoppingBag className="w-[15px] h-[15px]" strokeWidth={1.5} />
-              <span className="text-[11.5px] font-semibold tabular-nums" data-testid="header-cart-count">
-                {cartCount}
-              </span>
             </button>
 
             <button

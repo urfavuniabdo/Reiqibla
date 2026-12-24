@@ -4,18 +4,17 @@ import { useApp } from '../context/AppContext';
 import { useCms } from '../context/CmsContext';
 import { formatCurrency, t } from '../utils/format';
 import { SmartImage } from './SmartImage';
+import { openPurchase } from '../config/purchase';
 
 export function QuickViewModal() {
-  const { locale, isRtl, ui, quickViewProductId, setQuickViewProductId, addToCart, navigate } =
+  const { locale, isRtl, ui, quickViewProductId, setQuickViewProductId, navigate } =
     useApp();
   const { getProductById } = useCms();
   const product = quickViewProductId ? getProductById(quickViewProductId) : undefined;
   const [variantIdx, setVariantIdx] = useState(0);
-  const [ringSize, setRingSize] = useState<number>(20);
 
   useEffect(() => {
     setVariantIdx(0);
-    setRingSize(20);
   }, [quickViewProductId]);
 
   useEffect(() => {
@@ -108,39 +107,13 @@ export function QuickViewModal() {
             </div>
           </div>
 
-          {variant.ringSizes && variant.ringSizes.length > 0 && (
-            <div className="mt-5">
-              <p className="text-xs text-[#6E6A66] mb-2">{ui.pdp.sizeLabel}</p>
-              <div className="flex items-center gap-2">
-                {variant.ringSizes.map((size) => (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => setRingSize(size)}
-                    className={`min-w-[44px] h-9 rounded-full text-xs font-medium tabular-nums transition-colors ${
-                      ringSize === size
-                        ? 'bg-[#0C141C] text-white'
-                        : 'bg-[#F2F2F2] text-[#0C141C] hover:bg-[#E6E2DA]'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
           <div className="mt-auto pt-6 flex flex-col gap-2.5">
             <button
               type="button"
               disabled={!canAdd}
               onClick={() => {
                 setQuickViewProductId(null);
-                addToCart({
-                  productId: product.id,
-                  variantId: variant.id,
-                  ringSize: variant.ringSizes ? ringSize : undefined,
-                });
+                openPurchase(product);
               }}
               className={`w-full h-11 rounded-full text-sm font-medium transition-colors ${
                 canAdd
@@ -148,7 +121,7 @@ export function QuickViewModal() {
                   : 'bg-[#F2F2F2] text-[#6E6A66] cursor-not-allowed'
               }`}
             >
-              {canAdd ? ui.pdp.addToBag : ui.pdp.notifyUnavailable}
+              {canAdd ? ui.actions.buy : ui.pdp.notifyUnavailable}
             </button>
 
             <button
