@@ -40,6 +40,7 @@ export function MediaCycle({
   const count = list.length;
   const [index, setIndex] = useState(0);
   const [incomingIndex, setIncomingIndex] = useState<number | null>(null);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const transitioning = useRef(false);
   const finishTimer = useRef<number | null>(null);
   const activeVideo = useRef<HTMLVideoElement | null>(null);
@@ -64,6 +65,7 @@ export function MediaCycle({
   useEffect(() => {
     setIndex(0);
     setIncomingIndex(null);
+    setAutoplayBlocked(false);
     transitioning.current = false;
     if (finishTimer.current !== null) window.clearTimeout(finishTimer.current);
   }, [listKey]);
@@ -78,7 +80,13 @@ export function MediaCycle({
     for (const el of [activeVideo.current, incomingVideo.current]) {
       if (!el) continue;
       if (paused) el.pause();
-      else void el.play().catch(() => {});
+      else {
+        el.muted = true;
+        el.playsInline = true;
+        void el.play().then(() => setAutoplayBlocked(false)).catch(() => {
+          if (el === activeVideo.current) setAutoplayBlocked(true);
+        });
+      }
     }
   }, [paused, current, incomingIndex]);
 
@@ -94,27 +102,64 @@ export function MediaCycle({
     const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
     if (video) {
       return (
-        <video
-          key={key}
-          ref={incoming ? incomingVideo : activeVideo}
-          src={src}
-          muted
-          loop={count === 1}
-          playsInline
-          autoPlay={!paused}
-          preload="auto"
-          aria-label={alt}
-          data-paused={paused ? 'true' : 'false'}
-          data-mobile-fit={mobileFit}
-          onTimeUpdate={incoming ? undefined : (event) => {
-            const el = event.currentTarget;
-            if (count > 1 && Number.isFinite(el.duration) && el.duration - el.currentTime <= CROSSFADE_MS / 1000) beginTransition();
-          }}
-          onEnded={count > 1 && !incoming ? beginTransition : undefined}
-          onError={count > 1 && !incoming ? beginTransition : undefined}
-          style={{ ...itemStyle, opacity: incoming ? 1 : incomingIndex === null ? 1 : 0 }}
-          className={classNames}
-        />
+        <>
+          <video
+            key={key}
+            ref={incoming ? incomingVideo : activeVideo}
+            src={src}
+            muted
+            loop={count === 1}
+            playsInline
+            autoPlay={!paused}
+            preload="auto"
+            aria-label={alt}
+            data-paused={paused ? 'true' : 'false'}
+            data-mobile-fit={mobileFit}
+            onLoadedMetadata={(event) => {
+              const el = event.currentTarget;
+              el.muted = true;
+              el.playsInline = true;
+              if (!paused) void el.play().then(() => setAutoplayBlocked(false)).catch(() => {
+                if (!incoming) setAutoplayBlocked(true);
+              });
+            }}
+            onCanPlay={(event) => {
+              if (paused) return;
+              const el = event.currentTarget;
+              el.muted = true;
+              void el.play().then(() => setAutoplayBlocked(false)).catch(() => {
+                if (!incoming) setAutoplayBlocked(true);
+              });
+            }}
+            onPlay={() => { if (!incoming) setAutoplayBlocked(false); }}
+            onTimeUpdate={incoming ? undefined : (event) => {
+              const el = event.currentTarget;
+              if (count > 1 && Number.isFinite(el.duration) && el.duration - el.currentTime <= CROSSFADE_MS / 1000) beginTransition();
+            }}
+            onEnded={count > 1 && !incoming ? beginTransition : undefined}
+            onError={count > 1 && !incoming ? beginTransition : undefined}
+            style={{ ...itemStyle, opacity: incoming ? 1 : incomingIndex === null ? 1 : 0 }}
+            className={classNames}
+          />
+          {!incoming && autoplayBlocked && !paused && (
+            <button
+              type="button"
+              aria-label={`تشغيل ${alt}`}
+              onClick={() => {
+                const el = activeVideo.current;
+                if (!el) return;
+                el.muted = true;
+                el.playsInline = true;
+                void el.play().then(() => setAutoplayBlocked(false)).catch(() => setAutoplayBlocked(true));
+              }}
+              className="absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#05090D]/65 text-white inline-flex items-center justify-center shadow-lg backdrop-blur-sm"
+            >
+              <svg viewBox="0 0 24 24" className="w-7 h-7 ms-1" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.7c0-.8.9-1.3 1.6-.9l9.1 5.3a1 1 0 0 1 0 1.8l-9.1 5.3A1.05 1.05 0 0 1 8 16.3V5.7Z" />
+              </svg>
+            </button>
+          )}
+        </>
       );
     }
     return (

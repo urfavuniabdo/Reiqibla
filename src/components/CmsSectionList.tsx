@@ -105,6 +105,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
+                          mobileFit="cover"
                           style={frameStyle({
                             focusX: item.imageFocusX,
                             focusY: item.imageFocusY,
