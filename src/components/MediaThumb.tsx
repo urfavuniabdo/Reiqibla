@@ -14,26 +14,18 @@ export function MediaThumb({ src, alt, className = '', loading = 'lazy', style }
   if (!src) return null;
   if (isVideoUrl(src)) {
     return (
-      <span className="relative block w-full h-full">
-        <video
-          src={src}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="metadata"
-          aria-label={alt}
-          style={style}
-          className={className}
-        />
-        <span aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
-      </span>
+      <video
+        src={src}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="metadata"
+        aria-label={alt}
+        style={style}
+        className={className}
+      />
     );
   }
-  return (
-    <span className="relative block w-full h-full">
-      <img src={src} alt={alt} loading={loading} style={style} className={className} />
-      <span aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
-    </span>
-  );
+  return <img src={src} alt={alt} loading={loading} style={style} className={className} />;
 }

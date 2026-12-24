@@ -672,9 +672,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   loading="lazy"
                   fit="cover"
                   objectPosition="object-center"
-                  scrimOpacity={0}
                 />
-                <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
               </div>
             </div>
           </div>

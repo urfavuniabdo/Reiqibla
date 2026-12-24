@@ -95,7 +95,7 @@ export function EcosystemPage() {
         </div>
       </section>
 
-      <div className="relative w-full bg-white">
+      <div className="w-full bg-white">
         {isVideoUrl(heroMedia) ? (
           <video
             src={heroMedia}
@@ -112,7 +112,6 @@ export function EcosystemPage() {
             className="block w-full h-auto max-h-[75vh] object-contain"
           />
         )}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
       </div>
 
       {/* Act 2: Interactive feature showcase built from the ecosystem sections */}
@@ -179,7 +178,7 @@ export function EcosystemPage() {
               </div>
 
               {/* All media stay mounted and cross-fade so nothing reloads or cuts */}
-              <div className="lg:col-span-6 grid place-items-center relative">
+              <div className="lg:col-span-6 grid place-items-center">
                 {tabSections.map((sec) => {
                   const src = mediaListFrom(sec.image, sec.media)[0] ?? '';
                   if (!src) return null;
@@ -223,7 +222,6 @@ export function EcosystemPage() {
                     />
                   );
                 })}
-                <div aria-hidden="true" className="absolute inset-0 z-20 pointer-events-none bg-[#05090D]/[0.18]" />
               </div>
             </div>
           </div>

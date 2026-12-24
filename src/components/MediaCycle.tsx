@@ -34,7 +34,7 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
-  scrimOpacity = 0.18,
+  scrimOpacity = 0,
   coverVideoMark = false,
   style,
 }: MediaCycleProps) {
@@ -126,9 +126,6 @@ export function MediaCycle({
     const animationClass = incoming ? 'media-fade-in' : incomingIndex !== null ? 'media-fade-out' : 'media-fade-in';
     const classNames = `absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
     const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
-    const scrim = scrimOpacity > 0 ? (
-      <div aria-hidden="true" className="absolute inset-0 z-[3] pointer-events-none bg-[#05090D]" style={{ opacity: scrimOpacity }} />
-    ) : null;
     if (video) {
       return (
         <>
@@ -158,7 +155,6 @@ export function MediaCycle({
             style={itemStyle}
             className={classNames}
           />
-          {scrim}
           {coverVideoMark && (
             <div
               aria-hidden="true"
@@ -181,7 +177,6 @@ export function MediaCycle({
           style={itemStyle}
           className={`${classNames} ${kenburns ? 'ambient-kenburns' : ''}`}
         />
-        {scrim}
       </>
     );
   };

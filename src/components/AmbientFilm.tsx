@@ -78,7 +78,6 @@ export function AmbientFilm({
           alt={alt}
           loading={loading}
           objectPosition={objectPosition}
-          scrimOpacity={0}
           coverVideoMark={coverVideoMark}
           style={frameStyle}
           kenburns

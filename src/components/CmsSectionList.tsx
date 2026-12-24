@@ -107,7 +107,6 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
-                          scrimOpacity={0}
                           style={frameStyle({
                             focusX: item.imageFocusX,
                             focusY: item.imageFocusY,
@@ -372,14 +371,8 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                         loading="lazy"
                         fit="contain"
-                        scrimOpacity={0}
                         objectPosition="object-center"
                         style={sectionFrame}
-                      />
-                      <div
-                        aria-hidden="true"
-                        style={{ opacity: overlayOpacity }}
-                        className="absolute inset-0 z-[2] pointer-events-none bg-[#05090D]/20"
                       />
                     </div>
                   </div>
@@ -459,18 +452,10 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                     <MediaCycle
                       sources={mediaListFrom(section.image, section.media)}
                       alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
-                      loading="lazy"
-                      fit="contain"
-                      scrimOpacity={0}
-                      objectPosition="object-bottom"
+                                              loading="lazy"
+                        fit="contain"
+                        objectPosition="object-bottom"
                       style={sectionFrame}
-                    />
-                  )}
-                  {mediaListFrom(section.image, section.media).length > 0 && (
-                    <div
-                      aria-hidden="true"
-                      style={{ opacity: overlayOpacity }}
-                      className="absolute inset-0 z-[2] pointer-events-none bg-[#05090D]/20"
                     />
                   )}
                 </div>
