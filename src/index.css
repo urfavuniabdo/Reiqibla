@@ -176,6 +176,11 @@ html[dir="rtl"] .font-editorial {
   animation: mediaFadeOut 900ms ease both;
 }
 
+/* Keep all content imagery and video at the same gently dimmed level. */
+.media-uniform-dim {
+  filter: brightness(0.82);
+}
+
 /* Slightly widen the mobile framing without changing the desktop video crop. */
 @media (max-width: 767px) {
   video {

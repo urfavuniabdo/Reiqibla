@@ -13,6 +13,8 @@ interface MediaCycleProps {
   className?: string;
   /** cover fills the frame and may crop; contain shows the whole image/video. */
   fit?: 'cover' | 'contain';
+  /** Covers a baked-in top-left video mark. */
+  coverVideoMark?: boolean;
   /** Inline framing styles (object-position and zoom scale). */
   style?: CSSProperties;
 }
@@ -30,6 +32,7 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
+  coverVideoMark = false,
   style,
 }: MediaCycleProps) {
   const list = sources.map((item) => item.trim()).filter(Boolean);
@@ -118,36 +121,44 @@ export function MediaCycle({
   const renderItem = (src: string, key: string, incoming: boolean) => {
     const video = isVideoUrl(src);
     const animationClass = incoming ? 'media-fade-in' : incomingIndex !== null ? 'media-fade-out' : 'media-fade-in';
-    const classNames = `absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
+    const classNames = `media-uniform-dim absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
     const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
     if (video) {
       return (
-        <video
-          key={key}
-          ref={incoming ? incomingVideoRef : videoRef}
-          src={src}
-          muted
-          loop={count === 1}
-          playsInline
-          autoPlay={!paused}
-          preload="auto"
-          aria-label={alt}
-          data-paused={paused ? 'true' : 'false'}
-          onLoadedMetadata={incoming ? undefined : (event) => {
-            const duration = event.currentTarget.duration;
-            setVideoDuration(Number.isFinite(duration) ? duration : 0);
-          }}
-          onTimeUpdate={incoming ? undefined : (event) => {
-            const el = event.currentTarget;
-            if (count > 1 && Number.isFinite(el.duration) && el.duration - el.currentTime <= CROSSFADE_MS / 1000) {
-              beginTransition();
-            }
-          }}
-          onEnded={!incoming && count > 1 ? beginTransition : undefined}
-          onError={!incoming && count > 1 ? beginTransition : undefined}
-          style={itemStyle}
-          className={classNames}
-        />
+        <>
+          <video
+            key={key}
+            ref={incoming ? incomingVideoRef : videoRef}
+            src={src}
+            muted
+            loop={count === 1}
+            playsInline
+            autoPlay={!paused}
+            preload="auto"
+            aria-label={alt}
+            data-paused={paused ? 'true' : 'false'}
+            onLoadedMetadata={incoming ? undefined : (event) => {
+              const duration = event.currentTarget.duration;
+              setVideoDuration(Number.isFinite(duration) ? duration : 0);
+            }}
+            onTimeUpdate={incoming ? undefined : (event) => {
+              const el = event.currentTarget;
+              if (count > 1 && Number.isFinite(el.duration) && el.duration - el.currentTime <= CROSSFADE_MS / 1000) {
+                beginTransition();
+              }
+            }}
+            onEnded={!incoming && count > 1 ? beginTransition : undefined}
+            onError={!incoming && count > 1 ? beginTransition : undefined}
+            style={itemStyle}
+            className={classNames}
+          />
+          {coverVideoMark && (
+            <div
+              aria-hidden="true"
+              className="absolute left-0 top-0 z-[4] h-[clamp(22px,3vw,36px)] w-[clamp(100px,10vw,170px)] bg-[#05090D] pointer-events-none"
+            />
+          )}
+        </>
       );
     }
 

@@ -206,6 +206,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone="dark"
+              coverVideoMark={section.id === 'home-hero'}
               focusX={section.imageFocusX}
               focusY={section.imageFocusY}
               zoom={section.imageZoom}
@@ -475,6 +476,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
               tone={isDark ? 'dark' : 'light'}
+              coverVideoMark={isRingShowcase}
               focusX={section.imageFocusX}
               focusY={section.imageFocusY}
               zoom={section.imageZoom}

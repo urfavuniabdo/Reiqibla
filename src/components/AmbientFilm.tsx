@@ -14,6 +14,7 @@ interface AmbientFilmProps {
   children?: React.ReactNode;
   overlayClassName?: string;
   objectPosition?: string;
+  coverVideoMark?: boolean;
   /** Image framing controls from the CMS: horizontal focus 0-100. */
   focusX?: number;
   /** Image framing controls from the CMS: vertical focus 0-100. */
@@ -40,6 +41,7 @@ export function AmbientFilm({
   children,
   overlayClassName,
   objectPosition = 'object-center',
+  coverVideoMark = false,
   focusX,
   focusY,
   zoom,
@@ -76,6 +78,7 @@ export function AmbientFilm({
           alt={alt}
           loading={loading}
           objectPosition={objectPosition}
+          coverVideoMark={coverVideoMark}
           style={frameStyle}
           kenburns
         />

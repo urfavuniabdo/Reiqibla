@@ -23,9 +23,9 @@ export function MediaThumb({ src, alt, className = '', loading = 'lazy', style }
         preload="metadata"
         aria-label={alt}
         style={style}
-        className={className}
+        className={`media-uniform-dim ${className}`}
       />
     );
   }
-  return <img src={src} alt={alt} loading={loading} style={style} className={className} />;
+  return <img src={src} alt={alt} loading={loading} style={style} className={`media-uniform-dim ${className}`} />;
 }

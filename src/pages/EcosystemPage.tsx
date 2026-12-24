@@ -103,13 +103,13 @@ export function EcosystemPage() {
             playsInline
             preload="metadata"
             aria-label={t(heroHeadline, locale)}
-            className="block w-full max-h-[75vh] object-contain"
+            className="media-uniform-dim block w-full max-h-[75vh] object-contain"
           />
         ) : (
           <img
             src={heroMedia}
             alt={heroSection?.imageAlt ? t(heroSection.imageAlt, locale) : t(heroHeadline, locale)}
-            className="block w-full h-auto max-h-[75vh] object-contain"
+            className="media-uniform-dim block w-full h-auto max-h-[75vh] object-contain"
           />
         )}
       </div>
@@ -183,7 +183,7 @@ export function EcosystemPage() {
                   const src = mediaListFrom(sec.image, sec.media)[0] ?? '';
                   if (!src) return null;
                   const selected = sec.id === activeTabId;
-                  const mediaCls = `[grid-area:1/1] w-full max-w-[290px] md:max-w-[340px] h-auto object-contain transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  const mediaCls = `media-uniform-dim [grid-area:1/1] w-full max-w-[290px] md:max-w-[340px] h-auto object-contain transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     selected ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[0.98] z-0 pointer-events-none'
                   }`;
                   const radius = { borderRadius: '21% 21% 0 0 / 20% 20% 0 0' };
