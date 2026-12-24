@@ -373,6 +373,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                         loading="lazy"
                         fit="contain"
+                        dimMedia={section.id !== 'home-qwatch-showcase'}
                         objectPosition="object-center"
                         style={sectionFrame}
                       />
@@ -456,6 +457,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                       loading="lazy"
                       fit="contain"
+                      dimMedia={section.id !== 'home-qwatch-showcase'}
                       objectPosition="object-bottom"
                       style={sectionFrame}
                     />

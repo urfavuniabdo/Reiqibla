@@ -13,6 +13,8 @@ interface MediaCycleProps {
   className?: string;
   /** cover fills the frame and may crop; contain shows the whole image/video. */
   fit?: 'cover' | 'contain';
+  /** Whether to apply the site's shared image/video dimming. */
+  dimMedia?: boolean;
   /** Covers a baked-in top-left video mark. */
   coverVideoMark?: boolean;
   /** Inline framing styles (object-position and zoom scale). */
@@ -32,6 +34,7 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
+  dimMedia = true,
   coverVideoMark = false,
   style,
 }: MediaCycleProps) {
@@ -121,7 +124,7 @@ export function MediaCycle({
   const renderItem = (src: string, key: string, incoming: boolean) => {
     const video = isVideoUrl(src);
     const animationClass = incoming ? 'media-fade-in' : incomingIndex !== null ? 'media-fade-out' : 'media-fade-in';
-    const classNames = `media-uniform-dim absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
+    const classNames = `${dimMedia ? 'media-uniform-dim' : ''} absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
     const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
     if (video) {
       return (
