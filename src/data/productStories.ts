@@ -227,7 +227,7 @@ export const PRODUCT_STORIES: Record<string, ProductStoryConfig> = {
     showInTheBoxStill: false,
     closingTitle: { ar: 'استكشف الأجهزة المتوفرة الآن.', en: 'Explore devices available today.' },
     closingBody: {
-      ar: 'خاتم جود لايت وساعة كيو وتش اس 6 متوفران للطلب المباشر بالدفع عند الاستلام.',
+      ar: 'خاتم جود لايت وساعة كيو وتش اس لايت 6 متوفران للطلب المباشر بالدفع عند الاستلام.',
       en: 'Zikr Ring Jood Lite and Qwatch S6 Lite are ready to order with Cash on Delivery.',
     },
   },
@@ -270,7 +270,7 @@ export const PRODUCT_STORIES: Record<string, ProductStoryConfig> = {
     heroTone: 'dark',
     heroImage: CONCEPT_MEDIA.watchAmoledPrism,
     heroCaption: {
-      ar: 'دراسة ضوئية لساعة كيو وتش اس 6 مع تناغم الألوان البديلة.',
+      ar: 'دراسة ضوئية لساعة كيو وتش اس لايت 6 مع تناغم الألوان البديلة.',
       en: 'Architectural optical study representing Qwatch S6 Lite strap finishes.',
     },
     eyebrow: { ar: 'Watch Strap', en: 'Watch Strap' },
@@ -285,17 +285,17 @@ export const PRODUCT_STORIES: Record<string, ProductStoryConfig> = {
         id: 'chapter-strap-form',
         layout: 'split-light',
         kicker: { ar: 'توافق مباشر', en: 'Seamless Fit' },
-        title: { ar: 'صُمم خصيصاً لكيو وتش اس 6.', en: 'Tailored to Qwatch S6 Lite.' },
+        title: { ar: 'صُمم خصيصاً لكيو وتش اس لايت 6.', en: 'Tailored to Qwatch S6 Lite.' },
         body: {
           ar: 'ثلاثة تشطيبات لونية متناغمة مع هيكل الساعة، جاهزة للتفعيل فور وصول المخزون الرسمي.',
           en: 'Three muted finishes coordinated to the Qwatch S6 Lite case, prepared for launch once stock arrives.',
         },
         image: CONCEPT_MEDIA.qwatchArchitectural,
-        alt: { ar: 'منشور زجاجي معماري لكيو وتش اس 6', en: 'Architectural glass study for Qwatch S6 Lite' },
+        alt: { ar: 'منشور زجاجي معماري لكيو وتش اس لايت 6', en: 'Architectural glass study for Qwatch S6 Lite' },
       },
     ],
     showInTheBoxStill: false,
-    closingTitle: { ar: 'اكتشف ساعة كيو وتش اس 6.', en: 'Discover Qwatch S6 Lite.' },
+    closingTitle: { ar: 'اكتشف ساعة كيو وتش اس لايت 6.', en: 'Discover Qwatch S6 Lite.' },
     closingBody: {
       ar: 'شاشة AMOLED مقاس 1.78 بوصة مع بوصلة القبلة وبطارية حتى 4 أيام.',
       en: '1.78" AMOLED display, built-in Qibla compass, and up to 4 days of battery life.',

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { isVideoUrl } from '../utils/media';
 
@@ -13,15 +13,15 @@ interface MediaCycleProps {
   className?: string;
   /** cover fills the frame and may crop; contain shows the whole image/video. */
   fit?: 'cover' | 'contain';
+  /** Mobile framing is content-first by default; ambient backgrounds can opt back into cover. */
+  mobileFit?: 'cover' | 'contain';
   /** Inline framing styles (object-position and zoom scale). */
   style?: CSSProperties;
 }
 
-/**
- * Shows one media item at a time, filling its positioned parent.
- * Images advance after a few seconds; videos play to the end.
- * With more than one item, the items appear one after another.
- */
+const CROSSFADE_MS = 900;
+
+/** Shows media in sequence, overlapping the outgoing and incoming items during transitions. */
 export function MediaCycle({
   sources,
   alt,
@@ -32,112 +32,110 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
+  mobileFit = 'contain',
   style,
 }: MediaCycleProps) {
   const list = sources.map((item) => item.trim()).filter(Boolean);
   const listKey = list.join('|');
   const count = list.length;
   const [index, setIndex] = useState(0);
-  const [videoDuration, setVideoDuration] = useState(0);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [incomingIndex, setIncomingIndex] = useState<number | null>(null);
+  const transitioning = useRef(false);
+  const finishTimer = useRef<number | null>(null);
+  const activeVideo = useRef<HTMLVideoElement | null>(null);
+  const incomingVideo = useRef<HTMLVideoElement | null>(null);
+  const safeIndex = count > 0 ? index % count : 0;
+  const current = count > 0 ? list[safeIndex] : '';
+  const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+
+  const beginTransition = useCallback(() => {
+    if (count < 2 || transitioning.current) return;
+    transitioning.current = true;
+    const next = (safeIndex + 1) % count;
+    setIncomingIndex(next);
+    finishTimer.current = window.setTimeout(() => {
+      setIndex(next);
+      setIncomingIndex(null);
+      transitioning.current = false;
+      finishTimer.current = null;
+    }, CROSSFADE_MS);
+  }, [count, safeIndex]);
 
   useEffect(() => {
     setIndex(0);
+    setIncomingIndex(null);
+    transitioning.current = false;
+    if (finishTimer.current !== null) window.clearTimeout(finishTimer.current);
   }, [listKey]);
 
-  const safeIndex = count > 0 ? index % count : 0;
-  const current = count > 0 ? list[safeIndex] : '';
-  const isVideo = isVideoUrl(current);
-  const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
-
-  const advance = () => setIndex((prev) => (count > 1 ? (prev + 1) % count : prev));
-
-  // Images stay for a few seconds, then the next item appears.
   useEffect(() => {
-    if (!current || isVideo || paused || count < 2) return;
-    const timer = window.setTimeout(advance, intervalMs);
+    if (!current || isVideoUrl(current) || paused || count < 2) return;
+    const timer = window.setTimeout(beginTransition, Math.max(0, intervalMs - CROSSFADE_MS));
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current, isVideo, paused, count, intervalMs]);
+  }, [current, paused, count, intervalMs, beginTransition]);
 
-  // Safety net for videos: if "ended" never fires (stall or decode issue), move to the next item.
   useEffect(() => {
-    setVideoDuration(0);
-    if (!current || !isVideo || paused || count < 2) return;
-    // Wait for loadedmetadata before starting the watchdog; fall back to a fixed cap after a while.
-    const timer = window.setTimeout(
-      () => {
-        const el = videoRef.current;
-        if (!el) return;
-        if (el.ended || (Number.isFinite(el.duration) && el.currentTime >= el.duration - 0.25)) {
-          advance();
-          return;
-        }
-        advance();
-      },
-      videoDuration > 0 ? videoDuration * 1000 + 4000 : 30000
-    );
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [current, isVideo, paused, count, videoDuration]);
-
-  // Keep the video in sync with the pause button and with the active item.
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (paused) {
-      el.pause();
-      return;
+    for (const el of [activeVideo.current, incomingVideo.current]) {
+      if (!el) continue;
+      if (paused) el.pause();
+      else void el.play().catch(() => {});
     }
-    const tryPlay = () => {
-      void el.play().catch(() => {
-        // Autoplay can be blocked; the poster/first frame stays visible.
-      });
-    };
-    tryPlay();
-    el.addEventListener('canplay', tryPlay);
-    return () => el.removeEventListener('canplay', tryPlay);
-  }, [paused, current, isVideo]);
+  }, [paused, current, incomingIndex]);
+
+  useEffect(() => () => {
+    if (finishTimer.current !== null) window.clearTimeout(finishTimer.current);
+  }, []);
 
   if (!current) return null;
 
-  if (isVideo) {
+  const renderItem = (src: string, key: string, incoming: boolean) => {
+    const video = isVideoUrl(src);
+    const classNames = `absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} transition-opacity duration-[900ms] ease-in-out ${incoming ? 'opacity-100 media-crossfade-in' : 'opacity-0'}`;
+    const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
+    if (video) {
+      return (
+        <video
+          key={key}
+          ref={incoming ? incomingVideo : activeVideo}
+          src={src}
+          muted
+          loop={count === 1}
+          playsInline
+          autoPlay={!paused}
+          preload="auto"
+          aria-label={alt}
+          data-paused={paused ? 'true' : 'false'}
+          data-mobile-fit={mobileFit}
+          onTimeUpdate={incoming ? undefined : (event) => {
+            const el = event.currentTarget;
+            if (count > 1 && Number.isFinite(el.duration) && el.duration - el.currentTime <= CROSSFADE_MS / 1000) beginTransition();
+          }}
+          onEnded={count > 1 && !incoming ? beginTransition : undefined}
+          onError={count > 1 && !incoming ? beginTransition : undefined}
+          style={{ ...itemStyle, opacity: incoming ? 1 : incomingIndex === null ? 1 : 0 }}
+          className={classNames}
+        />
+      );
+    }
     return (
-      <video
-        key={current}
-        ref={videoRef}
-        src={current}
-        muted
-        loop={count === 1}
-        playsInline
-        autoPlay={!paused}
-        preload="auto"
-        aria-label={alt}
+      <img
+        key={key}
+        src={src}
+        alt={alt}
+        loading={loading}
         data-paused={paused ? 'true' : 'false'}
-        onLoadedMetadata={(e) => {
-          const duration = e.currentTarget.duration;
-          setVideoDuration(Number.isFinite(duration) ? duration : 0);
-        }}
-        onEnded={count > 1 ? advance : undefined}
-        onError={count > 1 ? advance : undefined}
-        style={style}
-        className={`media-fade-in absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className}`}
+        data-mobile-fit={mobileFit}
+        onError={count > 1 && !incoming ? beginTransition : undefined}
+        style={{ ...itemStyle, opacity: incoming ? 1 : incomingIndex === null ? 1 : 0 }}
+        className={`${classNames} ${kenburns ? 'ambient-kenburns' : ''}`}
       />
     );
-  }
+  };
 
   return (
-    <img
-      key={current}
-      src={current}
-      alt={alt}
-      loading={loading}
-      data-paused={paused ? 'true' : 'false'}
-      onError={count > 1 ? advance : undefined}
-      style={style}
-      className={`media-fade-in absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${
-        kenburns ? 'ambient-kenburns' : ''
-      } ${className}`}
-    />
+    <>
+      {renderItem(current, current, false)}
+      {incomingIndex !== null && renderItem(list[incomingIndex], list[incomingIndex], true)}
+    </>
   );
 }

@@ -116,9 +116,9 @@ export const GENERAL_FAQS: Array<{
   {
     id: 'faq-ring-vs-watch',
     category: 'devices',
-    question: { ar: 'ما الفرق بين خاتم جود لايت وساعة كيو وتش اس 6؟', en: 'What is the difference between Zikr Ring Jood Lite and Qwatch S6 Lite?' },
+    question: { ar: 'ما الفرق بين خاتم جود لايت وساعة كيو وتش اس لايت 6؟', en: 'What is the difference between Zikr Ring Jood Lite and Qwatch S6 Lite?' },
     answer: {
-      ar: 'خاتم جود لايت مخصص للتسبيح اليومي السريع وخفة الارتداء مع شاشة رقمية 0.6 بوصة. أما ساعة كيو وتش اس 6 فتقدم شاشة AMOLED مقاس 1.78 بوصة مع بوصلة القبلة وتذكير الأذكار ومراقبة نبض القلب والأكسجين في الدم.',
+      ar: 'خاتم جود لايت مخصص للتسبيح اليومي السريع وخفة الارتداء مع شاشة رقمية 0.6 بوصة. أما ساعة كيو وتش اس لايت 6 فتقدم شاشة AMOLED مقاس 1.78 بوصة مع بوصلة القبلة وتذكير الأذكار ومراقبة نبض القلب والأكسجين في الدم.',
       en: 'Zikr Ring Jood Lite focuses on whisper-quiet daily tasbih counting in a compact ring with a 0.6" OLED display. Qwatch S6 Lite offers a full 1.78" AMOLED wrist experience with a built-in Qibla compass, Azkar reminders, and heart rate & SpO2 monitoring.',
     },
   },
@@ -193,7 +193,7 @@ export const POLICY_SECTIONS: Record<
       {
         heading: { ar: 'المنتجات والأسعار', en: 'Products & Pricing' },
         body: {
-          ar: 'أسعار الأجهزة الأساسية (خاتم جود لايت وكيو وتش اس 6) بالجنيه المصري. أي إكسسوارات أو رسوم شحن مميزة بعلامة «تجريبي» هي قيم قابلة للتحديث عند الربط الرسمي.',
+          ar: 'أسعار الأجهزة الأساسية (خاتم جود لايت وكيو وتش اس لايت 6) بالجنيه المصري. أي إكسسوارات أو رسوم شحن مميزة بعلامة «تجريبي» هي قيم قابلة للتحديث عند الربط الرسمي.',
           en: 'Core device prices (Zikr Ring Jood Lite and Qwatch S6 Lite) are displayed in Egyptian Pounds (EGP). Items or shipping rates marked as demo are configurable placeholders pending live backend integration.',
         },
       },

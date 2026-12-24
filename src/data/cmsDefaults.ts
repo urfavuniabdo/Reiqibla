@@ -73,7 +73,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     headline: { ar: UI_COPY.ar.home.storyWatchTitle, en: UI_COPY.en.home.storyWatchTitle },
     body: { ar: UI_COPY.ar.home.storyWatchBody, en: UI_COPY.en.home.storyWatchBody },
     image: CONCEPT_MEDIA.qwatchArchitectural,
-    imageAlt: { ar: 'دراسة معمارية لساعة كيو وتش اس 6', en: 'Qwatch S6 Lite architectural glass study' },
+    imageAlt: { ar: 'دراسة معمارية لساعة كيو وتش اس لايت 6', en: 'Qwatch S6 Lite architectural glass study' },
     primaryCta: {
       label: { ar: UI_COPY.ar.actions.learnMore, en: UI_COPY.en.actions.learnMore },
       targetRoute: '/qwatch',
@@ -116,7 +116,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSection[] = [
     sortOrder: 4,
     visible: true,
     tone: 'sand',
-    span: 'half',
+    span: 'full',
     eyebrow: { ar: UI_COPY.ar.home.ecosystemKicker, en: UI_COPY.en.home.ecosystemKicker },
     headline: { ar: UI_COPY.ar.home.ecosystemTitle, en: UI_COPY.en.home.ecosystemTitle },
     body: { ar: UI_COPY.ar.home.ecosystemSubtitle, en: UI_COPY.en.home.ecosystemSubtitle },

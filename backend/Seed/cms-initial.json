@@ -928,7 +928,7 @@
         "name": "qwatch"
       },
       "name": {
-        "ar": "ساعة كيو وتش اس 6",
+        "ar": "ساعة كيو وتش اس لايت 6",
         "en": "Qwatch S6 Lite"
       },
       "tagline": {
@@ -940,7 +940,7 @@
         "en": "1.78\" AMOLED smartwatch with Qibla compass, prayer and Azkar reminders, and daily health tracking."
       },
       "editorialIntro": {
-        "ar": "ساعة تواكب يومك وتُقرّبك من ربك. تجمع كيو وتش اس 6 بين شاشة AMOLED عالية الوضوح، بوصلة دقيقة لاتجاه القبلة، تنبيهات مواقيت الصلوات الخمس، ومراقبة معدل ضربات القلب ومستوى الأكسجين في الدم.",
+        "ar": "ساعة تواكب يومك وتُقرّبك من ربك. تجمع كيو وتش اس لايت 6 بين شاشة AMOLED عالية الوضوح، بوصلة دقيقة لاتجاه القبلة، تنبيهات مواقيت الصلوات الخمس، ومراقبة معدل ضربات القلب ومستوى الأكسجين في الدم.",
         "en": "A timepiece built to move through your day with quiet clarity. Qwatch S6 Lite pairs a vibrant 1.78\" AMOLED display with a Qibla direction compass, five daily prayer reminders, Azkar alerts, and continuous heart rate and SpO2 monitoring."
       },
       "badge": {
@@ -1417,7 +1417,7 @@
       "faqs": [
         {
           "question": {
-            "ar": "كم تدوم بطارية كيو وتش اس 6؟",
+            "ar": "كم تدوم بطارية كيو وتش اس لايت 6؟",
             "en": "How long does the Qwatch S6 Lite battery last?"
           },
           "answer": {
@@ -1790,7 +1790,7 @@
         "en": "Explore devices available today."
       },
       "experienceClosingBody": {
-        "ar": "خاتم جود لايت وساعة كيو وتش اس 6 متوفران للطلب المباشر بالدفع عند الاستلام.",
+        "ar": "خاتم جود لايت وساعة كيو وتش اس لايت 6 متوفران للطلب المباشر بالدفع عند الاستلام.",
         "en": "Zikr Ring Jood Lite and Qwatch S6 Lite are ready to order with Cash on Delivery."
       }
     },
@@ -1984,7 +1984,7 @@
         "slug": "qwatch-silicone-strap"
       },
       "name": {
-        "ar": "سوار سيليكون بديل لكيو وتش اس 6",
+        "ar": "سوار سيليكون بديل لكيو وتش اس لايت 6",
         "en": "Qwatch S6 Lite Silicone Strap"
       },
       "tagline": {
@@ -1992,7 +1992,7 @@
         "en": "Refresh your Qwatch look in seconds."
       },
       "shortDescription": {
-        "ar": "أحزمة بديلة بألوان متناسقة مع كيو وتش اس 6 (عنصر مهيأ للربط بالمخزون).",
+        "ar": "أحزمة بديلة بألوان متناسقة مع كيو وتش اس لايت 6 (عنصر مهيأ للربط بالمخزون).",
         "en": "Soft replacement straps matching Qwatch S6 Lite finishes (demo placeholder)."
       },
       "editorialIntro": {
@@ -2052,7 +2052,7 @@
         {
           "src": "/src/assets/images/prod_watch_amoled_prism_1797931734010.jpg",
           "alt": {
-            "ar": "تكوين بصري لسوار كيو وتش اس 6",
+            "ar": "تكوين بصري لسوار كيو وتش اس لايت 6",
             "en": "Architectural study for Qwatch S6 Lite strap"
           },
           "style": "editorial"
@@ -2157,7 +2157,7 @@
             "en": "Seamless Fit"
           },
           "title": {
-            "ar": "صُمم خصيصاً لكيو وتش اس 6.",
+            "ar": "صُمم خصيصاً لكيو وتش اس لايت 6.",
             "en": "Tailored to Qwatch S6 Lite."
           },
           "body": {
@@ -2166,13 +2166,13 @@
           },
           "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
           "alt": {
-            "ar": "منشور زجاجي معماري لكيو وتش اس 6",
+            "ar": "منشور زجاجي معماري لكيو وتش اس لايت 6",
             "en": "Architectural glass study for Qwatch S6 Lite"
           }
         }
       ],
       "experienceClosingTitle": {
-        "ar": "اكتشف ساعة كيو وتش اس 6.",
+        "ar": "اكتشف ساعة كيو وتش اس لايت 6.",
         "en": "Discover Qwatch S6 Lite."
       },
       "experienceClosingBody": {
@@ -2249,7 +2249,7 @@
       },
       "image": "/src/assets/images/concept_qwatch_architectural_1797930258088.jpg",
       "imageAlt": {
-        "ar": "دراسة معمارية لساعة كيو وتش اس 6",
+        "ar": "دراسة معمارية لساعة كيو وتش اس لايت 6",
         "en": "Qwatch S6 Lite architectural glass study"
       },
       "primaryCta": {
@@ -2321,7 +2321,7 @@
       "sortOrder": 4,
       "visible": true,
       "tone": "sand",
-      "span": "half",
+      "span": "full",
       "eyebrow": {
         "ar": "تطبيق iQibla",
         "en": "iQibla Ecosystem"

@@ -59,6 +59,7 @@ export function SmartImage({
         src={src}
         alt={alt}
         loading={loading}
+        data-mobile-fit="contain"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className={

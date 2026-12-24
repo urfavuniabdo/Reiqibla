@@ -45,8 +45,6 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
           const catProducts = getProductsForCategory(category);
           const isDark = category.tone === 'dark';
           const isEmpty = catProducts.length === 0;
-          const reverse = index % 2 === 1;
-
           return (
             <Reveal
               key={category.id}
@@ -60,9 +58,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
             >
               {/* Visual Side */}
               <div
-                className={`lg:col-span-7 relative min-h-[300px] md:min-h-[420px] overflow-hidden ${
-                  reverse ? 'lg:order-2' : ''
-                }`}
+                className="lg:col-span-7 relative min-h-[300px] md:min-h-[420px] overflow-hidden"
               >
                 <button
                   type="button"
@@ -81,9 +77,7 @@ export function ShopPage({ initialCategory: _ }: ShopPageProps) {
 
               {/* Editorial Copy Side */}
               <div
-                className={`lg:col-span-5 p-8 md:p-12 lg:p-14 flex flex-col justify-between gap-8 ${
-                  reverse ? 'lg:order-1' : ''
-                }`}
+                className="lg:col-span-5 p-8 md:p-12 lg:p-14 flex flex-col justify-between gap-8"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">

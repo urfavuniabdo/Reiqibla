@@ -270,7 +270,7 @@ export const PRODUCTS: Product[] = [
     code: '02 · Qwatch S6 Lite',
     storyRoute: { name: 'qwatch' },
     name: {
-      ar: 'ساعة كيو وتش اس 6',
+      ar: 'ساعة كيو وتش اس لايت 6',
       en: 'Qwatch S6 Lite',
     },
     tagline: {
@@ -282,7 +282,7 @@ export const PRODUCTS: Product[] = [
       en: '1.78" AMOLED smartwatch with Qibla compass, prayer and Azkar reminders, and daily health tracking.',
     },
     editorialIntro: {
-      ar: 'ساعة تواكب يومك وتُقرّبك من ربك. تجمع كيو وتش اس 6 بين شاشة AMOLED عالية الوضوح، بوصلة دقيقة لاتجاه القبلة، تنبيهات مواقيت الصلوات الخمس، ومراقبة معدل ضربات القلب ومستوى الأكسجين في الدم.',
+      ar: 'ساعة تواكب يومك وتُقرّبك من ربك. تجمع كيو وتش اس لايت 6 بين شاشة AMOLED عالية الوضوح، بوصلة دقيقة لاتجاه القبلة، تنبيهات مواقيت الصلوات الخمس، ومراقبة معدل ضربات القلب ومستوى الأكسجين في الدم.',
       en: 'A timepiece built to move through your day with quiet clarity. Qwatch S6 Lite pairs a vibrant 1.78" AMOLED display with a Qibla direction compass, five daily prayer reminders, Azkar alerts, and continuous heart rate and SpO2 monitoring.',
     },
     badge: { ar: 'إصدار متميز', en: 'Flagship Watch' },
@@ -456,7 +456,7 @@ export const PRODUCTS: Product[] = [
     relatedProductIds: ['zikr-ring-jood-lite'],
     faqs: [
       {
-        question: { ar: 'كم تدوم بطارية كيو وتش اس 6؟', en: 'How long does the Qwatch S6 Lite battery last?' },
+        question: { ar: 'كم تدوم بطارية كيو وتش اس لايت 6؟', en: 'How long does the Qwatch S6 Lite battery last?' },
         answer: {
           ar: 'تدوم البطارية حتى 4 أيام من الاستخدام اليومي المعتاد حسب سطوع الشاشة وتكرار التنبيهات.',
           en: 'Battery life reaches up to 4 days of typical daily use depending on screen brightness and notification frequency.',
@@ -641,7 +641,7 @@ export const PRODUCTS: Product[] = [
     code: '06 · Watch Strap',
     storyRoute: { name: 'product', slug: 'qwatch-silicone-strap' },
     name: {
-      ar: 'سوار سيليكون بديل لكيو وتش اس 6',
+      ar: 'سوار سيليكون بديل لكيو وتش اس لايت 6',
       en: 'Qwatch S6 Lite Silicone Strap',
     },
     tagline: {
@@ -649,7 +649,7 @@ export const PRODUCTS: Product[] = [
       en: 'Refresh your Qwatch look in seconds.',
     },
     shortDescription: {
-      ar: 'أحزمة بديلة بألوان متناسقة مع كيو وتش اس 6 (عنصر مهيأ للربط بالمخزون).',
+      ar: 'أحزمة بديلة بألوان متناسقة مع كيو وتش اس لايت 6 (عنصر مهيأ للربط بالمخزون).',
       en: 'Soft replacement straps matching Qwatch S6 Lite finishes (demo placeholder).',
     },
     editorialIntro: {
@@ -696,7 +696,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       {
         src: CONCEPT_MEDIA.watchAmoledPrism,
-        alt: { ar: 'تكوين بصري لسوار كيو وتش اس 6', en: 'Architectural study for Qwatch S6 Lite strap' },
+        alt: { ar: 'تكوين بصري لسوار كيو وتش اس لايت 6', en: 'Architectural study for Qwatch S6 Lite strap' },
         style: 'editorial',
       },
     ],

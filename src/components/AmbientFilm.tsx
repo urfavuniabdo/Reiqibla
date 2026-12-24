@@ -76,6 +76,7 @@ export function AmbientFilm({
           alt={alt}
           loading={loading}
           objectPosition={objectPosition}
+          mobileFit="cover"
           style={frameStyle}
           kenburns
         />
