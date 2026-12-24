@@ -95,7 +95,7 @@ export function EcosystemPage() {
         </div>
       </section>
 
-      <div className="w-full bg-white">
+      <div className="relative w-full bg-white">
         {isVideoUrl(heroMedia) ? (
           <video
             src={heroMedia}
@@ -103,15 +103,16 @@ export function EcosystemPage() {
             playsInline
             preload="metadata"
             aria-label={t(heroHeadline, locale)}
-            className="media-uniform-dim block w-full max-h-[75vh] object-contain"
+            className="block w-full max-h-[75vh] object-contain"
           />
         ) : (
           <img
             src={heroMedia}
             alt={heroSection?.imageAlt ? t(heroSection.imageAlt, locale) : t(heroHeadline, locale)}
-            className="media-uniform-dim block w-full h-auto max-h-[75vh] object-contain"
+            className="block w-full h-auto max-h-[75vh] object-contain"
           />
         )}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
       </div>
 
       {/* Act 2: Interactive feature showcase built from the ecosystem sections */}
@@ -178,12 +179,12 @@ export function EcosystemPage() {
               </div>
 
               {/* All media stay mounted and cross-fade so nothing reloads or cuts */}
-              <div className="lg:col-span-6 grid place-items-center">
+              <div className="lg:col-span-6 grid place-items-center relative">
                 {tabSections.map((sec) => {
                   const src = mediaListFrom(sec.image, sec.media)[0] ?? '';
                   if (!src) return null;
                   const selected = sec.id === activeTabId;
-                  const mediaCls = `media-uniform-dim [grid-area:1/1] w-full max-w-[290px] md:max-w-[340px] h-auto object-contain transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  const mediaCls = `[grid-area:1/1] w-full max-w-[290px] md:max-w-[340px] h-auto object-contain transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     selected ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[0.98] z-0 pointer-events-none'
                   }`;
                   const radius = { borderRadius: '21% 21% 0 0 / 20% 20% 0 0' };
@@ -222,6 +223,7 @@ export function EcosystemPage() {
                     />
                   );
                 })}
+                <div aria-hidden="true" className="absolute inset-0 z-20 pointer-events-none bg-[#05090D]/[0.18]" />
               </div>
             </div>
           </div>

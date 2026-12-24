@@ -107,6 +107,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
+                          scrimOpacity={0}
                           style={frameStyle({
                             focusX: item.imageFocusX,
                             focusY: item.imageFocusY,
@@ -117,21 +118,19 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       )}
                       <div
                         aria-hidden="true"
-                        style={{
-                          backgroundColor: 'rgba(5,9,13,0.10)',
-                          opacity:
-                            item.overlayOpacity !== undefined
-                              ? Math.max(0.35, clampNumber(item.overlayOpacity, 0, 100) / 100)
-                              : undefined,
-                        }}
+                        style={
+                          item.overlayOpacity !== undefined
+                            ? { opacity: clampNumber(item.overlayOpacity, 0, 100) / 100 }
+                            : undefined
+                        }
                         className={`absolute inset-0 ${
                           isFullSpan
                             ? isDark
                               ? 'bg-gradient-to-t from-[#05090D]/90 via-[#05090D]/32 to-transparent'
-                              : 'bg-gradient-to-t from-[#05090D]/65 via-[#05090D]/38 to-[#05090D]/25'
+                              : 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                             : isDark
                               ? 'bg-gradient-to-b from-[#05090D]/90 via-[#05090D]/28 to-[#05090D]/45'
-                              : 'bg-gradient-to-b from-[#05090D]/42 via-[#05090D]/24 to-[#05090D]/38'
+                              : 'bg-gradient-to-b from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
                         }`}
                       />
                       <div className="relative z-10 p-8 md:p-12 text-center max-w-md mx-auto">
@@ -194,7 +193,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
         );
         const overlayOpacity =
           section.overlayOpacity !== undefined
-            ? Math.max(0.35, clampNumber(section.overlayOpacity, 0, 100) / 100)
+            ? clampNumber(section.overlayOpacity, 0, 100) / 100
             : 1;
 
         if (section.layout === 'hero-dark') {
@@ -373,9 +372,14 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                         loading="lazy"
                         fit="contain"
-                        dimMedia={section.id !== 'home-qwatch-showcase'}
+                        scrimOpacity={0}
                         objectPosition="object-center"
                         style={sectionFrame}
+                      />
+                      <div
+                        aria-hidden="true"
+                        style={{ opacity: overlayOpacity }}
+                        className="absolute inset-0 z-[2] pointer-events-none bg-[#05090D]/20"
                       />
                     </div>
                   </div>
@@ -457,9 +461,16 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
                       loading="lazy"
                       fit="contain"
-                      dimMedia={section.id !== 'home-qwatch-showcase'}
+                      scrimOpacity={0}
                       objectPosition="object-bottom"
                       style={sectionFrame}
+                    />
+                  )}
+                  {mediaListFrom(section.image, section.media).length > 0 && (
+                    <div
+                      aria-hidden="true"
+                      style={{ opacity: overlayOpacity }}
+                      className="absolute inset-0 z-[2] pointer-events-none bg-[#05090D]/20"
                     />
                   )}
                 </div>

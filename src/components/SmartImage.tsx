@@ -63,10 +63,11 @@ export function SmartImage({
         onError={() => setFailed(true)}
         className={
           useContain
-            ? `media-uniform-dim w-full h-full object-contain ${isCutout ? cutoutPadding : ''} ${tintClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
-            : `media-uniform-dim w-full h-full object-cover ${tintClass} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
+            ? `w-full h-full object-contain ${isCutout ? cutoutPadding : ''} ${tintClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
+            : `w-full h-full object-cover ${tintClass} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`
         }
       />
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
     </div>
   );
 }

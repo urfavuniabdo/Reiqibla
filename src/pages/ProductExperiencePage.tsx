@@ -665,13 +665,14 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="aspect-[4/3] w-full rounded-[28px] overflow-hidden border border-[#0C141C]/[0.06]">
+              <div className="relative aspect-[4/3] w-full rounded-[28px] overflow-hidden border border-[#0C141C]/[0.06]">
                 <img
                   src={product.inTheBoxImage?.trim() || CONCEPT_MEDIA.accessoryStudioStill}
                   alt={ui.productExp.boxTitle}
                   loading="lazy"
-                  className="media-uniform-dim w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center"
                 />
+                <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[#05090D]/[0.18]" />
               </div>
             </div>
           </div>

@@ -78,6 +78,7 @@ export function AmbientFilm({
           alt={alt}
           loading={loading}
           objectPosition={objectPosition}
+          scrimOpacity={0}
           coverVideoMark={coverVideoMark}
           style={frameStyle}
           kenburns
@@ -90,10 +91,7 @@ export function AmbientFilm({
       {/* Editorial readability scrim */}
       <div
         aria-hidden="true"
-        style={{
-          backgroundColor: 'rgba(5,9,13,0.10)',
-          opacity: overlayOpacity !== 1 ? Math.max(0.35, clampNumber(overlayOpacity, 0, 1)) : undefined,
-        }}
+        style={overlayOpacity !== 1 ? { opacity: clampNumber(overlayOpacity, 0, 1) } : undefined}
         className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
       />
 

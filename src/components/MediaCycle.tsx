@@ -13,8 +13,8 @@ interface MediaCycleProps {
   className?: string;
   /** cover fills the frame and may crop; contain shows the whole image/video. */
   fit?: 'cover' | 'contain';
-  /** Whether to apply the site's shared image/video dimming. */
-  dimMedia?: boolean;
+  /** Default scrim for media not already covered by a CMS section overlay. */
+  scrimOpacity?: number;
   /** Covers a baked-in top-left video mark. */
   coverVideoMark?: boolean;
   /** Inline framing styles (object-position and zoom scale). */
@@ -34,7 +34,7 @@ export function MediaCycle({
   intervalMs = 5000,
   className = '',
   fit = 'cover',
-  dimMedia = true,
+  scrimOpacity = 0.18,
   coverVideoMark = false,
   style,
 }: MediaCycleProps) {
@@ -124,8 +124,11 @@ export function MediaCycle({
   const renderItem = (src: string, key: string, incoming: boolean) => {
     const video = isVideoUrl(src);
     const animationClass = incoming ? 'media-fade-in' : incomingIndex !== null ? 'media-fade-out' : 'media-fade-in';
-    const classNames = `${dimMedia ? 'media-uniform-dim' : ''} absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
+    const classNames = `absolute inset-0 w-full h-full ${fitClass} ${objectPosition} ${className} ${animationClass}`;
     const itemStyle = { ...style, zIndex: incoming ? 2 : 1 };
+    const scrim = scrimOpacity > 0 ? (
+      <div aria-hidden="true" className="absolute inset-0 z-[3] pointer-events-none bg-[#05090D]" style={{ opacity: scrimOpacity }} />
+    ) : null;
     if (video) {
       return (
         <>
@@ -155,6 +158,7 @@ export function MediaCycle({
             style={itemStyle}
             className={classNames}
           />
+          {scrim}
           {coverVideoMark && (
             <div
               aria-hidden="true"
@@ -166,16 +170,19 @@ export function MediaCycle({
     }
 
     return (
-      <img
-        key={key}
-        src={src}
-        alt={alt}
-        loading={loading}
-        data-paused={paused ? 'true' : 'false'}
-        onError={!incoming && count > 1 ? beginTransition : undefined}
-        style={itemStyle}
-        className={`${classNames} ${kenburns ? 'ambient-kenburns' : ''}`}
-      />
+      <>
+        <img
+          key={key}
+          src={src}
+          alt={alt}
+          loading={loading}
+          data-paused={paused ? 'true' : 'false'}
+          onError={!incoming && count > 1 ? beginTransition : undefined}
+          style={itemStyle}
+          className={`${classNames} ${kenburns ? 'ambient-kenburns' : ''}`}
+        />
+        {scrim}
+      </>
     );
   };
 
