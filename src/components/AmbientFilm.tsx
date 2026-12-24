@@ -52,7 +52,7 @@ export function AmbientFilm({
 
   const defaultOverlay =
     tone === 'dark'
-      ? 'bg-gradient-to-b from-[#05090D]/55 via-[#05090D]/20 to-[#05090D]/75'
+      ? 'bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/56 to-[#05090D]/84'
       : 'bg-gradient-to-b from-[#FFFFFF]/65 via-transparent to-[#FFFFFF]/55';
 
   const frameStyle: CSSProperties = {};

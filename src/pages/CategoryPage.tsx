@@ -67,7 +67,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           focusY={heroFrame.focusY}
           zoom={heroFrame.zoom}
           className="min-h-[78vh] md:min-h-[84vh] flex items-center"
-          overlayClassName="bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/36 to-[#05090D]/92"
+          overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/64 to-[#05090D]/94"
         >
           <div className="max-w-[900px] mx-auto px-6 pt-28 pb-20 text-center flex flex-col items-center justify-center min-h-[78vh] md:min-h-[84vh]">
             <p className="text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-[#E3B657] mb-4">

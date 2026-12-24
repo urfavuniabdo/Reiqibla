@@ -219,7 +219,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
             alt={t(product.name, locale)}
             tone="dark"
             className="min-h-[82vh] md:min-h-[88vh] flex items-center"
-            overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/42 to-[#05090D]/92"
+            overlayClassName="bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/64 to-[#05090D]/94"
           >
             <div className="max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[82vh] md:min-h-[88vh]">
               <p
@@ -368,7 +368,7 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
               <MediaCycle sources={[chapter.image]} alt={t(chapter.alt, locale)} loading="lazy" />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#05090D]/92 via-[#05090D]/32 to-[#05090D]/28"
+                className="absolute inset-0 bg-gradient-to-t from-[#05090D]/94 via-[#05090D]/68 to-[#05090D]/60"
               />
               <div className="relative z-10 max-w-[1160px] mx-auto w-full px-6 md:px-8 pb-16 pt-28 md:pb-24">
                 <Reveal className="max-w-2xl">
@@ -415,41 +415,24 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
         }
 
         if (chapter.layout === 'ambient-dark' || chapter.layout === 'ambient-light') {
-          const isAmbDark = chapter.layout === 'ambient-dark';
           return (
             <section key={chapter.id} id={chapter.id} className="scroll-mt-subnav">
               <AmbientFilm
                 src={chapter.image}
                 alt={t(chapter.alt, locale)}
-                tone={isAmbDark ? 'dark' : 'light'}
+                tone="dark"
                 loading="lazy"
                 className="min-h-[68vh] md:min-h-[76vh] flex items-center"
-                overlayClassName={
-                  isAmbDark
-                    ? 'bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/38 to-[#05090D]/84'
-                    : 'bg-gradient-to-b from-[#FFFFFF]/90 via-[#FFFFFF]/58 to-[#FFFFFF]/88'
-                }
+                overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/66 to-[#05090D]/90"
               >
                 <div className="max-w-[820px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center min-h-[68vh] md:min-h-[76vh]">
-                  <p
-                    className={`text-xs font-semibold tracking-[0.2em] uppercase mb-3 ${
-                      isAmbDark ? 'text-[#E3B657]' : 'text-[#A9761C]'
-                    }`}
-                  >
+                  <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3 text-[#E3B657]">
                     {t(chapter.kicker, locale)}
                   </p>
-                  <h2
-                    className={`font-editorial text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.08] text-balance ${
-                      isAmbDark ? 'text-white' : 'text-[#0C141C]'
-                    }`}
-                  >
+                  <h2 className="font-editorial text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.08] text-balance text-white">
                     {t(chapter.title, locale)}
                   </h2>
-                  <p
-                    className={`mt-5 max-w-xl text-base md:text-lg leading-relaxed ${
-                      isAmbDark ? 'text-white/78' : 'text-[#6E6A66]'
-                    }`}
-                  >
+                  <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-white/80">
                     {t(chapter.body, locale)}
                   </p>
                 </div>

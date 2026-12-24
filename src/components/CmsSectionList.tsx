@@ -210,7 +210,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               zoom={section.imageZoom}
               overlayOpacity={overlayOpacity}
               className="min-h-[100svh] flex items-center"
-              overlayClassName="bg-gradient-to-b from-[#05090D]/62 via-[#05090D]/16 to-[#05090D]/86"
+              overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/62 to-[#05090D]/90"
             >
               <div className="max-w-[920px] mx-auto px-6 pt-28 pb-24 text-center flex flex-col items-center justify-center min-h-[100svh]">
                 <p
@@ -473,7 +473,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               src={section.image || ''}
               sources={section.media}
               alt={section.imageAlt ? t(section.imageAlt, locale) : t(section.headline, locale)}
-              tone={isDark ? 'dark' : 'light'}
+              tone="dark"
               coverVideoMark={isRingShowcase}
               focusX={section.imageFocusX}
               focusY={section.imageFocusY}
@@ -481,11 +481,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
               overlayOpacity={overlayOpacity}
               loading="lazy"
               className={isRingShowcase ? 'min-h-[100dvh] flex items-center' : 'min-h-[76vh] md:min-h-[84vh] flex items-center border-t-4 border-white'}
-              overlayClassName={
-                isDark
-                  ? 'bg-gradient-to-b from-[#05090D]/78 via-[#05090D]/28 to-[#05090D]/82'
-                  : 'bg-gradient-to-b from-[#FFFFFF]/82 via-[#FFFFFF]/42 to-[#FFFFFF]/86'
-              }
+              overlayClassName="bg-gradient-to-b from-[#05090D]/80 via-[#05090D]/64 to-[#05090D]/90"
             >
               <div className={`max-w-[920px] mx-auto px-6 py-24 text-center flex flex-col items-center justify-center ${isRingShowcase ? 'min-h-[100dvh]' : 'min-h-[76vh] md:min-h-[84vh]'}`}>
                 {isRingShowcase ? (
@@ -493,7 +489,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                     <h2 dir="auto" style={{ color: accent }} className="font-editorial text-[clamp(2.4rem,9vw,3.4rem)] lg:text-[clamp(2.2rem,3.7vw,4rem)] font-semibold leading-[1.05] text-balance">
                       {t(section.eyebrow, locale)}
                     </h2>
-                    <p className={`mt-3 text-xl lg:text-[clamp(1.35rem,2.2vw,2rem)] font-medium leading-snug ${isDark ? 'text-white/85' : 'text-[#39434A]'}`}>
+                    <p className={`mt-3 text-xl lg:text-[clamp(1.35rem,2.2vw,2rem)] font-medium leading-snug text-white/85`}>
                       {t(section.headline, locale)}
                     </p>
                   </>
@@ -502,15 +498,13 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                     <p dir="ltr" style={{ color: accent }} className="text-xs md:text-[13px] font-medium tracking-[0.2em] uppercase mb-3">
                       {t(section.eyebrow, locale)}
                     </p>
-                    <h2 className={`font-editorial text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.05] text-balance ${isDark ? 'text-white' : 'text-[var(--color-obsidian,#0C141C)]'}`}>
+                    <h2 className={`font-editorial text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.05] text-balance text-white`}>
                       {t(section.headline, locale)}
                     </h2>
                   </>
                 )}
                 <p
-                  className={`mt-5 max-w-xl text-[15px] md:text-[17px] leading-relaxed ${
-                    isDark ? 'text-white/76' : 'text-[#6E6A66]'
-                  }`}
+                  className={`mt-5 max-w-xl text-[15px] md:text-[17px] leading-relaxed text-white/78`}
                 >
                   {t(section.body, locale)}
                 </p>
@@ -623,7 +617,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
             overlayOpacity={overlayOpacity}
             loading="lazy"
             className="min-h-[62vh] flex items-center"
-            overlayClassName="bg-gradient-to-b from-[#05090D]/72 via-[#05090D]/40 to-[#05090D]/86"
+            overlayClassName="bg-gradient-to-b from-[#05090D]/76 via-[#05090D]/60 to-[#05090D]/88"
           >
             <div className="max-w-[760px] mx-auto px-6 py-24 text-center">
               <p
