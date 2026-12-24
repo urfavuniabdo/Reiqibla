@@ -107,7 +107,6 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           sources={mediaListFrom(item.image, item.media)}
                           alt={item.imageAlt ? t(item.imageAlt, locale) : t(item.headline, locale)}
                           loading="lazy"
-                          mobileFit="cover"
                           style={frameStyle({
                             focusX: item.imageFocusX,
                             focusY: item.imageFocusY,
@@ -120,7 +119,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         aria-hidden="true"
                         style={
                           item.overlayOpacity !== undefined
-                            ? { opacity: clampNumber(item.overlayOpacity, 0, 100) / 100 }
+                            ? { opacity: Math.max(0.35, clampNumber(item.overlayOpacity, 0, 100) / 100) }
                             : undefined
                         }
                         className={`absolute inset-0 ${
@@ -192,7 +191,9 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
           section.layout === 'split-showcase' ? { x: 50, y: 100 } : undefined
         );
         const overlayOpacity =
-          section.overlayOpacity !== undefined ? clampNumber(section.overlayOpacity, 0, 100) / 100 : 1;
+          section.overlayOpacity !== undefined
+            ? Math.max(0.35, clampNumber(section.overlayOpacity, 0, 100) / 100)
+            : 1;
 
         if (section.layout === 'hero-dark') {
           return (
@@ -372,6 +373,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                         objectPosition="object-center"
                         style={sectionFrame}
                       />
+                      <div aria-hidden="true" className="absolute inset-0 z-[1] pointer-events-none bg-[#05090D]/20" />
                     </div>
                   </div>
                 )}
@@ -455,6 +457,9 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       objectPosition="object-bottom"
                       style={sectionFrame}
                     />
+                  )}
+                  {mediaListFrom(section.image, section.media).length > 0 && (
+                    <div aria-hidden="true" className="absolute inset-0 z-[1] pointer-events-none bg-[#05090D]/20" />
                   )}
                 </div>
               </div>

@@ -76,7 +76,6 @@ export function AmbientFilm({
           alt={alt}
           loading={loading}
           objectPosition={objectPosition}
-          mobileFit="cover"
           style={frameStyle}
           kenburns
         />
@@ -88,7 +87,7 @@ export function AmbientFilm({
       {/* Editorial readability scrim */}
       <div
         aria-hidden="true"
-        style={overlayOpacity !== 1 ? { opacity: clampNumber(overlayOpacity, 0, 1) } : undefined}
+        style={overlayOpacity !== 1 ? { opacity: Math.max(0.35, clampNumber(overlayOpacity, 0, 1)) } : undefined}
         className={`absolute inset-0 pointer-events-none ${overlayClassName ?? defaultOverlay}`}
       />
 

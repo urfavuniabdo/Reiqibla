@@ -163,17 +163,6 @@ html[dir="rtl"] .font-editorial {
   animation: mediaFadeIn 900ms ease both;
 }
 
-.media-crossfade-in {
-  animation: mediaFadeIn 900ms ease both;
-}
-
-/* Preserve complete product and editorial media frames on narrow screens. */
-@media (max-width: 767px) {
-  [data-mobile-fit="contain"] {
-    object-fit: contain !important;
-  }
-}
-
 /* Keep the slow Ken Burns drift after the cross-fade ends */
 .ambient-kenburns.media-fade-in {
   animation:

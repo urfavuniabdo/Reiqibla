@@ -670,7 +670,6 @@ export function ProductExperiencePage({ slug }: ProductExperiencePageProps) {
                   src={product.inTheBoxImage?.trim() || CONCEPT_MEDIA.accessoryStudioStill}
                   alt={ui.productExp.boxTitle}
                   loading="lazy"
-                  data-mobile-fit="contain"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

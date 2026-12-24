@@ -22,11 +22,10 @@ export function MediaThumb({ src, alt, className = '', loading = 'lazy', style }
         autoPlay
         preload="metadata"
         aria-label={alt}
-        data-mobile-fit="contain"
         style={style}
         className={className}
       />
     );
   }
-  return <img src={src} alt={alt} loading={loading} data-mobile-fit="contain" style={style} className={className} />;
+  return <img src={src} alt={alt} loading={loading} style={style} className={className} />;
 }
