@@ -670,7 +670,7 @@ export function ProductEditor({
               onChange={setInTheBoxImage}
               isRtl={isRtl}
               category="accessory"
-              allowVideo={false}
+              allowVideo
             />
             {inTheBox.map((item, idx) => (
               <div key={idx} className="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center">
