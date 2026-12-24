@@ -90,7 +90,7 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                       style={{ backgroundColor: cardBg, color: cardText }}
                       className={`group relative overflow-hidden flex flex-col ${
                         isFullSpan
-                          ? 'md:col-span-2 min-h-[420px] md:min-h-[480px] justify-end'
+                          ? 'md:col-span-2 -mx-3 md:-mx-4 min-h-[420px] md:min-h-[480px] justify-end'
                           : 'min-h-[520px] md:min-h-[580px] justify-start'
                       } ${
                         !cardBg
@@ -124,10 +124,10 @@ export function CmsSectionList({ sections }: { sections: CmsSection[] }) {
                           isFullSpan
                             ? isDark
                               ? 'bg-gradient-to-t from-[#05090D]/90 via-[#05090D]/32 to-transparent'
-                              : 'bg-gradient-to-t from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
+                              : 'bg-gradient-to-t from-[#05090D]/65 via-[#05090D]/38 to-[#05090D]/25'
                             : isDark
                               ? 'bg-gradient-to-b from-[#05090D]/90 via-[#05090D]/28 to-[#05090D]/45'
-                              : 'bg-gradient-to-b from-[#FFFFFF]/94 via-[#FFFFFF]/52 to-transparent'
+                              : 'bg-gradient-to-b from-[#05090D]/42 via-[#05090D]/24 to-[#05090D]/38'
                         }`}
                       />
                       <div className="relative z-10 p-8 md:p-12 text-center max-w-md mx-auto">
