@@ -176,11 +176,11 @@ html[dir="rtl"] .font-editorial {
   animation: mediaFadeOut 900ms ease both;
 }
 
-/* Phone screens: zoom background videos out so the full shot stays visible. Desktop crop is unchanged. */
+/* Slightly widen the mobile framing without changing the desktop video crop. */
 @media (max-width: 767px) {
-  video.object-cover {
-    object-fit: contain !important;
-    transform: scale(1.15);
+  video {
+    object-fit: cover !important;
+    transform: scale(0.94);
     transform-origin: center;
   }
 }
