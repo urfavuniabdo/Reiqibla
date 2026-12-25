@@ -7,7 +7,7 @@ namespace iQibla.Api.Data;
 
 // The catalog and page sections are relational. Additional storefront fields and
 // site settings are stored as named content overrides, as in the reference site.
-public sealed class ContentStore(AppDbContext db)
+public sealed class ContentStore(AppDbContext db, IConfiguration? config = null, IHostEnvironment? env = null, ILogger<ContentStore>? logger = null)
 {
     private static JsonObject Object(string json) => JsonNode.Parse(json) as JsonObject ?? new();
     private static string Text(JsonNode? node, string fallback = "") =>
@@ -312,12 +312,58 @@ public sealed class ContentStore(AppDbContext db)
         });
     }
 
+    // Copies the media files bundled with the live snapshot into the media root
+    // so /uploads/... URLs saved in the snapshot resolve on this server.
+    private async Task RestoreSnapshotMediaAsync(string snapshotDir)
+    {
+        if (config is null || env is null) return;
+        var sourceDir = Path.Combine(snapshotDir, "media");
+        if (!Directory.Exists(sourceDir)) return;
+        try
+        {
+            var mediaRoot = ContentMediaPaths.Root(config, env);
+            Directory.CreateDirectory(mediaRoot);
+            var rootWithSeparator = mediaRoot.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var copied = 0;
+            foreach (var file in Directory.EnumerateFiles(sourceDir))
+            {
+                var name = Path.GetFileName(file);
+                if (name.EndsWith(".part", StringComparison.OrdinalIgnoreCase)) continue;
+                var target = Path.GetFullPath(Path.Combine(mediaRoot, name));
+                if (!target.StartsWith(rootWithSeparator, StringComparison.Ordinal)) continue;
+                if (File.Exists(target)) continue;
+                File.Copy(file, target);
+                copied += 1;
+            }
+            if (copied > 0) logger?.LogInformation("Restored {Count} media files from the live snapshot into {MediaRoot}.", copied, mediaRoot);
+            await Task.CompletedTask;
+        }
+        catch (Exception e)
+        {
+            logger?.LogWarning(e, "Could not restore media files from the live snapshot.");
+        }
+    }
+
     public async Task InitializeAsync()
     {
         if (await db.ContentOverrides.AnyAsync(x => x.Kind == "config" && x.Path == "contentSchemaVersion")) return;
-        using var stream = typeof(ContentStore).Assembly.GetManifestResourceStream("iQibla.Api.Seed.cms-initial.json")
-            ?? throw new InvalidOperationException("Initial content resource is missing.");
-        var initial = await JsonNode.ParseAsync(stream) as JsonObject ?? throw new InvalidOperationException("Invalid initial content.");
+        var snapshotDir = env is null ? null : Path.Combine(env.ContentRootPath, "Seed", "live-snapshot");
+        var snapshotCms = snapshotDir is null ? null : Path.Combine(snapshotDir, "cms.json");
+        JsonObject initial;
+        if (snapshotDir is not null && snapshotCms is not null && File.Exists(snapshotCms))
+        {
+            await using var snapshotStream = File.OpenRead(snapshotCms);
+            initial = await JsonNode.ParseAsync(snapshotStream) as JsonObject
+                ?? throw new InvalidOperationException("Invalid live snapshot content.");
+            await RestoreSnapshotMediaAsync(snapshotDir);
+            logger?.LogInformation("Seeding the fresh database from the live snapshot at {SnapshotDir}.", snapshotDir);
+        }
+        else
+        {
+            using var stream = typeof(ContentStore).Assembly.GetManifestResourceStream("iQibla.Api.Seed.cms-initial.json")
+                ?? throw new InvalidOperationException("Initial content resource is missing.");
+            initial = await JsonNode.ParseAsync(stream) as JsonObject ?? throw new InvalidOperationException("Invalid initial content.");
+        }
         JsonObject seed;
         if (await db.CmsProducts.AnyAsync() || await db.CmsSections.AnyAsync() || await db.CmsCategories.AnyAsync())
         {

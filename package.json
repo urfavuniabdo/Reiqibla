@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node tools/serve.mjs",
+    "snapshot:save": "node tools/snapshot-server.mjs",
     "publish:split": "npm run build && node tools/run-dotnet.mjs publish backend/iQibla.Api.csproj -c Release -p:PublishStorefront=false -o artifacts/api",
     "publish:server": "npm run build && node tools/run-dotnet.mjs publish backend/iQibla.Api.csproj -c Release -o artifacts/server",
     "clean": "rm -rf dist",
